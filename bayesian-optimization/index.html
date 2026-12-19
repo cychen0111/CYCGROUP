@@ -1,0 +1,917 @@
+<!doctype html>
+<html lang="zh-Hant-TW">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<meta name="theme-color" content="#f3f7fa">
+<meta name="description" content="CYC Group · 國立臺灣海洋大學。透過三個虛擬實驗學習貝葉斯最佳化。Explore Bayesian optimization with three interactive lab simulations.">
+<title>貝葉斯最佳化實驗室 · CYC Group</title>
+<style>:root{--ink:#132b47;--muted:#526981;--light:#73859a;--border:#d9e3ed;--bg:#f3f7fb;--blue:#175bce;--teal:#087c74;--amber:#c65416;--orange:#ed7726;--wash:#edf4ff;--paper:white;--shadow:0 3px 9px #28496806,0 1px 2px #28496805;--radius:16px;--mono:"SFMono-Regular",Consolas,"Liberation Mono",monospace}
+*{box-sizing:border-box}body{margin:0;color:var(--ink);background:var(--bg);font:15px/1.62 -apple-system,BlinkMacSystemFont,"Segoe UI","Noto Sans TC","PingFang TC","Microsoft JhengHei",Arial,sans-serif;font-variant-numeric:tabular-nums;-webkit-font-smoothing:antialiased}
+::selection{background:#b7edea}svg{vertical-align:middle}.icon{flex-shrink:0;vertical-align:-.2em}h1,h2,h3,p{margin:0}h1,h2,h3{line-height:1.35;letter-spacing:-.02em}h1{font-size:clamp(31px,3vw,42px);font-weight:750}h2{font-size:19px}h3{font-size:16px}a{color:var(--blue);text-underline-offset:4px}button,input,select,textarea{color:inherit;font:inherit}button,a,input,select,summary{touch-action:manipulation}button,select,summary,input[type=range],input[type=checkbox]{cursor:pointer}button{border:0;background:none;display:inline-flex;align-items:center;justify-content:center;gap:7px;padding:0;font-weight:600;line-height:1.35;transition:color .16s,background .16s,box-shadow .16s,transform .15s}button:disabled{cursor:default;opacity:.48}button:hover:not(:disabled){color:var(--blue)}button:active:not(:disabled){transform:translateY(1px)}:focus-visible{outline:3px solid #489bf4;outline-offset:3px}main:focus{outline:none}.skip{position:absolute;z-index:50;top:-70px;padding:10px;background:white}.skip:focus{top:0}.wrap{max-width:1232px;width:calc(100% - 96px);margin:auto}header{background:#fff;border-bottom:1px solid var(--border)}.bar,.brand,.row,.line,.nav,.brand>span,.actions,.langs,.legend,.field,.right,.casebar,.tiny,.steps,.controls,.footlinks,.subline{display:flex;align-items:center}.bar{height:72px;justify-content:space-between;gap:25px}.brand{flex-shrink:0;gap:9px;text-decoration:none;color:var(--ink);font-size:21px;font-weight:760;letter-spacing:-.72px}.brand small{font-size:12px;letter-spacing:1px;border-left:1px solid #c3d2e2;color:var(--muted);padding:0 0 0 13px;margin-left:5px}.nav{align-self:stretch;gap:clamp(20px,2.8vw,43px)}.nav button{position:relative;height:100%;font-size:14px;font-weight:600;color:var(--muted)}.nav .active{color:var(--blue)}.nav .active:after{content:"";position:absolute;height:3px;bottom:-1px;left:0;right:0;background:currentColor;border-radius:3px}.actions,.right{gap:10px}.langs{border:1px solid var(--border);border-radius:9px;padding:3px;gap:1px}.langs button{font-size:13px;min-width:35px;padding:5px 7px;border-radius:6px;color:var(--muted)}.langs .active{background:var(--wash);color:var(--blue)}.tool,.inline,.soft,.primary,.lightbtn{border-radius:9px;min-height:38px;padding:8px 13px;font-size:14px;line-height:1.35}.tool{padding:6px;color:var(--muted);min-width:32px;min-height:32px}.tool:hover:not(:disabled),.inline:hover{background:#eef4fa}.inline{color:var(--muted);padding:7px 9px}.soft{background:var(--wash);color:var(--blue)}.soft:hover:not(:disabled){background:#dfebff}.lightbtn{border:1px solid var(--border);background:white}.lightbtn:hover:not(:disabled){border-color:#aac9ed}.primary{background:var(--blue);color:white;box-shadow:0 2px 3px #1457be1d;min-height:43px;padding:10px 19px;font-size:15px}.primary:hover:not(:disabled){background:#0d4eba;color:white;box-shadow:0 4px 10px #1457be2b}
+.hero{position:relative;display:flex;align-items:center;justify-content:space-between;padding:28px 0 24px;min-height:212px}.hero>div:first-child{max-width:72%;z-index:1}.eyebrow{display:flex;align-items:center;gap:9px;font-size:12px;line-height:1.4;font-weight:750;letter-spacing:1.95px;text-transform:uppercase;color:var(--teal);margin-bottom:7px}.eyebrow:before{content:"";width:23px;height:2px;background:currentColor}.hero p,.pagehead p{color:var(--muted);font-size:16px;line-height:1.6;margin-top:7px}.casebar{gap:9px;flex-wrap:wrap;margin-top:19px}.casebar button{border:1px solid #d4e0eb;border-radius:9px;background:#fff;color:#3b5571;padding:8px 14px;min-height:39px;font-size:14px}.casebar .active{border-color:#9ebfed;color:var(--blue);background:#e8f1ff;box-shadow:inset 0 0 0 .5px #92b6ec}.specimen{width:100%;display:block;height:auto;overflow:visible}.heroart{width:35%;max-width:418px;position:absolute;right:2%;top:50%;transform:translateY(-50%);pointer-events:none}.ray{animation:pulse 2s ease-in-out infinite}@keyframes pulse{50%{opacity:.27}}
+.layout{display:grid;grid-template-columns:minmax(0,1fr) clamp(335px,31%,394px);gap:20px;align-items:start}.card{background:white;border:1px solid var(--border);box-shadow:var(--shadow);border-radius:var(--radius);min-width:0}.box{padding:23px 25px}.line,.field{justify-content:space-between;gap:12px}.row{gap:8px}.subline{gap:12px;flex-wrap:wrap}.tiny,.muted,small,.note,.eyelabel,.lbl{color:var(--muted)}.tiny,.note,small,.eyelabel{font-size:13px;line-height:1.55}.tiny{gap:6px}.eyelabel{font-weight:600;letter-spacing:.02em}.note{margin-top:9px}.row h2{white-space:nowrap}.row .tool{min-width:23px;padding:2px}.check{display:inline-flex;align-items:center;cursor:pointer;gap:8px;font-size:13px;font-weight:550;color:var(--muted)}.check input{appearance:none;background:#c6d2de;position:relative;border-radius:15px;width:32px;height:18px;margin:0;flex-shrink:0;transition:background .2s}.check input:after{content:"";display:block;position:absolute;top:3px;left:3px;width:12px;height:12px;background:white;border-radius:100%;transition:transform .2s}.check input:checked{background:var(--blue)}.check input:checked:after{transform:translateX(14px)}.legend{gap:10px 19px;flex-wrap:wrap;padding:13px 0 6px;color:var(--muted);font-size:13px}.legend>span{display:inline-flex;gap:7px;align-items:center}.legend i{display:inline-block;width:19px;border-top:3px solid #2669d8;border-radius:2px}.legend .band{height:11px;background:#dbeaff;border:1px solid #bad5fc}.legend .obs{border-radius:50%;background:#143252;width:9px;height:9px;border:0}.legend .next{border:1px solid #c95b18;background:#f98938;width:9px;height:9px;transform:rotate(45deg);border-radius:1px}.legend .truth{border-top:2px dashed #098571}.plot{position:relative;user-select:none;margin-top:8px}.plot>svg{display:block;max-width:100%;touch-action:pan-y}.plot:not(.static)>svg{cursor:crosshair}.tip{position:absolute;z-index:3;pointer-events:none;padding:10px 13px;white-space:nowrap;font-size:13px;line-height:1.65;border:1px solid var(--border);box-shadow:0 5px 20px #193b6230;background:#fffffff7;border-radius:10px;font-variant-numeric:tabular-nums}.tip strong{display:block;color:var(--blue)}.plotline{display:flex;align-items:center;justify-content:center;gap:12px;flex-wrap:wrap}.caption{font-size:13px;color:var(--muted);display:flex;align-items:center;gap:7px;margin-top:10px;line-height:1.5}.caption .icon{color:var(--blue)}.plotstats{margin-top:19px;display:grid;grid-template-columns:1fr 1fr;border-top:1px solid var(--border);padding-top:17px}.plotstats>div{padding-left:20px;border-left:1px solid var(--border)}.plotstats>div:first-child{padding-left:0;border:0}.stat{margin-top:3px;font-size:20px;font-weight:700}.stat span{font-size:13px;font-weight:500;color:var(--muted)}.stat .at{font-weight:650;color:#255a93}.labeltag{color:var(--teal);font-size:12.5px;font-weight:650;line-height:1.4;padding:4px 9px;border-radius:6px;background:#e5f6f3;white-space:nowrap}.steps{gap:4px;margin:12px 0 20px}.steps i{height:6px;border-radius:2px;background:#e5ebf2;flex:1}.steps .filled{background:var(--blue)}.steps .active{background:#f38a33}.budget{font-size:14px;font-weight:550;color:var(--muted)}.panel{padding:22px 23px}.lbl{display:block;font-weight:600;font-size:14px;margin:14px 0 7px}.select{position:relative}.select select,input[type=number],textarea{appearance:none;display:block;width:100%;border:1px solid #cedbe8;padding:9px 11px;background:#fff;border-radius:9px;font-size:14px;line-height:1.55}.select select{padding-right:35px;font-weight:600}.select>.icon{pointer-events:none;position:absolute;right:12px;top:50%;transform:translateY(-50%);color:var(--muted)}.pick{margin:17px 0 15px;padding:15px 16px;border-radius:11px;background:#f2f7fe;border:1px solid #dfebfb}.pick .eyelabel{color:#385a82}.pick .value{display:flex;align-items:baseline;gap:7px;font-size:34px;line-height:1.28;font-weight:720;letter-spacing:-1px;margin:3px 0 6px}.value>span{font-size:18px;letter-spacing:0;font-weight:600}.link{color:var(--blue);font-size:13px;font-weight:650;line-height:1.5}.link:hover{text-decoration:underline;text-underline-offset:3px}.range{width:100%;accent-color:var(--blue);margin:3px 0 0;display:block;height:21px}.minmax{display:flex;justify-content:space-between;font-size:12px;color:var(--muted);margin:0 0 9px}.readout{border-top:1px solid #d5e3f6;padding-top:10px;display:flex;gap:5px;justify-content:space-between;font-size:13px;font-weight:600;color:#315577}.readout b{color:var(--ink)}.controls{gap:8px}.controls .primary{flex:1}.controls .lightbtn{min-height:43px}.bottomctrl{padding-top:12px;margin-top:15px;border-top:1px solid var(--border)}.bottomctrl button{font-size:13px}.below{margin-top:20px}.panel .explain{min-height:39px}.adv{margin-top:11px}.notice{background:#eff9f7;border-left:3px solid #21988b;border-radius:4px 9px 9px 4px;color:#1a5b56;font-size:14px;line-height:1.65;padding:12px 15px;margin-top:15px}.notice.warn{background:#fff6e9;border-color:#d97b20;color:#884715}.notice strong{display:block;margin-bottom:4px}.scroll{overflow:auto;margin-top:14px}table{text-align:left;border-collapse:collapse;width:100%;font-size:14px;white-space:nowrap}th{background:#f4f7fb;color:#4b6179;font-size:13px;font-weight:600}td,th{padding:11px 14px;border-bottom:1px solid #e5ecf2}tr:last-child td{border-bottom:0}td strong{color:var(--teal)}.focusrow{background:#f2fbf9}.note a{color:var(--blue)}.right .inline{padding:7px}.no-wrap{white-space:nowrap}footer{padding:24px 0 33px;display:flex;justify-content:space-between;align-items:center;gap:14px;color:var(--muted);font-size:12.5px;flex-wrap:wrap}.footlinks{gap:20px}.footlinks button,.footlinks a{font-size:13px;font-weight:550;color:inherit;text-decoration:none}.footlinks a:hover{color:var(--blue)}
+
+.panel .last{margin-top:10px;color:var(--teal);font-weight:600;flex-wrap:wrap}.pagehead{padding:34px 0 25px}.pagehead h1{font-size:clamp(29px,3vw,38px)}.lessonlayout{display:grid;grid-template-columns:265px minmax(0,1fr);align-items:start;gap:20px}.chapters{padding:10px;display:grid;gap:4px}.chapters button{padding:15px 12px;justify-content:flex-start;gap:13px;text-align:left;font-size:14px;color:var(--muted);border-radius:9px}.chapters .active{color:var(--blue);background:var(--wash)}.num{font:600 14px var(--mono);opacity:.82}.reading{max-width:1080px}.article{padding:30px 32px;font-size:16px;line-height:1.85}.article h2{font-size:25px;margin:12px 0 15px}.article>p{margin-top:12px}.article .lead{color:#345570;font-size:17px}.math{font:600 16px/1.75 var(--mono);color:#17529d;background:#f1f6fe;padding:15px 14px;text-align:center;border-radius:10px;margin:18px 0}.activity{padding:18px 20px;margin-top:20px;border-radius:12px;background:#eaf8f5;color:#1a595a}.activity p{margin:8px 0;font-size:15px}.activity .link{color:#016d6b}.voiceblock{border:1px solid var(--border);border-radius:12px;margin-top:20px;padding:17px}.voiceblock p{margin:12px 0 0;font-size:15px;color:#4f667d;line-height:1.8}.voiceblock select{padding:7px 30px 7px 10px}.voiceblock .line{flex-wrap:wrap}.voiceblock .tiny{font-size:12px}.options{display:grid;gap:12px;margin:25px 0 15px}.options button{padding:15px 18px;font-weight:550;font-size:16px;text-align:left;gap:14px;justify-content:flex-start;border-radius:11px;border:1px solid var(--border);line-height:1.55}.options button span{background:#edf2f8;font-size:14px;border-radius:7px;padding:5px 10px}.options button:hover:not(:disabled){border-color:var(--blue)}.options button:disabled{opacity:1;color:var(--muted)}.options button.correct{border-color:#35a18b;background:#eaf9f6;color:#086351}.options button.wrong{border-color:#dca358;background:#fff9ea;color:#8b470e}.wrapline{flex-wrap:wrap}.segs{display:flex;gap:3px;padding:4px;border-radius:10px;background:#edf2f8}.segs button{padding:8px 12px;font-size:14px;color:var(--muted);border-radius:7px}.segs .active{background:white;color:var(--blue);box-shadow:0 1px 3px #27538320}input[type=number]{width:94px;height:38px}.methodtag{display:inline-flex;align-items:center;gap:7px;font-weight:600}.methodtag:before{content:"";width:10px;height:10px;border-radius:100%;background:var(--color)}.cmp-legend{margin-top:10px}.note.big{font-size:15px;margin-bottom:12px}
+dialog{padding:24px 27px 26px;border:0;border-radius:18px;max-width:min(calc(100vw - 28px),550px);width:100%;box-shadow:0 30px 120px #0c2c5038;color:var(--ink);max-height:89dvh}dialog::backdrop{background:#08274464;backdrop-filter:blur(3px)}body:has(dialog[open]){overflow:hidden}.dbody{margin-top:14px}.dbody>p{margin:8px 0 16px;line-height:1.78;color:var(--muted)}.dbody>.line,.dbody>.primary,.dbody>.check{margin-top:18px}.dbody>h3{margin-top:18px}.dbody .voiceblock{background:var(--bg);border:0}.dbody #vtext{color:var(--ink);font-size:16px}.dbody li{margin-bottom:6px;overflow-wrap:anywhere}.dbody ul{padding-left:20px}.dbody hr{border:0;border-top:1px solid var(--border);margin-top:23px}.strow{padding:12px;border-bottom:1px solid var(--border);font-size:14px}.strow .line{margin-bottom:3px}.strow p{font-size:13px;color:var(--muted);margin-top:4px}.strow.chosen{background:var(--wash);border-radius:9px}.toast{position:fixed;bottom:25px;left:50%;transform:translate(-50%,10px);opacity:0;transition:.18s;background:var(--ink);color:white;padding:12px 22px;font-size:14px;border-radius:13px;pointer-events:none;max-width:90%;width:max-content;z-index:5}.toast.show{opacity:1;transform:translate(-50%,0)}.heroart .specimen{max-height:210px}
+@media(min-width:1350px){.box{padding:25px 29px}.panel{padding:25px 26px}.hero{min-height:235px}.heroart{right:3%}}
+@media(max-width:1130px){.wrap{width:calc(100% - 56px)}.nav{gap:21px}.bar{gap:14px}.brand small{display:none}.heroart{width:32%;right:0}.layout{gap:15px;grid-template-columns:minmax(0,1fr) 315px}.box,.panel{padding:19px}.legend{column-gap:13px}.hero p{font-size:15px}.stat{font-size:18px}.stat span{font-size:12px}.actions>.inline span{display:none}.actions{gap:6px}.hero>div:first-child{max-width:68%}.controls .lightbtn{padding:8px 10px}.article{padding:26px}.hero h1{font-size:34px}}
+@media(max-width:940px){.wrap{width:calc(100% - 36px)}.nav{gap:17px}.nav button{font-size:13px;gap:4px}.bar .brand{font-size:19px}.layout{grid-template-columns:minmax(0,1fr) 296px}.box,.panel{padding:17px}.casebar button{padding:8px 10px;font-size:13px}.casebar{gap:6px}.plotstats>div{padding-left:13px}.stat span.at{display:block}.hero p{max-width:470px}.hero>div:first-child{max-width:70%}.panel button{font-size:13px}.controls .lightbtn{padding:9px}.panel .pick{padding:12px}.legend{font-size:12px}.lessonlayout{grid-template-columns:215px minmax(0,1fr);gap:15px}.article{padding:20px}.chapters{padding:7px}}
+@media(max-width:790px){.wrap{width:calc(100% - 34px)}.bar{height:auto;flex-wrap:wrap;gap:0;min-height:98px;padding-top:10px}.brand small{display:inline;font-size:11px;margin-left:2px;padding-left:9px}.actions>.inline span{display:inline}.nav{order:3;width:100%;height:49px;gap:6px;justify-content:space-between}.nav button{font-size:14px;gap:7px}.nav .icon{width:16px}.layout{display:flex;flex-direction:column;align-items:stretch;gap:14px}.hero{min-height:0;padding:23px 0 18px}.hero h1{font-size:30px}.hero>div:first-child{max-width:100%}.hero p,.hero h1,.hero .eyebrow{max-width:68%}.hero p{font-size:14px}.heroart{width:35%;right:-6px;top:39%}.hero .casebar{margin-top:15px}.box,.panel{padding:19px}.legend{font-size:13px}.stat span.at{display:inline}.panel button{font-size:15px}.panel .explain{min-height:0}.panel .pick{padding:15px}.panel .bottomctrl button,.panel .link{font-size:14px}.lessonlayout{display:block}.chapters{display:flex;margin-bottom:13px;overflow:auto;gap:5px}.chapters button{font-size:13px;padding:11px;display:block;white-space:nowrap}.chapters button .num{margin-right:6px}.pagehead{padding:25px 0 20px}.pagehead p{font-size:15px}.below{margin-top:14px}.subline{gap:9px}.options button{font-size:15px}footer{padding-top:18px}.math{font-size:14px}.article h2{font-size:22px}}
+@media(max-width:540px){.wrap{width:calc(100% - 26px)}.bar .brand{font-size:18px;gap:6px}.brand svg{width:30px}.nav button{font-size:13px;gap:5px}.nav .icon{width:15px}.actions>.inline span{display:none}.langs button{min-width:30px;padding:6px}.hero{padding:19px 0 14px}.heroart{width:31%;right:-8px;top:34%}.hero .eyebrow{font-size:10px;letter-spacing:1.25px}.hero h1{font-size:clamp(21px,5.9vw,28px);max-width:75%}.hero p{font-size:13px;max-width:71%}.hero .casebar{margin-top:13px}.casebar{flex-wrap:nowrap;gap:5px;width:100%}.casebar button{flex:auto;font-size:12px;min-height:36px;gap:4px;padding:7px 6px}.casebar .icon{width:15px}.box,.panel{padding:15px 14px}.card{border-radius:13px}h2{font-size:17px}.legend{font-size:11.5px;gap:7px 12px;padding-top:9px}.legend>span{gap:5px}.legend i{width:14px}.caption{font-size:12px}.plotstats{margin-top:13px;padding-top:12px}.stat{font-size:17px}.stat span.at{display:block}.eyelabel{font-size:12px}.panel .eyelabel{font-size:14px}.check{font-size:12px;gap:5px}.row{gap:5px}.line{gap:6px}.row .tool{min-width:20px}.article{font-size:15px;padding:18px}.article h2{font-size:20px}.article .lead{font-size:16px}.pagehead h1{font-size:26px}.activity,.voiceblock{padding:13px}.pagehead p{font-size:14px}.options button{font-size:14px;gap:8px;padding:13px}.dbody .voiceblock{padding:13px}.lightbtn,.primary,.inline,.soft{font-size:13px;padding:8px 10px}dialog{padding:18px}.panel :is(.bottomctrl,.pick) button{font-size:13px}.subline{gap:6px}.segs button{padding:7px;font-size:12px}.tiny[for=cseed]{font-size:12px}input[type=number]{width:77px;padding:7px}.footlinks{gap:10px;flex-wrap:wrap}.footlinks a,.footlinks button{font-size:12px}.heroart .specimen text{display:none}html[lang=en] .casebar .icon{display:none}html[lang=en] .casebar button{font-size:12px}html[lang=en] .hero h1{font-size:25px;line-height:1.13}html[lang=en] #graph h2{font-size:16px}.plot .tip{font-size:12px}.labeltag{font-size:11px}th,td{padding:9px 11px;font-size:13px}.note{font-size:12px}}
+@media(max-width:380px){.brand small,.casebar .icon,.nav .icon{display:none}.wrap{width:calc(100% - 20px)}.hero .eyebrow{font-size:9px}.nav button{font-size:12.5px}.hero p{font-size:12px}.casebar button{font-size:12px}.row h2{font-size:15px}.box{padding:13px 10px}.panel button{font-size:13px}.check{font-size:11px}.legend{font-size:11px}.row{gap:4px}.brand{font-size:17px}}
+@media(prefers-reduced-motion:reduce){*{animation:none!important;transition:none!important;scroll-behavior:auto!important}}
+</style></head>
+<body>
+<a class="skip" href="#main" id="skip">跳至主要內容</a>
+<header><div class="wrap bar" id="bar"></div></header>
+<main id="main" tabindex="-1"><noscript>請在瀏覽器啟用 JavaScript。 Please enable JavaScript in your browser.</noscript></main>
+<footer class="wrap" id="footer"></footer>
+<dialog id="modal" aria-labelledby="dtitle"></dialog>
+<div role="status" aria-live="polite" class="toast" id="toast"></div>
+<script>
+'use strict';
+/* CYC Group • 1-D BO sandbox. The responses are synthetic classroom examples. */
+const BO = (() => {
+  const bump = (x, center, width) => Math.exp(-0.5 * ((x - center) / width) ** 2);
+  const transmission = water => 100 * Math.pow(10, -2.4 / (1 + water));
+  const target = 70;
+  const cases = [
+    {
+      id: 'cu', min: 200, max: 500, step: 5, unit: '°C', init: [230,340,460],
+      ymin: 0, ymax: 10, minimize: false, noise: 0.12, length: 45,
+      prior: 4, amp: 2.5,
+      trueY: t => 1.25 + 4.8*bump(t, 260, 33) + 7.4*bump(t, 390, 29) + 0.5*bump(t, 340, 100)
+    }, {
+      id: 'sb', min: 200, max: 1200, step: 20, unit: 'nm', init: [280,660,1060],
+      ymin: 0, ymax: 30, minimize: false, noise: 0.36, length: 150,
+      prior: 12, amp: 7.5,
+      trueY: h => 3 + 18*bump(h, 510, 98) + 12.5*bump(h, 911, 97) + 6*bump(h, 710, 380)
+    }, {
+      id: 'dye', min: 0, max: 30, step: 0.5, unit: 'mL', init: [2,10,25],
+      ymin: 0, ymax: 70, minimize: true, noise: 0, length: 6,
+      prior: 17.5, amp: 17.5, target, trans: transmission,
+      trueY: water => Math.abs(transmission(water) - target)
+    }
+  ];
+  for (const c of cases) {
+    c.xs = Array.from({length: Math.round((c.max-c.min)/c.step)+1}, (_, i) => c.min + i*c.step);
+  }
+
+  // Independent reproducible pseudo-random draws indexed by seed, case, grid point and stream.
+  function uniform(c, x, seed, stream) {
+    let v = (Number(seed) >>> 0) ^ Math.imul(c.id.charCodeAt(0), 0xf3a321ad)
+      ^ Math.imul(Math.round((x-c.min)/c.step)+1, 0x9e3779b9) ^ Math.imul(stream, 0x7f4a7c15);
+    v = Math.imul(v ^ (v >>> 16), 0x7feb352d);
+    v = Math.imul(v ^ (v >>> 15), 0x846ca68b);
+    return ((v ^ (v >>> 16)) >>> 0) / 4294967296 + 0.5 / 4294967296;
+  }
+  function measure(c, x, seed=42, noisy=true) {
+    const f = c.trueY(x);
+    if (!noisy || !c.noise) return f;
+    const z = Math.sqrt(-2*Math.log(uniform(c,x,seed,1))) * Math.cos(2*Math.PI*uniform(c,x,seed,2));
+    return Math.min(c.ymax, Math.max(c.ymin, f + c.noise*z));
+  }
+  function initial(c, seed=42, noisy=true) {
+    return c.init.map(x => ({x, y: measure(c,x,seed,noisy)}));
+  }
+
+  // E[max(0, gain + sd Z)] for a standard normal Z. For large negative z
+  // use the continued fraction of the Gaussian Mills ratio to avoid subtracting rounded tails.
+  function ei(gain, sd) {
+    const positive = Math.max(0, gain);
+    if (!(sd > 0)) return positive;
+    const a = Math.abs(gain)/sd;
+    if (a > 38) return positive;
+    const pdf = Math.exp(-0.5*a*a) / Math.sqrt(2*Math.PI);
+    if (a >= 2) {
+      let r=0;
+      for (let i=100; i>0; i--) r=i/(a+r);
+      return positive + sd*pdf*r/(a+r);
+    }
+    let term=a, sum=a;
+    for (let k=3; k<80; k+=2) {
+      term *= a*a/k;
+      sum += term;
+      if (term < 1e-17) break;
+    }
+    return positive + sd*Math.max(0, pdf-a*(0.5-sum*pdf));
+  }
+
+  // Matérn-3/2 covariance expressed in units of prior variance. Solve with L rather
+  // than forming K⁻¹. Return the uncertainty of the latent response, not future noise.
+  function fit(c, obs, {method='ei', beta=2, length=c.length, noisy=true, seed=42}={}) {
+    const n = obs.length, sign = c.minimize ? -1 : 1;
+    if (!n || !(length>0)) throw new RangeError('At least one observation and a positive length scale are required.');
+    const best = obs.reduce((a,b) => sign*(b.y-a.y)>0 ? b : a);
+    const seen = new Set(obs.map(o => o.x));
+    const kernel = (a,b) => {
+      const r=Math.sqrt(3)*Math.abs(a-b)/length;
+      return (1+r)*Math.exp(-r);
+    };
+    const ridge = (noisy ? (c.noise/c.amp)**2 : 0) + 1e-10;
+    const L = Array.from({length:n}, () => new Float64Array(n));
+    for (let i=0; i<n; i++) {
+      for (let j=0; j<=i; j++) {
+        let v = kernel(obs[i].x,obs[j].x);
+        for (let k=0; k<j; k++) v -= L[i][k]*L[j][k];
+        L[i][j] = (i===j) ? Math.sqrt(v+ridge) : v/L[j][j];
+      }
+    }
+    function solve(rhs) {
+      const a = new Float64Array(n);
+      for (let i=0; i<n; i++) {
+        let v=rhs(obs[i]);
+        for (let j=0; j<i; j++) v -= L[i][j]*a[j];
+        a[i]=v/L[i][i];
+      }
+      return a;
+    }
+    const z=solve(o=>o.y-c.prior);
+    let next=null, peak=null;
+    const points = c.xs.map(x=>{
+      const v=solve(o=>kernel(x,o.x));
+      let mu=c.prior, variance=1;
+      for (let i=0; i<n; i++) {
+        mu += v[i]*z[i];
+        variance -= v[i]*v[i];
+      }
+      const sd=c.amp*Math.sqrt(Math.max(0,variance));
+      let acq;
+      switch(method) {
+        case 'ei': acq=ei(sign*(mu-best.y),sd); break;
+        case 'ucb': acq=sign*mu+beta*sd; break;
+        case 'greedy': acq=sign*mu; break;
+        case 'explore': acq=sd; break;
+        case 'random': acq=uniform(c,x,seed,3); break;
+        default: throw new RangeError('Unknown acquisition method.');
+      }
+      const p={x,mu,sd,acq,seen:seen.has(x)};
+      if (!p.seen && (!next || acq>next.acq)) next=p;
+      if (!peak || sign*(mu-peak.mu)>0) peak=p;
+      return p;
+    });
+    return {points,next,best,peak};
+  }
+  return {cases, initial, measure, fit};
+})();
+
+const LESSONS = [
+  {
+    zh: {
+      title: '下一片薄膜要選幾度？',
+      lead: '你有 12 次實驗機會。做完 3 次起始實驗，還有 9 次可以找出更好的條件。',
+      body: '在 Cu₂O 案例中，改變沉積溫度，希望在相同量測條件下提高模擬光電流密度的絕對值 |J|。溫度和響應的關係一開始看不見，這就是黑箱。單靠 |J| 無法判定產氫選擇性。',
+      tryIt: '先別揭曉真實曲線。自己挑第 4 個溫度，說說為什麼值得用掉一次機會。',
+      voice: '想像你今天能做十二片氧化亞銅薄膜，前三片已經量完。第四片要靠近目前表現最好的溫度，還是試試沒做過的區域？先記下你的選擇。接下來，我們會看看電腦如何利用每一次量測，決定下一步。'
+    },
+    en: {
+      title: 'What temperature comes next?',
+      lead: 'You have 12 tests. After 3 initial measurements, you have 9 chances to improve the result.',
+      body: 'For Cu₂O, vary the deposition temperature to maximize the simulated photocurrent density magnitude |J| under fixed measurement conditions. The temperature–response curve is hidden. That makes this a black-box problem. Current alone cannot establish hydrogen selectivity.',
+      tryIt: 'Keep the true curve hidden. Pick a fourth temperature and explain why it deserves one of your remaining tests.',
+      voice: 'Imagine you can grow twelve cuprous oxide films today. You have already measured the first three. Would you grow the fourth near the best temperature so far, or try a part of the range you have never tested? Write down your choice. We will see how the computer uses each new measurement to make that decision.'
+    }
+  },
+  {
+    zh: {
+      title: '讀懂預測曲線和色帶',
+      lead: '高斯過程（GP）會在每個溫度估計平均響應 μ，以及我們對這個估計有多不確定。',
+      body: '色帶 μ ± 1.96σ 是模型對各點潛在響應的約 95% 後驗可信區間。下一次量測還有額外雜訊。Matérn 3/2 核的長度尺度越大，模型越傾向認為相隔較遠的溫度也會有相似的響應。',
+      tryIt: '固定量測點，先縮短再拉長長度尺度。觀察兩個量測點之間的色帶與曲線。',
+      voice: '請挑一個還沒做過的溫度，先看預測曲線的高度，再看上下色帶有多寬。寬度代表模型對這個位置的把握程度。現在試著把長度尺度拉大。即使量測資料完全相同，模型對相鄰溫度的推測也會跟著改變。'
+    },
+    en: {
+      title: 'Read the curve and the band',
+      lead: 'A Gaussian process (GP) estimates the mean response μ and its uncertainty at each temperature.',
+      body: 'The band μ ± 1.96σ is an approximate 95% pointwise posterior credible interval for the latent response. A future measurement has additional noise. A longer Matérn 3/2 kernel length scale makes the model expect similar responses over larger temperature differences.',
+      tryIt: 'Keep the observations fixed. Shorten the length scale, then increase it. Watch the curve and band between two observations.',
+      voice: 'Choose a temperature you have not tested. Look at the height of the predicted curve, then at the width of the band around it. A wider band means greater uncertainty. Now increase the length scale. Even with exactly the same measurements, the model changes how much one temperature tells us about another.'
+    }
+  },
+  {
+    zh: {
+      title: '該探索，還是把握機會？',
+      lead: '採集函數會替尚未測試的條件評分，幫你選出下一個實驗點。',
+      body: '以最大化 |J| 為例，期望改善量（EI）計算超過最佳觀測值的平均增益，沒超過就算零。信賴上界（UCB）用 μ + βσ 評分。β 越大，不確定性高的候選點就越有吸引力。',
+      tryIt: '先看 EI 選哪裡，再切到 UCB 並調高 β。這期間先不要新增量測，比較推薦點有沒有移動。',
+      voice: '一個溫度的預測值很高，另一個溫度的結果還很難猜。要怎麼選呢？期望改善量會同時考慮超越紀錄的機會，以及可能多出多少。信賴上界則讓你親自調整，願意為探索未知區域多給幾分。'
+    },
+    en: {
+      title: 'Explore or exploit?',
+      lead: 'An acquisition function scores untested conditions to guide the next experiment.',
+      body: 'When maximizing |J|, expected improvement (EI) averages the gain over the best observation, counting zero for outcomes below it. The upper confidence bound (UCB) scores each point as μ + βσ. A larger β gives more weight to uncertainty.',
+      tryIt: 'Check the EI suggestion. Switch to UCB and increase β without adding data. Does the suggested temperature move?',
+      voice: 'One temperature looks promising, while another is still a mystery. How do we choose? Expected improvement weighs both the chance of beating the record and how much we might beat it by. With the upper confidence bound, you decide how much extra credit a candidate gets for being uncertain. Compare their choices before running another experiment.'
+    }
+  },
+  {
+    zh: {
+      title: '最高讀值能重現嗎？',
+      lead: '即使製程條件相同，量測值也可能因雜訊而改變。',
+      body: '最佳觀測點是實際量到最高 |J| 的位置。模型最佳點則是所有候選點中，後驗平均值最高的位置，也可能還沒量過。兩者都需要獨立實驗驗證。',
+      tryIt: '在有雜訊的情況下完成一輪，再揭曉真實曲線。比較最高讀值、模型最佳點與真實峰值的位置。',
+      voice: '假設某一片薄膜的讀值特別高。它可能真的比較好，也可能只是剛好量得偏高。模型會參考附近的資料，所以推薦的條件可能和這片不同。回到實驗室時，可以在這兩個條件下各自重新製備多片樣品，比較平均值與變異。'
+    },
+    en: {
+      title: 'Will the record hold up?',
+      lead: 'Measurement noise can change the reading even when the process settings stay fixed.',
+      body: 'The best observed point has the highest measured |J|. The model’s pick has the highest posterior mean across all candidates and may still be untested. Both need independent validation.',
+      tryIt: 'Finish a run with noise on, then reveal the true curve. Compare the locations of the best observation, the model’s pick and the true peak.',
+      voice: 'Suppose one film gives an unusually high reading. The film might be better, or the measurement might have been lucky. The model also considers nearby observations, so it may favor another temperature. Back in the lab, grow several new films at each of the two temperatures and compare their averages and variability.'
+    }
+  },
+  {
+    zh: {
+      title: '怎麼公平比較策略？',
+      lead: '同樣做 12 次實驗，貝葉斯最佳化每次都能贏過隨機選點嗎？',
+      body: '每輪讓各策略共用起始點、預算和雜訊設定，並用相同的亂數種子配對比較。再換多個種子，觀察典型表現和變異。真實實驗還要先訂出可行範圍、量測規範與驗證計畫。',
+      tryIt: '比較 EI、UCB 和隨機選點。換幾個種子重跑，記錄第 6 次與第 12 次的最佳值，看看排名有沒有改變。',
+      voice: '一次比賽贏了，能說這個方法最適合實驗室嗎？試著換幾組亂數種子。每一組都讓不同策略從相同資料出發，花一樣多的實驗次數。最後比較各組的結果，看看哪個策略通常表現好，哪個策略的結果比較穩定。'
+    },
+    en: {
+      title: 'What makes a fair comparison?',
+      lead: 'With 12 tests each, will Bayesian optimization always beat random sampling?',
+      body: 'Within each comparison, match the initial points, budget, noise setting and random seed across strategies. Repeat with several seeds to assess typical performance and variability. In a real lab, define feasible bounds, a measurement protocol and a validation plan first.',
+      tryIt: 'Compare EI, UCB and random sampling across several seeds. Record the best result after tests 6 and 12. Does the ranking change?',
+      voice: 'If a strategy wins once, would you choose it for your lab? Try several random seeds. For each seed, start the strategies with the same data and give them equal numbers of tests. Then compare the runs. Which strategy usually does well, and which gives the most consistent results? Those can be different answers.'
+    }
+  }
+];
+
+const QUIZ = [
+  {
+    zh: {
+      q: '已做完 3 次起始實驗。哪個做法最能表現序列式貝葉斯最佳化？',
+      options: ['先排好剩下 9 個溫度，再一次量完', '量完第 4 點後更新模型，再選第 5 點', '每次都選和前一點最接近的溫度'],
+      why: '每次量測都會提供新資訊。更新模型後，下一點的預期表現和不確定性都可能改變。'
+    },
+    en: {
+      q: 'Three initial tests are complete. Which plan best illustrates sequential Bayesian optimization?',
+      options: ['Fix all nine remaining temperatures in advance.', 'Update the model after test 4 before choosing test 5.', 'Always choose the temperature closest to the previous one.'],
+      why: 'Each measurement provides new information. Updating the model can change both the expected response and uncertainty at the next candidate.'
+    },
+    correct: 1
+  },
+  {
+    zh: {
+      q: '某溫度的預測色帶很窄，但量測有雜訊。這代表什麼？',
+      options: ['下一次讀值一定落在色帶內', '這個溫度一定接近全域最佳點', '在模型假設下，該點的潛在響應較為確定'],
+      why: '色帶描述該點的潛在響應。預測下一次讀值還要加入量測雜訊，色帶寬度本身也無法說明響應高低。'
+    },
+    en: {
+      q: 'The band is narrow at one temperature, but measurements are noisy. What does this imply?',
+      options: ['The next reading must lie inside the band.', 'This temperature must be near the global optimum.', 'The model has relatively low uncertainty about the latent response there.'],
+      why: 'The band describes the latent response at this point. Predicting a new reading also requires measurement noise. Band width alone says nothing about response height.'
+    },
+    correct: 2
+  },
+  {
+    zh: {
+      q: '要最大化 |J|。甲點的 μ = 6、σ = 0.2，乙點的 μ = 5、σ = 1。若 β = 2，UCB 會選哪一點？',
+      options: ['乙點，因為它的 UCB 較高', '甲點，因為它的平均值較高', '兩點的 UCB 相同'],
+      why: '甲點的分數是 6 + 2 × 0.2 = 6.4，乙點是 5 + 2 × 1 = 7。這次乙點的探索加分足以彌補平均值的差距。'
+    },
+    en: {
+      q: 'Maximize |J|. At A, μ = 6 and σ = 0.2. At B, μ = 5 and σ = 1. With β = 2, which point does UCB prefer?',
+      options: ['B, because it has the higher UCB score.', 'A, because it has the higher mean.', 'The scores are tied.'],
+      why: 'A scores 6 + 2 × 0.2 = 6.4. B scores 5 + 2 × 1 = 7. Here the exploration bonus at B outweighs its lower mean.'
+    },
+    correct: 0
+  },
+  {
+    zh: {
+      q: '最高讀值出現在甲點，模型最看好乙點。要確認哪個製程較可靠，該怎麼做？',
+      options: ['直接採用甲點的單次最高值', '兩個條件都獨立製備多片，依同一規範量測', '把乙點的預測值當作新的量測值'],
+      why: '獨立製備與量測可以評估樣品間的差異和再現性。把預測值當成觀測值，會讓模型重複使用自己的推論。'
+    },
+    en: {
+      q: 'A has the best reading, but the model favors B. How can you check which process is more reliable?',
+      options: ['Accept the single highest reading at A.', 'Grow independent films at both settings and use the same measurement protocol.', 'Enter the prediction for B as a new measurement.'],
+      why: 'Independent films help assess sample variation and reproducibility. Treating a prediction as an observation would feed the model its own assumption.'
+    },
+    correct: 1
+  },
+  {
+    zh: {
+      q: '某輪 EI 用 12 次實驗勝過只做 8 次的隨機選點。要判斷策略優劣，最合適的下一步是什麼？',
+      options: ['只比較這一輪各自最好的數值', '只保留 EI 勝出的輪次', '統一預算與起始資料，用多個種子配對重跑'],
+      why: '不等的預算使比較失去公平性。配對重跑可以降低起點和運氣的影響，也能顯示結果有多穩定。'
+    },
+    en: {
+      q: 'EI wins after 12 tests against random sampling with 8 tests. What is the best next step?',
+      options: ['Compare only the best values from this run.', 'Keep only runs where EI wins.', 'Match budgets and starting data, then repeat with several paired seeds.'],
+      why: 'Unequal budgets confound the comparison. Paired runs reduce the influence of starting conditions and luck, and show how consistent the results are.'
+    },
+    correct: 2
+  }
+];
+
+// Local vector drawings of the teaching samples. Geometry is illustrative, not to scale.
+const paths={
+ lab:'M9 3h6M10 3v6L4 19q-1 2 2 2h12q3 0 2-2L14 9V3M8 14h8M10 17h.2M14 18h.2',
+ guide:'M12 6c-3-2-6-2-10-1v14c4-1 7-1 10 1 3-2 6-2 10-1V5c-4-1-7-1-10 1v14',
+ compare:'M3 3v17h18M7 16v-4M12 16V5M17 16V9',
+ quiz:'M8 5H5a1 1 0 0 0-1 1v14q0 1 1 1h14q1 0 1-1V6q0-1-1-1h-3M9 3h6v4H9zM8 14l3 3 5-6',
+ voice:'M3 15v-3a9 9 0 0 1 18 0v3M3 14a2 2 0 0 1 2-2h2v8H5a2 2 0 0 1-2-2zM21 14a2 2 0 0 0-2-2h-2v8h2a2 2 0 0 0 2-2z',
+ cu:'M9 14V5a3 3 0 1 1 6 0v9a5 5 0 1 1-6 0M12 9v9m-1-1h2v1h-2zM18 6h3M18 10h2',
+ sb:'M2 8l10-5 10 5-10 5zM2 12l10 5 10-5M2 16l10 5 10-5',
+ dye:'M12 2C10 6 5 11 5 15a7 7 0 1 0 14 0C19 11 14 6 12 2zM9 15a3 3 0 0 0 3 3',
+ reset:'M3 4v6h6M3 10a9 9 0 1 1 1 7',
+ info:'M12 11v5M12 7.6v.1M22 12a10 10 0 1 1-20 0 10 10 0 0 1 20 0',
+ arrow:'M4 12h16m-6-6 6 6-6 6',back:'M20 12H4m6-6-6 6 6 6',play:'M6 3l14 9-14 9z',pause:'M8 5v14M16 5v14',stop:'M5 5h14v14H5z',
+ next:'M5 5l10 7-10 7zM19 5v14',x:'M6 6l12 12M18 6 6 18',ok:'M4 12l5 5L20 6',
+ setup:'M3 7h3m5 0h10M3 17h10m5 0h3M6 5h5v4H6zM13 15h5v4h-5z',
+ record:'M4 4h16v16H4zM4 10h16M4 15h16M10 4v16',
+ down:'M5 15v5h14v-5M12 3v13m-5-5 5 5 5-5',
+ target:'M16 12a4 4 0 1 1-8 0 4 4 0 0 1 8 0M21 12a9 9 0 1 1-18 0 9 9 0 0 1 18 0M12 1v3M12 20v3M1 12h3M20 12h3',
+ eye:'M2 12Q12-3 22 12 12 27 2 12zM15 12a3 3 0 1 1-6 0 3 3 0 0 1 6 0',
+ sound:'M3 9h4l5-5v16l-5-5H3zM16 8q4 4 0 8M19 5q7 7 0 14',
+ globe:'M21 12a9 9 0 1 1-18 0 9 9 0 0 1 18 0M3 12h18M12 3q-8 9 0 18 8-9 0-18',
+ caret:'M6 9l6 6 6-6',flame:'M12 2l-1 6-4 1 2 3-6 6h7v4l5-8h6l-6-3 2-3-4 1z',
+ chart:'M2 18C10 18 7 5 12 5s2 13 10 13M2 21h20',
+ details:'M5 6h14M5 12h14M5 18h14',undo:'M4 11l6-6m-6 6 6 6m-5-6h9q6 0 6 7',
+};
+const I=(k,n=18)=>`<svg class="icon" width="${n}" height="${n}" viewBox="0 0 24 24" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="${paths[k]}"/></svg>`;
+const logo=`<svg aria-hidden="true" width="36" height="38" viewBox="0 0 40 42"><path fill="#132f4c" d="M2 30 20 40 38 30 32 26 20 33 8 26Z"/><path fill="#109b96" d="M2 21 20 31 38 21 32 17 20 24 8 17Z"/><path fill="#155dca" d="m2 12 18 10 18-10-18-10z"/><path fill="#53d6ce" d="m20 2 18 10-18 1z"/></svg>`;
+function specimen(c,x){
+ const sb=c.id==='sb',dye=c.id==='dye';
+ const grad=(id,stops,x2=1,y2=0)=>`<linearGradient id="${id}" x2="${x2}" y2="${y2}">${stops.map((col,i)=>`<stop offset="${i/(stops.length-1)}" stop-color="${col}"/>`).join('')}</linearGradient>`;
+ let def=grad('cap',sb?['#283978','#4362af','#83bdd8','#5568bb','#3b427d']:['#ab4628','#e88645','#ffc587','#e97b3c','#af431c'],.92,.35)+grad('side',sb?['#222b66','#586ea5']:['#823112','#cd5820'])+grad('substrate',['#41809b','#c6f8ff','#5dabca','#a1ddea','#4b819d'])+grad('glass',['#baf0f4','#f2faff','#90d9ee'],.5,1)+grad('edge',['#193557','#346699','#102d51'])+grad('base',['#147882','#52c2c2','#218894'])+grad('ray',['#ffb046','#ffcc67'],0,1)+grad('tint',['#5aacee','#1b67c4','#95ddff']);
+ const plate=(y,h,top,l,r,stroke)=>`<g transform="translate(0 ${y})"><path d="M93 0l112 45v${h}L93 ${h}z" fill="${l}"/><path d="M205 45 317 0v${h}L205 ${45+h}Z" fill="${r}"/><path fill="${top}" stroke="${stroke}" stroke-width=".9" d="m93 0 112-45 112 45-112 45z"/><path d="M205 45v${h}" stroke="#fff" opacity=".65"/></g>`;
+ const dot=(x,y,r,col)=>`<circle cx="${x}" cy="${y}" r="${r}" fill="${col}"/>`;
+ const tra=(u,v)=>[205+112*(u-v),67+45*(u+v-1)];
+ let lattice='',bonds='';
+ for(let i=0;i<=10;i++) {
+   let a=(i+.5)/11;
+   for(let j=0;j<=10;j++){
+    const b=(j+.5)/11,[x1,y1]=tra(a,b);
+    lattice+=dot(x1,y1,1.15+((i+j)%2)*.2,((i+j)%2)?'#fff5da':'#551c1f');
+   }
+   if(i%2===1)bonds+=`<path d="M${tra(a,0)}L${tra(a,1)}M${tra(0,a)}L${tra(1,a)}"/>`;
+ }
+ const beam=[0,1,2,3].map((i)=>`<g class="ray" style="animation-delay:-${i*.41}s" transform="translate(${160+i*29} ${52-10*Math.cos(i*1.35)})"><path d="M-14-34 0 0m-6-4 6 4 1-7" stroke="url(#ray)" stroke-width="2.1" fill="none" stroke-linecap="round" stroke-linejoin="round"/></g>`).join('');
+ const vessel=(x,y,f,label,val)=>`<g transform="translate(${x},${y})"><ellipse cx="0" cy="66" rx="56" ry="15" fill="#1c5377" opacity=".09"/><path d="M-42-48v96a42 12 0 0 0 84 0v-96" fill="url(#glass)" fill-opacity=".6" stroke="#84adc8" stroke-width="1.5"/><path d="M-40${48-f}v${f}a40 11 0 0 0 80 0v-${f}" fill="url(#tint)" opacity="${1-val/120}"/><ellipse cy="${48-f}" rx="40" ry="10" fill="#2895f0" opacity="${.9-val/120}"/><path d="M-33-34v74" stroke="white" stroke-width="5" stroke-linecap="round" opacity=".9"/><path d="M16-22h17M21-10h12M16 2h17M21 14h12M16 26h17" fill="none" stroke="#355c85" stroke-width="1.25"/><ellipse cy="-48" rx="43" ry="12" fill="#fff" fill-opacity=".45" stroke="#7baccc" stroke-width="1.5"/><text y="91" font-size="13.5" font-weight="700" text-anchor="middle" fill="#184060">${label}</text></g>`;
+ return `<svg class="specimen" aria-hidden="true" viewBox="0 0 415 202"><defs>${def}<pattern id="dotgrid" width="13" height="13" patternUnits="userSpaceOnUse"><circle cx="4" cy="4" r=".85" fill="#5996b8" opacity=".36"/></pattern><radialGradient id="fade"><stop offset="40%" stop-color="white"/><stop offset="100%" stop-color="white" stop-opacity="0"/></radialGradient><mask id="mask"><rect width="415" height="202" fill="url(#fade)"/></mask></defs>
+ <rect width="415" height="202" fill="url(#dotgrid)" mask="url(#mask)"/>
+ ${dye?vessel(135,91,8+80*(x/30),x+' mL',c.trans(x))+vessel(282,91,52,'T = 70%',70):`
+ <path d="M17 104 187 174 400 87M44 156 356 30M84 38 376 156M127 184 385 80" fill="none" stroke="#85acc6" opacity=".34" stroke-width="1" stroke-dasharray="4 5"/>
+ <path d="M72 145l133-54 133 54-133 54z" fill="#214d7a" opacity=".07"/>
+ ${plate(132,12,'url(#glass)','url(#substrate)','#5d9cba','#efffff')}
+ ${plate(111,8,'#5597b5','url(#edge)','#16314f','#93b4d2')}
+ ${plate(94,5,'url(#glass)','url(#base)','#09687f','#d1ffff')}
+ <path d="M93 67V132M317 67V132M205 112V176" stroke="#498da6" stroke-dasharray="2 4" opacity=".7"/>
+ ${plate(67,sb?4+Math.round(11*(x-c.min)/(c.max-c.min)):10,'url(#cap)','url(#side)',sb?'#222958':'#8b301a',sb?'#b9d8ff':'#ffcb91')}
+ <g fill="none" stroke="#fff" opacity=".43" stroke-width=".8">${bonds}</g><g opacity=".67">${lattice}</g>
+ ${beam}
+ <g font-size="14" fill="#325277" font-weight="600"><path d="M270 65h37l25-25h48M153 143H90l-21-21H15" fill="none" stroke="#628bab" stroke-width="1.2"/>${dot(270,65,3,'#fff')}${dot(153,143,3,'#ecffff')}<text x="333" y="32">${sb?'Sb₂Se₃':'Cu₂O'}</text><text x="15" y="115">${x} ${c.unit}</text></g>`}
+ </svg>`
+}
+
+// A single narration owner. Call speak directly from a click to preserve user activation.
+const Narrator = (() => {
+  let active = null;
+  const host = typeof window === 'undefined' ? globalThis : window;
+  // Preload the voice inventory, never the audio. Some browsers return [] on first access.
+  try { host.speechSynthesis?.getVoices(); } catch (_) {}
+
+  function choose(voices, lang) {
+    let best = null, bestScore = -1;
+    for (const voice of voices) {
+      const tag = (voice.lang || '').toLowerCase().replace(/_/g, '-');
+      let score = 0;
+      if (lang === 'zh') {
+        if (!/^(zh|cmn)(-|$)/.test(tag) ||
+            /-(hk|mo|yue)(-|$)/.test(tag) ||
+            /cantonese|廣東|广东|粵|粤|hokkien|閩南|闽南/i.test(voice.name)) continue;
+        score = /-tw\b/.test(tag) ? 30 : /-hant\b/.test(tag) ? 20 : 10;
+      } else {
+        if (!/^en(-|$)/.test(tag)) continue;
+        score = /-us\b/.test(tag) ? 30 : 10;
+      }
+      score += (voice.localService ? 2 : 0) + (voice.default ? 1 : 0);
+      if (score > bestScore) { best = voice; bestScore = score; }
+    }
+    return best;
+  }
+
+  function split(text, lang) {
+    const limit = lang === 'zh' ? 36 : 110;
+    const parts = [];
+    let buf = '';
+    for (const ch of text.trim().replace(/\s+/g, ' ')) {
+      if (buf.length >= limit) {
+        const boundary = Math.max(buf.lastIndexOf(' '), buf.lastIndexOf('，'), buf.lastIndexOf('、'));
+        const cut = boundary >= limit / 3 ? boundary + 1 : buf.length;
+        parts.push(buf.slice(0, cut).trim());
+        buf = buf.slice(cut);
+      }
+      buf += ch;
+      if (/[。！？!?]/.test(ch) || /\. $/.test(buf)) { parts.push(buf.trim()); buf = ''; }
+    }
+    if (buf.trim()) parts.push(buf.trim());
+    return parts.filter(Boolean);
+  }
+
+  function finish(run, status) {
+    if (!run || active !== run) return;
+    active = null;
+    clearTimeout(run.timer);
+    for (const u of run.queue) u.onstart = u.onend = u.onerror = null;
+    if (status !== 'ended' && run.queue.length) {
+      try { run.synth.cancel(); } catch (_) {}
+    }
+    run.notify(status);
+  }
+  function stop() { finish(active, 'stopped'); }
+
+  function speak(text, lang, rate, callback) {
+    stop();
+    const run = active = { queue: [], notify: typeof callback === 'function' ? callback : () => {} };
+    if ((lang !== 'zh' && lang !== 'en') || typeof text !== 'string' || !text.trim()) {
+      return finish(run, 'error');
+    }
+    try { run.synth = host.speechSynthesis; } catch (_) {}
+    const synth = run.synth;
+    if (!synth?.getVoices || !synth.speak || !host.SpeechSynthesisUtterance) {
+      return finish(run, 'unavailable');
+    }
+    const speed = [0.8, 1, 1.2].includes(Number(rate)) ? Number(rate) : 1;
+    run.notify('loading');
+    const wait = (fn, delay) => {
+      clearTimeout(run.timer);
+      run.timer = setTimeout(() => { if (active === run) fn(); }, delay);
+    };
+    const watchdog = ms => wait(() => finish(run, 'error'), ms);
+    const lines = split(text, lang);
+    let next = 0, started = false, retries = 24;
+    function load() {
+      if (active !== run) return;
+      let voice;
+      try { voice = choose(synth.getVoices() || [], lang); } catch (_) {}
+      if (!voice) {
+        if (retries-- > 0) return wait(load, 100);
+        return finish(run, 'unavailable');
+      }
+      try {
+        if (synth.paused && synth.resume) synth.resume();
+        watchdog(9000);
+        // Queue these short clips in the original gesture and retain all utterances
+        // until the final event. Older mobile engines may otherwise drop callbacks.
+        for (let i = 0; i < lines.length && active === run; i++) {
+          const u = new host.SpeechSynthesisUtterance(lines[i]);
+          run.queue.push(u);
+          u.voice = voice;
+          u.lang = voice.lang.replace(/_/g, '-');
+          u.rate = speed;
+          u.onstart = () => {
+            if (active !== run || i < next) return;
+            watchdog(27000 / speed);
+            if (!started) { started = true; run.notify('speaking'); }
+          };
+          u.onend = () => {
+            if (active !== run || i < next) return;
+            next = i + 1;
+            if (next === lines.length) finish(run, 'ended');
+            else watchdog(27000 / speed);
+          };
+          u.onerror = event => {
+            if (active !== run || i < next) return;
+            const missing = ['language-unavailable', 'voice-unavailable', 'synthesis-unavailable'];
+            finish(run, missing.includes(event?.error) ? 'unavailable' : 'error');
+          };
+          synth.speak(u);
+        }
+      } catch (_) { finish(run, 'error'); }
+    }
+    load();
+  }
+  return { speak, stop };
+})();
+
+/* Paired comparison. Each run shares the same starting data and noise field across methods. */
+const compareBO = (c, opts = {}, count = 1) => {
+  const N = Number(count);
+  if (!Number.isSafeInteger(N) || N < 1) throw new RangeError('The number of runs must be a positive integer.');
+  const sign = c.minimize ? -1 : 1, budget = 12;
+  const initialSeed = Number(opts.seed ?? 42);
+  const optimum = Math.max(...c.xs.map(x => sign * c.trueY(x)));
+  return ['ei','ucb','greedy','explore','random'].map(method => {
+    const mean = Array(budget).fill(0), m2 = Array(budget).fill(0);
+    let xbest = null, loss = 0;
+    for (let k = 0; k < N; k++) {
+      const seed = initialSeed + k;
+      const settings = {...opts, seed, method};
+      const obs = BO.initial(c, seed, settings.noisy);
+      let incumbent = obs[0];
+      for (let i = 0; i < budget; i++) {
+        if (i >= obs.length) {
+          const {x} = BO.fit(c, obs, settings).next;
+          obs.push({x, y: BO.measure(c, x, seed, settings.noisy)});
+        }
+        if (sign * (obs[i].y - incumbent.y) > 0) incumbent = obs[i];
+        // Welford's update for the distribution of the observed best after i+1 trials.
+        const delta = incumbent.y - mean[i];
+        mean[i] += delta / (k+1);
+        m2[i] += delta * (incumbent.y - mean[i]);
+      }
+      if (N === 1) xbest = incumbent.x;
+      // Score the selected condition against the noise-free grid optimum only after selection.
+      const regret = optimum - sign * c.trueY(incumbent.x);
+      loss += (regret - loss) / (k+1);
+    }
+    const sd = m2.map(v => N === 1 ? 0 : Math.sqrt(Math.max(0, v / (N-1))));
+    return {method, mean, sd, xbest, loss};
+  });
+};
+
+
+// Navigation and independent, in-memory runs. No class data leave the student's page.
+const $=id=>document.getElementById(id), t=(zh,en)=>lang==='zh'?zh:en;
+const views=['lab','guide','compare','quiz'],methods=['ei','ucb','greedy','explore','random'],budget=12;
+const colors=['#145fd4','#00877b','#cd5618','#7d53cc','#52637b'],patterns=['','9 3','3 3','8 3 2 3','1 5'];
+let lang='zh',view='lab',c=BO.cases[0],runs={},s,model,lesson=0,qIndex=0,answers=[],auto=null,noticeTimer,voiceRate=1,voicing=false,mode='single',mSeed=42;
+const settings=(k,seed=42,noisy=!!k.noise)=>({seed,noisy:noisy&&!!k.noise,length:k.length,beta:2,method:'ei'});
+const fresh=(k,opts=settings(k))=>({opts:{...opts},obs:BO.initial(k,opts.seed,opts.noisy).map(o=>({...o,method:'init'})),manual:null,truth:false});
+const fmt=(x,n=2)=>Number.isFinite(x)?x.toFixed(n):'—', units=()=>c.minimize?t('百分點','pp'):'mA/cm²', xlab=()=>[t('沉積溫度','Deposition temperature'),t('薄膜厚度','Film thickness'),t('加水體積','Water added')][BO.cases.indexOf(c)];
+const ylab=()=>c.minimize?t('透光率絕對誤差','Absolute error in T'):t('光電流密度 |J|','Photocurrent density |J|');
+const names=()=>[t('Cu₂O 溫度','Cu₂O temperature'),t('Sb₂Se₃ 厚度','Sb₂Se₃ thickness'),t('染料稀釋','Dye dilution')];
+const methodName=(m,short=false)=>({ei:short?'EI':t('EI · 期望改善量','EI · Expected improvement'),ucb:short?'UCB':t('UCB · 信賴上界','UCB · Upper confidence bound'),greedy:t('只看平均值','Greedy'),explore:t('只看不確定性','Pure exploration'),random:t('隨機選點','Random'),manual:t('自主選點','Manual'),init:t('起始量測','Initial')})[m];
+const textMethods=()=>({
+ ei:t('同時考慮打破紀錄的機會，以及可能改善的幅度。','Weighs the chance of beating the record and the size of the gain.'),
+ ucb:t('β 越大，越優先探索不確定性高的條件。','Increase β to give more weight to uncertain conditions.'),
+ greedy:t('只看預測平均值，可能會停在局部最佳點附近。','Focuses on the best predicted mean. It can get stuck at a local optimum.'),
+ explore:t('只找模型最不確定的位置，不考慮預測值高低。','Picks the largest uncertainty, regardless of the predicted mean.'),
+ random:t('依種子隨機排序未測點，不用預測結果選點。','Ranks untested points randomly using the seed, ignoring the predictions.')});
+const h=(key,color='')=>key?I(key):'', act=(a,label,icon='',cl='lightbtn',extra='')=>`<button type="button" class="${cl}" data-a="${a}" ${extra}>${h(icon)}${label}</button>`;
+const tool=(action,name,icon)=>act(action,'',icon,'tool',`aria-label="${name}" title="${name}"`);
+const select=(id,opts,current,lab)=>`<div class="select"><select id="${id}" aria-label="${lab}">${opts.map(([v,label])=>`<option value="${v}" ${v==current?'selected':''}>${label}</option>`).join('')}</select>${I('caret',16)}</div>`;
+const checkbox=(id,label,on,extra='')=>`<label class="check"><input type="checkbox" id="${id}" ${on?'checked':''} ${extra}>${label}</label>`;
+const range=(id,min,max,step,x,lab)=>`<input aria-label="${lab}" class="range" type="range" id="${id}" min="${min}" max="${max}" step="${step}" value="${x}">`;
+const stats=(a,b)=>`<div class="plotstats">${[a,b].map(z=>`<div><span class="eyelabel">${z[0]}</span><div class="stat">${z[1]}</div></div>`).join('')}</div>`;
+function msg(text){clearTimeout(noticeTimer);$('toast').textContent=text;$('toast').classList.add('show');noticeTimer=setTimeout(()=>$('toast').classList.remove('show'),3000)}
+const navTitle=()=>[t('模擬實驗室','Lab'),t('原理導讀','Learn'),t('策略比較','Compare'),t('學習檢核','Quiz')];
+function bar(){
+ document.documentElement.lang=t('zh-Hant-TW','en');document.title=t('貝葉斯最佳化實驗室','Bayesian Optimization Lab')+' · CYC Group';
+ $('skip').textContent=t('跳至主要內容','Skip to main content');
+ $('bar').innerHTML=`<button data-a="lab" class="brand" aria-label="CYC Group BO Lab">${logo}CYC Group <small>BO LAB</small></button>
+ <nav class="nav" aria-label="${t('主選單','Main navigation')}">${views.map((v,i)=>act(v,navTitle()[i],v,view===v?'active':'',view===v?'aria-current="page"':'')).join('')}</nav>
+ <div class="actions">${act('audio',`<span>${t('語音導覽','Audio guide')}</span>`,'voice','inline',`aria-label="${t('語音導覽','Audio guide')}"`)}<div class="langs">${act('zh','中','',lang==='zh'?'active':'',`aria-label="繁體中文" aria-pressed="${lang==='zh'}"`)}${act('en','EN','',lang==='en'?'active':'',`aria-label="English" aria-pressed="${lang==='en'}"`)}</div></div>`;
+ $('footer').innerHTML=`<div>CYC Group &nbsp;·&nbsp; ${t('國立臺灣海洋大學','National Taiwan Ocean University')} &nbsp; / &nbsp; ${t('全站使用模擬資料，僅供教學。','Synthetic data for teaching only.')}</div><div class="footlinks">${act('sources',t('模型與參考資料','Model & references'),'','')}<a target="_blank" rel="noopener" href="https://cychen0111.github.io/CYCGROUP/sbsse-pec/${lang==='en'?'#en-intro':'#intro'}">Sb₂(S,Se)₃ PEC ↗</a></div>`
+}
+function cases(){
+ return `<div class="casebar" role="group" aria-label="${t('選擇實驗','Select experiment')}">${BO.cases.map((d,i)=>act('case-'+d.id,names()[i],d.id,c===d?'active':'',`aria-pressed="${c===d}"`)).join('')}</div>`
+}
+function current(){return model.points.find(p=>p.x===s.manual)||model.next}
+function done(){return s.obs.length>=budget}
+const sign=()=>c.minimize?-1:1;
+const truthOpt=()=>c.xs.reduce((a,b)=>sign()*c.trueY(b)>sign()*c.trueY(a)?b:a);
+function fit(){model=BO.fit(c,s.obs,s.opts)}
+function updateArt(){
+ if($('art'))$('art').innerHTML=specimen(c,done()?model.best.x:current().x)
+}
+function lab(){
+ const question=[t('只有 12 次模擬實驗，哪個 Cu₂O 沉積溫度能讓光電流密度 |J| 最高？','Which Cu₂O deposition temperature gives the largest |J| in 12 simulated trials?'),t('固定量測條件，如何用 12 次模擬實驗找到 |J| 最高的 Sb₂Se₃ 厚度？','Find the Sb₂Se₃ thickness that maximizes |J| in 12 simulated trials.'),t('模擬稀釋 1 mL 染料。加多少水能讓透光率最接近 70%？','Simulate adding water to 1 mL of dye. How close can you get to 70% transmittance?')][BO.cases.indexOf(c)];
+ $('main').innerHTML=`<div class="wrap"><section class="hero"><div><div class="eyebrow">${t('Bayesian Optimization','CYC Group  /  Materials Science')}</div><h1>${t('貝葉斯最佳化實驗室','Bayesian Optimization Lab')}</h1><p>${question}</p>${cases()}</div>
+ <div class="heroart" id="art"></div></section>
+ <div class="layout"><section class="card box" id="graph"></section><section class="card panel" id="panel"></section></div>
+ <section class="card box below" id="journal"></section></div>`;
+ redraw()
+}
+function redraw(){
+ fit();updateArt();graph();panel();journal()
+}
+function graph(){
+ const b=model.best,m=model.peak;
+ const stat=(val,x)=>`${fmt(val)} <span>${units()}</span> <span class="at">· ${x} ${c.unit}</span>`;
+ $('graph').innerHTML=`<div class="line"><div class="row"><h2>${t('高斯過程預測','Gaussian process')}</h2>${tool('how',t('如何讀圖','How to read the plot'),'info')}</div>${checkbox('truth',t('顯示真實曲線','Show truth'),s.truth)}</div>
+ <div class="legend"><span><i class="obs"></i>${t('量測點','Observed')}</span><span><i></i>${t('預測平均值','Mean')}</span><span><i class="band"></i>${t('95% 可信區間','95% credible interval')}</span>${!done()?`<span><i class="next"></i>${s.manual!=null?t('自主選點','Your pick'):t('建議選點','Suggested')}</span>`:''}${s.truth?`<span><i class="truth"></i>${t('真實曲線','Truth')}</span>`:''}</div>
+ <div class="plot ${done()?'static':''}" id="plot"></div>
+ <div class="caption">${I('target',16)}${done()?t('本輪完成。比較量測、預測與真實最佳點的位置。','Run complete. Compare the observed, predicted and true optima.'):t('點選圖表或拖動滑桿，試試自己選下一個實驗條件。','Click the plot or drag the slider to choose your own test.')}</div>
+ ${stats([t('最佳量測值','Best observed'),stat(b.y,b.x)],[t('模型預測最佳值','Best predicted mean'),stat(m.mu,m.x)])}
+ ${s.truth?`<div class="notice">${t('網格上的真實最佳點','True optimum on the grid')}　<b>${truthOpt()} ${c.unit} · ${fmt(c.trueY(truthOpt()))} ${units()}</b>${c.minimize?' · T = '+fmt(c.trans(truthOpt()))+'%':''}</div>`:''}`;
+ drawPlot()
+}
+function panel(){
+ const n=s.obs.length,p=current(),m=s.opts.method,manual=s.manual!=null,b=model.best,last=s.obs[n-1],progress=`<div class="line"><h2>${done()?t('本輪完成','Run complete'):t('下一次實驗','Next experiment')}</h2><span class="budget">${t('已用','Used')} <b>${n}</b> / 12</span></div>
+ <div class="steps">${Array.from({length:12},(_,i)=>`<i class="${i<n?'filled':i===n?'active':''}"></i>`).join('')}</div>`;
+ if(done()){
+ $('panel').innerHTML=progress+`<div class="pick"><div class="eyelabel">${t('最佳量測條件','Best observed setting')}</div><div class="value">${b.x} <span>${c.unit}</span></div><b>${fmt(b.y)} ${units()}</b>${c.minimize?` · T = ${fmt(c.trans(b.x))}%`:''}</div><p>${t('如果只能再做一次獨立驗證，你會選最佳量測點，還是模型預測最佳點？','If you could validate just one more sample, would you choose the best observation or the model’s pick?')}</p><div class="below controls">${act('reveal',s.truth?t('隱藏真實曲線','Hide truth'):t('揭曉真實曲線','Reveal the truth'),'eye','primary')}</div><div class="below controls">${act('compare',t('策略比較','Compare'),'compare')}${act('export','CSV','down')}</div>${bottomControls()}`;return
+ }
+ $('panel').innerHTML=progress+`<div class="line"><label for="method" class="eyelabel">${t('選點策略','Selection strategy')}</label>${act('strategy',t('怎麼選？','How does it work?'),'','link')}</div>
+ <div style="margin-top:7px">${select('method',methods.map(x=>[x,methodName(x)]),m,t('選點策略','Selection strategy'))}</div>
+ <p class="note explain">${textMethods()[m]}</p>
+ ${m==='ucb'?`<div class="adv"><label class="line tiny" for="beta">${t('探索權重','Exploration weight')} β <b id="betaout">${s.opts.beta.toFixed(1)}</b></label>${range('beta',0,5,.1,s.opts.beta,'β')}</div>`:''}
+ <div class="pick"><div class="line"><span class="eyelabel" id="who">${manual?t('自主選點','Your pick'):t('建議','Suggested')} · ${xlab()}</span>
+ ${act('suggest',manual?t('回到建議','Use suggestion'):methodName(m,true),'','link',manual?'':'disabled')}</div>
+ <div class="value"><b id="xval">${p.x}</b><span>${c.unit}</span></div>
+ ${range('candidate',c.min,c.max,c.step,p.x,xlab())}
+ <div class="minmax"><span>${c.min} ${c.unit}</span><span>${c.max} ${c.unit}</span></div>
+ <div class="readout" id="pred">${prediction(p)}</div></div>
+ <div class="controls">${act('step',t('執行第 '+(n+1)+' 次實驗','Run trial '+(n+1)),'lab','primary',auto?'disabled':'')}${act('auto',auto?t('暫停','Pause'):t('連續執行','Auto'),auto?'pause':'play','lightbtn',`title="${t('依策略連續執行到第 12 次。','Run the strategy until trial 12.')} "`)}</div>
+ ${n>3?`<div class="last tiny" role="status">${I('ok',16)} ${t('剛完成','Last')}　${last.x} ${c.unit} → ${fmt(last.y)} ${units()}${c.minimize?' · T '+fmt(c.trans(last.x))+'%':''}</div>`:`<p class="note">${t('已完成 3 次起始量測，還可再做 9 次。','Three initial tests are complete. Nine remain.')}</p>`}
+ ${bottomControls()}`
+}
+function prediction(p){return `<span>${t('預測','Mean')} μ <b>${fmt(p.mu)}</b></span><span>${t('不確定性','Spread')} σ <b>${fmt(p.sd)}</b></span>`}
+function bottomControls(){return `<div class="line bottomctrl">${act('settings',t('模型設定','Settings'),'setup','inline')}<div class="row">${s.obs.length>3?tool('undo',t('退回上一步','Undo last trial'),'undo'):''}${act('reset',t('重設','Reset'),'reset','inline')}</div></div>`}
+function journal(){
+ let b=0;const rows=s.obs.map((o,i)=>{
+ const best=i===0||sign()*o.y>sign()*b;if(best)b=o.y;
+ return `<tr class="${o===model.best?'focusrow':''}"><td>${String(i+1).padStart(2,'0')}</td><td>${methodName(o.method,true)}</td><td>${o.x} ${c.unit}</td><td>${fmt(o.mu)}</td><td>${fmt(o.sd)}</td><td>${best?'<strong>'+fmt(o.y)+'</strong>':fmt(o.y)}</td>${c.minimize?'<td>'+fmt(c.trans(o.x))+'%</td>':''}<td>${fmt(b)}</td></tr>`
+ });
+ $('journal').innerHTML=`<div class="line"><div class="row"><h2>${t('實驗紀錄','Experiment log')}</h2><span class="labeltag">${t('模擬資料','Simulated')}</span></div>${act('export',t('匯出 CSV','CSV'),'down')}</div>
+ <div class="scroll"><table><thead><tr>${['#',t('選點方式','Method'),xlab(),t('量測前 μ','Pre-trial μ'),t('量測前 σ','Pre-trial σ'),ylab()+' ('+units()+')',...(c.minimize?['T (%)']:[]),t('至今最佳','Best so far')].map(z=>`<th>${z}</th>`).join('')}</tr></thead><tbody>${rows.reverse().join('')}</tbody></table></div>
+ <p class="note">${t('μ、σ 為各次量測前的模型估計，前三點是起始資料。','μ and σ are predictions immediately before each trial. The first three points form the initial dataset.')} ${t('僅供課堂練習，請勿用作實際製程參數。重新整理前可先匯出。','These simulated conditions are for teaching only. Export before refreshing.')}</p>`
+}
+
+// Aligned SVG plots use the same physical x coordinate for the posterior and acquisition.
+const svgText=(x,y,label,anchor='middle',color='#536c85',size=12,weight=500)=>`<text x="${x}" y="${y}" text-anchor="${anchor}" fill="${color}" font-size="${size}" font-weight="${weight}">${label}</text>`;
+const line=(x,y,x1,y1,color='#dce6f0',extra='')=>`<line x1="${x}" y1="${y}" x2="${x1}" y2="${y1}" stroke="${color}" ${extra}/>`;
+const point=(x,y,r,fill,stroke='#fff',w=2)=>`<circle cx="${x}" cy="${y}" r="${r}" fill="${fill}" stroke="${stroke}" stroke-width="${w}"/>`;
+function nice(x){if(x===0)return '0';return Math.abs(x)<.001||Math.abs(x)>9999?x.toExponential(1):parseFloat(x.toPrecision(3))+''}
+const pathD=(ps,X,Y)=>ps.map((p,i)=>(i?'L':'M')+X(p).toFixed(2)+' '+Y(p).toFixed(2)).join(' ');
+const clamp=(x,l,h)=>Math.min(h,Math.max(l,x));
+function drawPlot(){
+ const el=$('plot');if(!el)return;
+ const w=Math.floor(el.getBoundingClientRect().width);if(!w)return;
+ const small=w<500,l=small?35:43,r=w-(small?15:20),top=35,bot=small?199:226,at=bot+49,ab=at+(small?65:79),ht=ab+52;
+ const X=x=>l+(r-l)*(x-c.min)/(c.max-c.min),ps=model.points;
+ const gap=c.ymax/5,lo=Math.floor(Math.min(0,...ps.map(p=>p.mu-1.96*p.sd))/gap)*gap,hi=Math.ceil(Math.max(c.ymax,...ps.map(p=>p.mu+1.96*p.sd))/gap)*gap;
+ const Y=y=>bot-(bot-top)*(y-lo)/(hi-lo);
+ const m=s.opts.method,p=current(),amin=Math.min(0,...ps.map(p=>p.acq)),amax=Math.max(...ps.map(p=>p.acq),amin+1e-12);
+ const A=a=>ab-(a-amin)/(amax-amin)*(ab-at), P=x=>X(x.x),D=fn=>pathD(ps,P,fn);
+ let markup=`<defs><linearGradient id="cloud" x2="0" y2="1"><stop stop-color="#a0caff" stop-opacity=".74"/><stop offset="1" stop-color="#e0edff" stop-opacity=".68"/></linearGradient><linearGradient id="acq" x2="0" y2="1"><stop stop-color="#ffb76b" stop-opacity=".65"/><stop offset="1" stop-color="#fff0d9" stop-opacity=".6"/></linearGradient></defs>`;
+ const ticks=c.id==='sb'?5:6;
+ for(let i=0;i<=ticks;i++){
+ const v=c.min+(c.max-c.min)*i/ticks,x=X(v);markup+=line(x,top,x,bot,'#e4edf5','stroke-dasharray="3 4"')+line(x,at,x,ab,'#e4edf5','stroke-dasharray="3 4"')+svgText(x,ab+20,v)
+ }
+ for(let v=lo;v<=hi+.0001;v+=gap)markup+=line(l,Y(v),r,Y(v),v===0?'#adbed0':'#e4ecf4')+svgText(l-9,Y(v)+4,nice(v),'end');
+ const scoreLabel={ei:t('期望改善量 EI','Expected improvement · EI'),ucb:'UCB  '+(c.minimize?'−':'')+'μ + βσ',greedy:t('平均值評分','Mean score'),explore:t('不確定性 σ','Uncertainty σ'),random:t('隨機分數','Random priority')}[m];
+ markup+=svgText(l,15,(c.minimize?t('絕對誤差','Error'):'|J|')+' ('+units()+')','start','#324e6c',12,600)+svgText(r,15,c.minimize?t('越小越好 ↓','Minimize ↓'):t('越大越好 ↑','Maximize ↑'),'end','#05776d',12,650);
+ markup+=`<path d="${D(d=>Y(d.mu+1.96*d.sd))}${pathD([...ps].reverse(),P,d=>Y(d.mu-1.96*d.sd)).replace('M','L')}Z" fill="url(#cloud)"/><path d="${D(d=>Y(d.mu))}" stroke="#2369dc" stroke-width="2.8" fill="none" stroke-linejoin="round"/>`;
+ if(s.truth)markup+=`<path d="${D(d=>Y(c.trueY(d.x)))}" stroke="#05816a" stroke-width="2.4" fill="none" stroke-dasharray="6 4"/>`;
+ markup+=svgText(l,at-15,scoreLabel,'start','#344e68',small?12:13,650)+svgText(r,at-15,done()?t('已完成','Complete'):nice(p.acq),'end','#ac4c12',12,650);
+ for(const v of [amin,(amin+amax)/2,amax]){
+ const str=nice(v);markup+=line(l,A(v),r,A(v))+svgText(l-7,A(v)+4,str,'end','#577088',str.length>5?9:11)
+ }
+ const trace=D(v=>A(v.acq));markup+=`<path d="${trace}L${r} ${ab}H${l}Z" fill="url(#acq)"/><path d="${trace}" stroke="#e87925" stroke-width="2.2" fill="none" stroke-linejoin="round"/>`;
+ for(const o of s.obs){
+ const v=ps.find(v=>v.x===o.x);
+ markup+=point(X(o.x),Y(o.y),5.7,'#132f50')+point(X(v.x),A(v.acq),3,'#fff','#96a5b4',1.5)
+ }
+ if(!done()){
+ const x=X(p.x),y=Y(p.mu),label=p.x+' '+c.unit,pw=Math.max(57,label.length*7.5+15),px=clamp(x,l+pw/2,r-pw/2);
+ markup+=line(x,top,x,bot,'#dd6f22','stroke-width="1.6" stroke-dasharray="5 4"')+line(x,at,x,ab,'#dd6f22','stroke-width="1.6" stroke-dasharray="5 4"')+
+ `<path d="M${x} ${y-7}l7 7-7 7-7-7z" fill="#ee7924" stroke="white" stroke-width="2"/>`+point(x,A(p.acq),5.5,'#ed7923')+
+ `<rect x="${px-pw/2}" y="${top-7}" width="${pw}" height="22" rx="5" fill="#ffebd7" stroke="#f6c090"/>`+svgText(px,top+8,label,'middle','#a1430e',12,700)
+ }
+ markup+=svgText((l+r)/2,ht-5,xlab()+' ('+c.unit+')','middle','#344e68',13,600);
+ const desc=t('上圖顯示高斯過程的後驗平均值與不確定性。下圖為各點的選點分數。','Posterior mean and uncertainty above, acquisition scores below.');
+ el.innerHTML=`<svg width="${w}" height="${ht}" viewBox="0 0 ${w} ${ht}" role="img" aria-label="${desc}">${markup}<g id="hover"></g></svg><div class="tip" hidden id="tip"></div>`;
+ function candidate(e){const xx=e.clientX-el.getBoundingClientRect().left;return ps[clamp(Math.round((xx-l)/(r-l)*(ps.length-1)),0,ps.length-1)]}
+ el.onpointermove=e=>{
+ if(e.pointerType==='touch')return;
+ const v=candidate(e),x=X(v.x),measured=s.obs.find(o=>o.x===v.x),tip=$('tip');
+ $('hover').innerHTML=line(x,top,x,bot,'#627b9b','stroke-dasharray="3 2"')+point(x,Y(v.mu),4,'#1d62d4');tip.hidden=false;
+ tip.innerHTML=`<strong>${v.x} ${c.unit}</strong>μ = ${fmt(v.mu)}　σ = ${fmt(v.sd)}<br>${t('分數','Score')}　${nice(v.acq)}${measured?'<br>'+t('已量測','Observed')+'　'+fmt(measured.y):''}${s.truth?'<br>'+t('真值','Truth')+'　'+fmt(c.trueY(v.x)):''}`;
+ tip.style.left=clamp(x+(x>w/2?-tip.offsetWidth-14:14),0,w-tip.offsetWidth)+'px';tip.style.top='55px'
+ };
+ el.onpointerleave=()=>{if($('tip')){$('tip').hidden=true;$('hover').innerHTML=''}};
+ el.onclick=e=>{if(!done()&&!auto){let v=candidate(e);if(v.seen){msg(t('這個條件已量測，請選其他位置。','Already measured. Choose an untested point.'));return}s.manual=v.x;graph();panel();updateArt();if(innerWidth<790)$('panel').scrollIntoView({block:'center',behavior:'smooth'})}}
+}
+function step(){
+ if(done())return;
+ const p=current();s.obs.push({x:p.x,y:BO.measure(c,p.x,s.opts.seed,s.opts.noisy),mu:p.mu,sd:p.sd,score:p.acq,method:s.manual!=null?'manual':s.opts.method,policy:s.opts.method,length:s.opts.length,beta:s.opts.beta,revealed:s.truth});
+ s.manual=null;if(done())stopAuto();redraw()
+}
+function stopAuto(){clearInterval(auto);auto=null}
+function download(rows,name){
+ const a=document.createElement('a'),url=URL.createObjectURL(new Blob(['\uFEFF'+rows.map(row=>row.map(z=>String(z??'')).join(',')).join('\r\n')],{type:'text/csv;charset=utf-8'}));
+ a.href=url;a.download='CYC_BO_'+c.id+'_'+name+'.csv';document.body.append(a);a.click();a.remove();setTimeout(()=>URL.revokeObjectURL(url),2000)
+}
+function exportCSV(){
+ let best=s.obs[0].y;
+ const data=s.obs.map((o,i)=>{if(sign()*o.y>sign()*best)best=o.y;
+ return ['synthetic',c.id,s.opts.seed,s.opts.noisy?c.noise:0,c.minimize?'min':'max',i+1,o.method,o.x,o.y,best,o.mu,o.sd,o.policy,o.score,o.length,o.beta,o.revealed,c.minimize?c.trans(o.x):'']});
+ download([['data','case','seed','noise_sd','direction','trial','selection','x_'+({cu:'degC',sb:'nm',dye:'mL'})[c.id],c.minimize?'abs_error_pp':'abs_J_mA_cm2','best_observed','mu_before','sigma_before','acquisition','score_before','length_scale','beta','truth_visible_at_choice','transmission_pct'],...data],'trials_'+s.opts.seed)
+}
+
+function pagehead(eyebrow,title,p,extra=''){return `<div class="pagehead"><div class="eyebrow">${eyebrow}</div><h1>${title}</h1><p>${p}</p>${extra}</div>`}
+function voicePlayer(text){
+ return `<div class="voiceblock"><div class="line"><div class="row">${act('speak',t('播放講解','Listen'),'sound','soft','id="listen"')}${select('rate',[.8,1,1.2].map(v=>[v,v+'×']),voiceRate,t('語速','Speech rate'))}</div><span class="tiny" id="vstatus" aria-live="polite">${t('裝置語音','Device voice')}</span></div><p id="vtext">${text}</p></div>`
+}
+function listen(){
+ if(voicing){Narrator.stop();return}
+ const btn=$('listen'),status=$('vstatus'),vtext=$('vtext').textContent;
+ Narrator.speak(vtext,lang,voiceRate,state=>{
+ voicing=state==='loading'||state==='speaking';
+ btn.innerHTML=voicing?I('stop')+t('停止','Stop'):I('sound')+t('播放講解','Listen');
+ status.textContent=({loading:t('載入語音…','Loading voice…'),speaking:t('朗讀中','Speaking'),ended:t('朗讀完成','Finished'),error:t('未能播放，請閱讀下方講稿。','Could not play. Use the transcript.'),unavailable:t('此裝置缺少對應語音，請閱讀下方講稿。','No matching voice. Use the transcript.'),stopped:t('已停止','Stopped')})[state]
+ })
+}
+function guide(){
+ const entry=LESSONS[lesson][lang];
+ const math=['x → f(x) + ε → y','μ(x) ± 1.96 σ(x)','EI = E[max(0, f(x) − y★)]　 ·　 UCB = μ + βσ','arg max yᵢ　 ↔　 arg max μ(x)','3 + 9 = 12'][lesson];
+ $('main').innerHTML=`<div class="wrap reading">
+ ${pagehead('01 — 05   /   Cu₂O',t('從量測到選點','From data to decisions'),t('貝葉斯最佳化（BO）先用少量資料估計未知的響應，再結合預期表現與不確定性，選擇值得做的下一次實驗。量完一點，就更新一次模型。','Bayesian optimization (BO) uses limited data to estimate a hidden response. It weighs performance and uncertainty to choose the next test, then updates its model with the new measurement.'))}
+ <div class="lessonlayout"><div class="card chapters">${LESSONS.map((v,i)=>act('lesson-'+i,`<span class="num">0${i+1}</span>${v[lang].title}`,'',lesson===i?'active':'')).join('')}</div>
+ <article class="card box article"><div class="eyebrow">${t('第 '+(lesson+1)+' 節','Lesson '+(lesson+1))} / 5</div><h2>${entry.title}</h2><p class="lead">${entry.lead}</p>
+ <div class="math">${math}</div><p>${entry.body}</p>
+ ${voicePlayer(entry.voice)}
+ <div class="activity"><h3>${I('lab')} ${t('換你試試','Try it')}</h3><p>${entry.tryIt}</p>${act('try',lesson===4?t('比較策略','Compare strategies'):t('前往 Cu₂O 實驗','Open Cu₂O lab'),'arrow','link')}</div>
+ <div class="line below">${act('prev',t('上一節','Previous'),'back','inline',lesson?'':'disabled')}${act('next',lesson===4?t('進入檢核','Take quiz'):t('下一節','Next lesson'),'arrow','primary')}</div></article></div></div>`
+}
+let results=[];
+function compare(){
+ const multi=mode==='multi',n=multi?20:1;
+ results=compareBO(c,{...s.opts,seed:mSeed},n);
+ const col=(i)=>`<span class="methodtag" style="--color:${colors[i]}">${methodName(methods[i],true)}</span>`;
+ const strategyToggle=()=>`<div class="segs">${['single','multi'].map((m,i)=>act('mode-'+m,i?t('20 輪','20 runs'):t('單輪','1 run'),'',m===mode?'active':'')).join('')}</div>`;
+ $('main').innerHTML=`<div class="wrap">
+ ${pagehead('Strategy comparison',t('用相同預算比較五種策略','Five strategies, one budget'),t('每輪從相同 3 點出發，分別選完 9 個新條件。各策略獨立重跑，不會改動你的實驗紀錄。','Each strategy starts with the same three trials, then chooses nine more. Your lab log stays intact.'),cases())}
+ <div class="card box">
+ <div class="line wrapline"><h2>${multi?t('歷次最佳量測值的跨輪平均','Mean best observation across runs'):t('歷次最佳量測值','Best observation so far')}</h2><div class="subline">${strategyToggle()}<label class="tiny" for="cseed">${t('起始種子','Start seed')} <input type="number" id="cseed" min="1" max="99999" value="${mSeed}"></label>${act('recompare',t('重跑','Run'),'reset','soft')}</div></div>
+ <div class="legend cmp-legend">${results.map((d,i)=>col(i)).join('')}</div>
+ <div id="cmpplot" class="plot static"></div>
+ <div class="line wrapline"><p class="tiny">${t('種子','Seeds')} ${mSeed}${multi?'–'+(mSeed+19):''}  ·  β = ${s.opts.beta}  ·  ℓ = ${s.opts.length} ${c.unit}  ·  ${t('雜訊標準差','Noise SD')} = ${s.opts.noisy?c.noise:0}</p>${act('settings',t('模型設定','Settings'),'setup','inline')}</div>
+ <div class="scroll"><table><thead><tr>${[t('策略','Strategy'),t('第 6 次','Trial 6'),t('第 12 次','Trial 12'),multi?t('第 12 次標準差','Trial 12 SD'):t('最佳量測條件','Best setting'),t('真實差距 ↓','True gap ↓')].map(x=>`<th>${x}</th>`).join('')}</tr></thead>
+ <tbody>${results.map((d,i)=>`<tr><td>${col(i)}</td><td>${fmt(d.mean[5],3)}</td><td>${fmt(d.mean[11],3)}</td><td>${multi?fmt(d.sd[11],3):d.xbest+' '+c.unit}</td><td>${fmt(d.loss,3)}</td></tr>`).join('')}</tbody></table></div>
+ <p class="note">${t('真實差距取第 12 次時最佳量測條件的無雜訊真值，與網格真實最佳值相減後取絕對值。越接近零越好。20 輪模式顯示各輪結果的平均及樣本標準差。','True gap is the absolute difference between the noise-free value at the best observed setting after 12 trials and the grid optimum. Smaller is better. The 20-run view reports means and sample standard deviations.')} ${units()} · ${c.minimize?t('量測誤差越小越好。','Minimize error.'):t('光電流絕對值越大越好。','Maximize |J|.')}</p>
+ <div class="line below wrapline"><span class="tiny">${t('同一輪中，各策略若選到同一點，會得到相同的模擬讀值。','Within a run, a given setting gives every method the same reading.')}</span>${act('compare-export',t('比較表 CSV','Export CSV'),'down')}</div></div>
+ <div class="card box below"><h2>${t('課堂討論','Discuss in pairs')}</h2><p class="note big">${t('先預測哪一種策略會勝出。比較第 6 次與第 12 次的排名，再用 20 輪重跑。最佳量測值最高的策略，真實差距也最小嗎？如果關閉雜訊，為什麼有些策略的標準差會變成零？','Predict a winner. Compare rankings after 6 and 12 trials, then repeat over 20 seeds. Does the best observed result give the smallest true gap? Why does disabling noise remove the spread for some methods?')}</p>
+ ${act('lab',t('回到實驗室','Return to lab'),'back','inline')}</div></div>`;drawCompare()
+}
+function drawCompare(){
+ const el=$('cmpplot');if(!el)return;
+ const w=Math.floor(el.getBoundingClientRect().width);if(!w)return;
+ const l=38,r=w-14,top=35,b=w<500?225:272,a=results.flatMap(d=>d.mean),lo=Math.max(0,Math.floor(Math.min(...a)-.3)),hi=Math.ceil(Math.max(...a)+.3),X=i=>l+(r-l)*i/11,Y=v=>b-(b-top)*(v-lo)/(hi-lo);
+ let g=svgText(l,16,ylab()+' ('+units()+')','start','#354c6b',12,650)+svgText((l+r)/2,b+45,t('累計實驗次數','Trials used'),'middle','#354c6b',13,600);
+ for(let i=0;i<=5;i++){
+ const y=lo+i*(hi-lo)/5;g+=line(l,Y(y),r,Y(y))+svgText(l-7,Y(y)+4,nice(y),'end')
+ }
+ for(let i=0;i<12;i++)g+=svgText(X(i),b+21,i+1)+line(X(i),top,X(i),b,'#e7edf5','stroke-dasharray="3 4"');
+ g+=`<rect x="${l}" y="${top}" width="${X(2)-l}" height="${b-top}" fill="#45617e" opacity=".06"/>`;
+ for(let i=4;i>=0;i--){const ps=results[i].mean.map((v,k)=>({v,k}));g+=`<path d="${pathD(ps,p=>X(p.k),p=>Y(p.v))}" stroke="${colors[i]}" stroke-width="2.5" fill="none" stroke-dasharray="${patterns[i]||'none'}" stroke-linecap="round"/>`+ps.map(v=>point(X(v.k),Y(v.v),3.4,colors[i],'white',1)).join('')}
+ el.innerHTML=`<svg width="${w}" height="${b+52}" role="img" aria-label="${t('五種策略的累計最佳結果','Running best for the five strategies')}">${g}</svg>`
+}
+function quiz(){
+ const score=answers.filter((v,i)=>v===QUIZ[i].correct).length;
+ const head=pagehead('Knowledge check',t('學習檢核','Check your understanding'),t('共 5 題。每題選擇後會顯示解析，切換語言可保留作答。','Five questions with explanations. Switching languages keeps your answers.'));
+ if(qIndex===QUIZ.length){
+ $('main').innerHTML=`<div class="wrap reading">${head}<div class="card box article"><div class="eyebrow">${t('答對題數','Score')}</div><h1>${score} / 5</h1>
+ ${QUIZ.map((q,i)=>`<div class="notice ${q.correct===answers[i]?'':'warn'}"><strong>${i+1}. ${q[lang].q}</strong>${t('你的答案','Your answer')}　${q[lang].options[answers[i]]}<br>${t('正確答案','Correct answer')}　${q[lang].options[q.correct]}<br>${q[lang].why}</div>`).join('')}
+ <div class="line below">${act('retry',t('重新測驗','Try again'),'reset')}${act('guide',t('複習原理','Review lessons'),'guide','primary')}</div></div></div>`;return
+ }
+ const q=QUIZ[qIndex],v=q[lang],ans=answers[qIndex],answered=ans!==undefined;
+ $('main').innerHTML=`<div class="wrap reading">${head}<div class="card box article"><div class="line"><div class="eyebrow">${t('第 '+(qIndex+1)+' 題','Question '+(qIndex+1))} / 5</div><span class="budget">${t('答對','Correct')} ${score} / 5</span></div>
+ <h2>${v.q}</h2><div class="options">${v.options.map((o,i)=>act('ans-'+i,`<span>${['A','B','C'][i]}</span>${o}${answered&&i===q.correct?I('ok'):''}`,'',answered?(i===q.correct?'correct':ans===i?'wrong':''):'',answered?'disabled':'')).join('')}</div>
+ ${answered?`<div class="notice ${ans===q.correct?'':'warn'}" role="status"><strong>${ans===q.correct?t('答對了','Correct'):t('正確答案為 ','Correct answer is ')+['A','B','C'][q.correct]}</strong>${v.why}</div>`:''}
+ <div class="line below">${act('review',t('複習對應章節','Review lesson'),'guide','inline')}${act('qnext',qIndex===4?t('查看結果','See results'):t('下一題','Next question'),'arrow','primary',answered?'':'disabled')}</div></div></div>`
+}
+
+function show(title,body){
+ stopAuto();if(view==='lab')panel();
+ const el=$('modal');el.innerHTML=`<div class="line"><h2 id="dtitle">${title}</h2>${tool('close',t('關閉','Close'),'x')}</div><div class="dbody">${body}</div>`;el.showModal();el.scrollTop=0
+}
+function closeModal(){Narrator.stop();if($('modal').open)$('modal').close();$('modal').innerHTML=''}
+function info(a){
+ const m=s.opts.method,dy=c.minimize;
+ if(a==='audio'){
+ if(view==='guide'){$('listen').scrollIntoView({block:'center'});listen();return}
+ const words=({
+ lab:t('先看上方藍線和深色量測點。藍色區域越寬，代表模型越不確定。下圖的橘線是選點分數。試著先挑選一個位置，再和系統建議的位置比較。每做一次實驗，兩張圖都會更新。','Start with the blue line and dark observations. A wider band means greater uncertainty. The orange plot scores the possible settings. Choose one yourself and compare it with the suggestion. Each new experiment updates both plots.'),
+ guide:LESSONS[lesson][lang].voice,
+ compare:t('灰色區域是共同的三個起始點。比較第六次與第十二次的結果，再切換到二十輪。薄膜量測可能受雜訊影響，試著看真實差距的排名有沒有改變。','The shaded area marks the three shared observations. Compare the rankings at trials six and twelve, then switch to twenty runs. Noise can affect the best result. See if the ranking changes when you compare the true gaps.'),
+ quiz:t('這裡有五個問題。選出你認為最合適的答案，再閱讀解析。如果還有疑問，可以回到對應的章節複習。','Choose one answer for each of the five questions and read the explanation. You can revisit the matching lesson before moving on.')
+ })[view];
+ show(t('語音導覽','Audio guide')+' · '+navTitle()[views.indexOf(view)],voicePlayer(words)+`<p class="note">${t('使用瀏覽器提供的語音，語音種類依裝置而異。原理導讀另有五節講解。','Uses a voice available to your browser. Five narrated lessons are available under Learn.')}</p>${act('guide',t('前往原理導讀','Go to lessons'),'guide','primary')}`)
+ }else if(a==='how'){
+ show(t('如何讀這兩張圖？','How to read the plots'),`<h3>${t('上圖 · 預測響應','Top · Predicted response')}</h3><p>${t('深色點是已量測的結果。藍線是高斯過程對未知響應的預測平均值。色帶以 μ ± 1.96σ 呈現各點潛在響應的約 95% 後驗可信區間。量測雜訊會讓新讀值有更大的變異。','Dark dots show measurements. The blue line is the posterior mean. The band shows an approximate 95% pointwise credible interval μ ± 1.96σ for the latent response. A fresh measurement has additional noise.')}</p>
+ <p>${t('模型未限制預測範圍，因此色帶可能低於零。模型預測最佳點也可能尚未量測。','This unconstrained model can place part of the band below zero. The best predicted setting can be untested.')}</p>
+ <h3>${t('下圖 · 下一個實驗','Bottom · Next test')}</h3><p>${t('橘線是每個位置的分數，越高越優先。空心圓標示已做過的條件，這輪不重複。橘色菱形是目前將執行的條件，點圖可自行更換。','The orange line gives higher scores to preferred conditions. Open circles mark tested settings, excluded from selection. The orange diamond marks your next test. Click the plot to change it.')}</p>
+ <div class="notice">${dy?t('以透光率與 70% 的差距為目標，單位是百分點，越低越好。加水量和顏色只作示意。','Minimize the absolute distance from 70% transmission in percentage points. Fill levels and colors are illustrative.'):t('在固定的模擬照光、電位與電解液條件下比較光電流密度絕對值。此練習無法推算實際產氫量或法拉第效率。','Compare photocurrent magnitudes at fixed simulated lighting, potential and electrolyte. These values cannot establish hydrogen production or Faradaic efficiency.')}</div>${act('guide',t('繼續學習','Explore the lessons'),'guide','primary')}`)
+ }else if(a==='strategy'){
+ show(t('為什麼選這個條件？','Why this setting?'),`<p>${dy?t('稀釋案例要最小化誤差，所以採用負誤差作為效用。','Minimize the dilution error by maximizing its negative.'):t('最大化模擬光電流密度的絕對值。','Maximize simulated photocurrent magnitude.')}</p>${methods.map(k=>{
+ const v=BO.fit(c,s.obs,{...s.opts,method:k}).next,eq={ei:dy?'E[max(0, y★ − f)]':'E[max(0, f − y★)]',ucb:(dy?'−μ':'μ')+' + βσ',greedy:dy?'−μ':'μ',explore:'σ',random:'U(0, 1)'}[k];
+ return `<div class="strow ${k===m?'chosen':''}"><div class="line"><strong>${methodName(k)}</strong>${done()?'':`<b class="no-wrap">${v.x} ${c.unit}</b>`}</div><div>${eq}${done()?'':' = '+nice(v.acq)}</div><p>${textMethods()[k]}</p></div>`}).join('')}<p class="note">${t('y★ 代表最佳量測值。分數只能在同一策略內比較。含雜訊時，此處的 EI 以最佳量測值近似門檻。','y★ is the best observation. Scores are only comparable within each method. With noise, EI here uses the observed best as an approximate threshold.')}</p>`)
+ }else if(a==='sources'){
+ show(t('模型與參考資料','Model & references'),`<p>${t('本教材由國立臺灣海洋大學 CYC Group 製作。所有案例均為合成教學函數，未使用未發表的量測資料。','Developed for CYC Group at National Taiwan Ocean University. All cases are synthetic teaching functions. No unpublished measurements were used.')}</p>
+ <h3>${t('目前案例','Selected case')} · ${names()[BO.cases.indexOf(c)]}</h3><p>${t('候選條件','Grid')}　${c.min}–${c.max} ${c.unit} · Δx = ${c.step} ${c.unit} · n = ${c.xs.length}</p>
+ <p>${t('固定參數的高斯過程。採用 Matérn 3/2 核，m 為常數先驗平均值，a 為先驗標準差，ℓ 為長度尺度。','Fixed Gaussian process with a Matérn 3/2 kernel, prior mean m, prior standard deviation a and length scale ℓ.')}</p>
+ <div class="math">k(x, x′) = a² (1 + r) exp(−r)<br>r = √3 |x − x′| / ℓ<br>m = ${c.prior} · a = ${c.amp} · ℓ = ${s.opts.length} ${c.unit}</div>
+ <p>${dy?t('1 mL 染料加水 x mL。透光率以百分數表示，T = 100 × 10^(−2.4/(1+x))。目標為最小化 |T − 70|。無量測雜訊。','Add x mL of water to 1 mL of stock. Transmittance in percent is T = 100 × 10^(−2.4/(1+x)). Minimize |T − 70| without measurement noise.'):t('兩種薄膜案例由數個高斯峰疊加，用以模擬多峰響應，並非實驗擬合。觀測可加入常態雜訊，並限制在模擬讀值範圍。每一輪不重複選點。','Film examples sum Gaussian peaks to mimic multiple optima. They are synthetic, without experimental fits. Optional Gaussian measurement noise is followed by clipping to the simulated range. No repeat visits within a run.')}</p>
+ <p>${t('本教材直接以 β 乘上標準差。含雜訊時以最佳量測值作為 EI 參考，未對未知最佳值積分。模型與選點均由瀏覽器即時計算。','Here β multiplies the standard deviation directly. With noise, EI uses the best observation without integrating over its latent value. Models and strategies run in the browser.')}</p>
+ <h3>${t('延伸閱讀','Further reading')}</h3>
+ <ul>${[['https://benderill.github.io/agent-O/','Optimization Live · Bayesian optimization'],['https://benderill.github.io/agent-O/lab/dilution.html','Optimization Live · Dilution lab'],['https://arxiv.org/abs/1807.02811','Frazier (2018) · A Tutorial on Bayesian Optimization'],['https://arxiv.org/abs/1506.01349','Frazier & Wang (2015) · Bayesian optimization for materials design'],['https://scikit-learn.org/stable/modules/generated/sklearn.gaussian_process.kernels.Matern.html','scikit-learn · Matérn kernel']].map(([url,v])=>`<li><a target="_blank" rel="noopener noreferrer" href="${url}">${v} ↗</a></li>`).join('')}</ul>
+ <p class="note">${t('教學流程參考 Optimization Live。本站的圖表、案例與程式均獨立製作。','The teaching sequence draws inspiration from Optimization Live. The simulations, graphics and implementation here are independent.')}</p>`)
+ }
+}
+function setup(){
+ const o=s.opts;
+ show(t('模型設定','Model settings'),`<label class="line" for="length">${t('長度尺度','Length scale')} ℓ <b id="lval">${o.length} ${c.unit}</b></label>${range('length',c.id==='sb'?10:c.step,c.length*3,c.id==='sb'?10:c.step,o.length,t('長度尺度','Length scale'))}
+ <p class="note">${t('拉長尺度會讓模型認為距離較遠的條件仍有關聯。套用後更新圖表，保留原有量測。','A longer scale correlates more distant settings. Applying it refits the same observations.')}</p>
+ <label class="line" for="weight">${t('UCB 探索權重','UCB exploration weight')} β <b id="bval">${o.beta.toFixed(1)}</b></label>${range('weight',0,5,.1,o.beta,'β')}
+ <hr>
+ <div class="line"><label for="seed">${t('模擬實驗亂數種子','Lab random seed')}</label><input id="seed" type="number" required min="1" max="99999" value="${o.seed}"></div>
+ ${c.noise?checkbox('noise',t('量測雜訊','Measurement noise')+' · SD = '+c.noise+' '+units(),o.noisy):`<p class="note">${t('染料案例固定無雜訊。','The dye simulation is noise-free.')}</p>`}
+ <div class="notice warn">${t('更改亂數種子或雜訊會重新產生此案例的 3 個起始點，清除本輪後續紀錄。比較頁可單獨設定比較種子。','Changing the lab seed or noise restarts this case with three initial observations. Compare has its own seed control.')}</div>
+ <div class="line">${act('defaults',t('填入預設值','Load defaults'),'reset','inline')}${act('apply',t('套用設定','Apply'),'ok','primary')}</div>`)
+}
+function apply(){
+ const o=s.opts;if(!$('seed').reportValidity()||!$('seed').value){$('seed').focus();return}
+ const n={...o,seed:+$('seed').value,length:+$('length').value,beta:+$('weight').value,noisy:!!$('noise')?.checked};
+ if(n.seed!==o.seed||n.noisy!==o.noisy){s=runs[c.id]=fresh(c,n);mSeed=n.seed}
+ else{s.opts=n;s.manual=null}
+ closeModal();render()
+}
+function targetHash(){return '#'+(lang==='en'?'en-':'')+view+(c.id==='cu'?'':'-'+c.id)}
+function render(){
+ s=runs[c.id]||(runs[c.id]=fresh(c));fit();bar();
+ ({lab,guide,compare,quiz})[view]();
+}
+function go(v,resetScroll=true){
+ stopAuto();closeModal();view=v;
+ const hash=targetHash();if(location.hash!==hash){try{history.replaceState(null,'',hash)}catch(e){location.hash=hash}}
+ render();if(resetScroll)window.scrollTo(0,0)
+}
+function readHash(){
+ const parts=location.hash.slice(1).split('-');
+ lang=parts[0]==='en'?'en':'zh';if(lang==='en'||parts[0]==='zh')parts.shift();
+ view=views.includes(parts[0])?parts[0]:'lab';c=BO.cases.find(z=>z.id===parts[1])||BO.cases[0];
+ stopAuto();closeModal();render()
+}
+function reset(){
+ show(t('重設本輪實驗？','Reset this run?'),`<p>${t('保留目前的模型與亂數種子，回到 3 個起始量測點。其他案例的紀錄會保留。','Keep the model settings and seed, return to three initial trials and keep the other cases intact.')}</p><div class="line">${act('close',t('取消','Cancel'))}${act('resetYes',t('重設本輪','Reset run'),'reset','primary')}</div>`)
+}
+document.addEventListener('click',e=>{
+ const btn=e.target.closest('[data-a]');if(!btn||btn.disabled)return;
+ const a=btn.dataset.a;
+ if(views.includes(a)){go(a);return}
+ if(a==='zh'||a==='en'){lang=a;go(view,false);return}
+ if(a.startsWith('case-')){c=BO.cases.find(k=>k.id===a.split('-')[1]);go(view,false);return}
+ if(a.startsWith('lesson-')){lesson=+a.split('-')[1];go('guide',false);return}
+ if(a.startsWith('mode-')){if(!$('cseed').reportValidity())return;mSeed=+$('cseed').value;mode=a.split('-')[1];compare();return}
+ if(a.startsWith('ans-')){answers[qIndex]=+a.split('-')[1];quiz();return}
+ if(['audio','how','strategy','sources'].includes(a)){info(a);return}
+ switch(a){
+ case 'speak':listen();break;
+ case 'close':closeModal();break;
+ case 'step':step();$('panel').querySelector('[data-a="step"],[data-a="reveal"]')?.focus({preventScroll:true});break;
+ case 'auto':
+ if(auto){stopAuto();panel()}else if(!done()){auto=setInterval(step,1200);step()}break;
+ case 'suggest':stopAuto();s.manual=null;redraw();break;
+ case 'reveal':s.truth=!s.truth;redraw();break;
+ case 'settings':setup();break;
+ case 'reset':reset();break;
+ case 'resetYes':s=runs[c.id]=fresh(c,s.opts);go('lab',false);break;
+ case 'undo':stopAuto();if(s.obs.length>3){s.obs.pop();s.manual=null;redraw()}break;
+ case 'defaults':$('seed').value=42;$('weight').value=2;$('length').value=c.length;$('bval').textContent='2.0';$('lval').textContent=c.length+' '+c.unit;if($('noise'))$('noise').checked=true;break;
+ case 'apply':apply();break;
+ case 'next':if(lesson<4){lesson++;go('guide')}else go('quiz');break;
+ case 'prev':if(lesson>0)lesson--;go('guide');break;
+ case 'try':c=BO.cases[0];go(lesson===4?'compare':'lab');break;
+ case 'review':lesson=qIndex;go('guide');break;
+ case 'retry':answers=[];qIndex=0;go('quiz');break;
+ case 'qnext':if(answers[qIndex]!=null){qIndex++;go('quiz')}break;
+ case 'recompare':
+ if($('cseed').reportValidity()&&$('cseed').value){mSeed=+$('cseed').value;compare();msg(t('已用所選種子重跑','Recomputed with the selected seed'))}break;
+ case 'export':exportCSV();break;
+ case 'compare-export':
+ download([['data','case','first_seed','n_runs','noise_sd','beta','length_scale','method',...Array.from({length:12},(_,i)=>'best_mean_'+(i+1)),...Array.from({length:12},(_,i)=>'best_SD_'+(i+1)),'x_best_if_single','mean_true_gap'],...results.map(d=>['synthetic',c.id,mSeed,mode==='multi'?20:1,s.opts.noisy?c.noise:0,s.opts.beta,s.opts.length,d.method,...d.mean,...d.sd,d.xbest,d.loss])],'comparison_'+mSeed);break;
+ }
+});
+document.addEventListener('change',e=>{
+ const el=e.target;
+ if(el.id==='method'){stopAuto();s.opts.method=el.value;s.manual=null;redraw();$('method').focus({preventScroll:true})}
+ if(el.id==='truth'){s.truth=el.checked;graph();$('truth').focus({preventScroll:true})}
+ if(el.id==='rate'){Narrator.stop();voiceRate=+el.value}
+});
+document.addEventListener('input',e=>{
+ const el=e.target;
+ if(el.id==='candidate'||el.id==='beta'){
+ if(auto){stopAuto();panel()}
+ if(el.id==='candidate'){
+ const val=+el.value,dir=val>=current().x?1:-1,ps=model.points.filter(v=>!v.seen);
+ let hit=ps.find(p=>p.x===val)||ps.filter(p=>(p.x-val)*dir>0).sort((a,b)=>dir*(a.x-b.x))[0]||ps.sort((a,b)=>Math.abs(a.x-val)-Math.abs(b.x-val))[0];
+ s.manual=hit.x
+ }else{s.opts.beta=+el.value;s.manual=null;fit();$('betaout').textContent=s.opts.beta.toFixed(1)}
+ $('candidate').value=current().x;$('xval').textContent=current().x;$('pred').innerHTML=prediction(current());$('who').textContent=(s.manual!=null?t('自主選點','Your pick'):t('建議','Suggested'))+' · '+xlab();
+ const btn=document.querySelector('[data-a="suggest"]');btn.disabled=s.manual==null;btn.textContent=s.manual!=null?t('回到建議','Use suggestion'):methodName(s.opts.method,true);
+ graph();updateArt()
+ }
+ if(el.id==='length')$('lval').textContent=el.value+' '+c.unit;
+ if(el.id==='weight')$('bval').textContent=(+el.value).toFixed(1)
+});
+$('modal').addEventListener('cancel',()=>{Narrator.stop();$('modal').innerHTML=''});
+$('skip').onclick=e=>{e.preventDefault();$('main').focus()};
+window.addEventListener('hashchange',readHash);
+window.addEventListener('pagehide',()=>{stopAuto();Narrator.stop()});
+let frame=0;
+document.addEventListener('visibilitychange',()=>{if(document.hidden&&auto){stopAuto();panel()}});
+
+window.addEventListener('resize',()=>{cancelAnimationFrame(frame);frame=requestAnimationFrame(()=>{drawPlot();drawCompare()})});
+readHash();
+
+</script>
+</body>
+</html>
