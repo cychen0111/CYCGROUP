@@ -4,7 +4,7 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
 <meta name="theme-color" content="#f3f7fa">
-<meta name="description" content="CYC Group · 國立臺灣海洋大學。透過中文旁白影片與實作認識貝葉斯最佳化和交互作用，再進行單參數、雙參數、Sb₂Se₃ 退火最佳化、Sb₂Se₃ 與 Co–Cu₂O 四參數模擬和 GP 動畫。Explore Bayesian optimization in a two-minute film and interactive labs.">
+<meta name="description" content="CYC Group · 國立臺灣海洋大學。透過中文旁白影片與實作認識貝葉斯最佳化和交互作用，再進行單參數、雙參數、Sb₂Se₃ 退火最佳化、Sb₂Se₃ 與 Co–Cu₂O 四參數模擬和 GP 動畫。Explore Bayesian optimization through a beginner lesson and interactive labs.">
 <title>貝葉斯最佳化實驗室 · CYC Group</title>
 <style>:root{--ink:#132b47;--muted:#526981;--light:#73859a;--border:#d9e3ed;--bg:#f3f7fb;--blue:#175bce;--teal:#087c74;--amber:#c65416;--orange:#ed7726;--wash:#edf4ff;--paper:white;--shadow:0 3px 9px #28496806,0 1px 2px #28496805;--radius:16px;--mono:"SFMono-Regular",Consolas,"Liberation Mono",monospace}
 *{box-sizing:border-box}body{margin:0;color:var(--ink);background:var(--bg);font:15px/1.62 -apple-system,BlinkMacSystemFont,"Segoe UI","Noto Sans TC","PingFang TC","Microsoft JhengHei",Arial,sans-serif;font-variant-numeric:tabular-nums;-webkit-font-smoothing:antialiased}
@@ -401,6 +401,107 @@ dialog{padding:24px 27px 26px;border:0;border-radius:18px;max-width:min(calc(100
 @media(max-width:342px){.bar .nav button{font-size:10px}}
 @media(min-width:791px) and (max-width:915px){.bar .brand{letter-spacing:0}.bar .brand img{width:52px;height:48px;margin:0}}
 @media(max-width:550px){.filmHead .filmCtas{display:grid;width:100%;grid-template-columns:repeat(2,minmax(0,1fr));gap:7px}.filmCtas button:first-child{grid-column:1/-1}.filmCtas button{padding:6px 4px;white-space:normal;justify-content:center;gap:5px}.filmCtas .icon{flex:none}}
+
+.fp-lab{container-type:inline-size;min-width:0;border:1px solid #d3e0ea;background:#fff;border-radius:16px;box-shadow:var(--shadow);color:#132b47;font-size:15px;line-height:1.58;font-variant-numeric:tabular-nums}
+.fp-lab .fp-top,.fp-lab .fp-choice,.fp-lab .fp-key,.fp-lab .fp-legend,.fp-lab .fp-legend span{display:flex;align-items:center;flex-wrap:wrap}
+.fp-lab .fp-top{justify-content:space-between;gap:10px 20px;padding:19px 23px 16px;border-bottom:1px solid #deE8f2}
+.fp-lab .fp-top>div{flex:1 1 470px}
+.fp-lab .fp-top h2{font-size:22px}
+.fp-lab .fp-top p{font-size:15px;color:#4a637a;max-width:96ch;line-height:1.6;margin:6px 0 0}
+.fp-lab button{min-height:41px;padding:7px 14px;color:#17558e;border-radius:8px;border:1px solid #c2d6e7;background:white;font-size:15px;font-weight:660;line-height:1.38;transition:background .15s}
+.fp-lab button:hover:not(:disabled){color:#0e4d95;background:#eaf3ff}
+.fp-lab .fp-twin{display:grid;grid-template-columns:minmax(0,1.54fr) minmax(355px,1fr);align-items:stretch}
+.fp-lab .fp-fig,.fp-lab .fp-lesson{min-width:0;padding:22px;align-content:center}
+.fp-lab .fp-key{justify-content:space-between;gap:4px 10px;margin:0 0 9px}
+.fp-lab .fp-key b{font-size:15px}
+.fp-lab .fp-high{color:#006a68;font-size:14px;font-weight:670}
+.fp-lab .fp-draw svg{display:block;width:100%;font-family:inherit;overflow:visible}
+.fp-lab .fp-axis{text-align:center;font-weight:620;font-size:14px;color:#233f60;margin:0 auto 12px}
+.fp-lab .fp-legend{gap:5px 18px;justify-content:center;font-size:13px;line-height:1.46;color:#405d78}
+.fp-lab .fp-legend span{gap:6px}
+.fp-lab .fp-legend i{display:inline-block;flex:none;width:18px;height:10px;border-radius:2px}
+.fp-lab .fp-legend .fp-mean,.fp-lab .fp-legend .fp-old{height:0;border-top:3px solid #1862c9}
+.fp-lab .fp-legend .fp-old{border-top:2px dashed #687c93}
+.fp-lab .fp-legend .fp-band{background:#d3e7ff}
+.fp-lab .fp-legend .fp-obs,.fp-lab .fp-legend .fp-new,.fp-lab .fp-legend .fp-pick{width:10px;height:10px;border-radius:50%;background:#132b47}
+.fp-lab .fp-legend .fp-new{background:#c7540e}
+.fp-lab .fp-legend .fp-pick{background:#fff;border:2px solid #00776c}
+.fp-lab .fp-lesson{border-left:1px solid #dbe6ef;background:#f7fafc;border-radius:0 0 16px 0}
+.fp-lab .fp-lesson h3{font-size:19px;line-height:1.38;margin:0 0 8px}
+.fp-lab .fp-lesson p{margin:0;color:#314f69;font-size:15px;line-height:1.6}
+.fp-lab .fp-lesson .fp-prompt{margin:15px 0;padding:12px 14px;border-left:3px solid #0b887e;background:#eaf6f5;color:#154c4c}
+.fp-lab .fp-lesson .fp-foot{margin:0 0 14px}
+.fp-lab button.fp-go{width:100%;background:#185cce;color:#fff;border-color:#185cce;min-height:45px}
+.fp-lab button.fp-go:hover:not(:disabled){background:#0b47a8;color:#fff}
+.fp-lab .fp-choice{margin:12px 0 10px;gap:8px;justify-content:space-between}
+.fp-lab .fp-choice>div{display:flex;gap:5px}
+.fp-lab .fp-switch{padding:5px 12px;font-size:14px;min-height:37px}
+.fp-lab .fp-switch[aria-pressed=true]{background:#0a746c;color:white;border-color:#0a746c}
+.fp-lab button.fp-switch[aria-pressed=true]:hover{background:#085952;color:#fff}
+.fp-lab table{width:100%;background:#fff;table-layout:fixed;border-collapse:collapse;line-height:1.35;white-space:normal}
+.fp-lab td,.fp-lab th{padding:5px 7px;border-bottom:1px solid #dce6ee;text-align:right;font-size:14px;line-height:1.45}
+.fp-lab th:first-child{width:40%;text-align:left}
+.fp-lab th{background:#eaf1f8;color:#294861;font-weight:650}
+.fp-lab tbody th{background:#fff;font-weight:500}
+.fp-lab .fp-win{font-weight:700;background:#e2f4ef;color:#006355}
+.fp-lab .fp-lesson .fp-rule{color:#536b82;font-size:13px;margin:4px 0 6px}
+.fp-lab .fp-lesson .fp-summary{font-weight:650;margin:0 0 10px;color:#105a57}
+.fp-lab .fp-pair{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:9px}
+.fp-lab .fp-pair button{padding-inline:4px}
+@container(max-width:810px){
+ .fp-lab .fp-twin{grid-template-columns:minmax(0,1fr)}
+ .fp-lab .fp-lesson{border:0;border-top:1px solid #dae5ed;border-radius:0 0 16px 16px}
+ .fp-lab .fp-fig,.fp-lab .fp-lesson,.fp-lab .fp-top{padding:17px}
+}
+@container(max-width:480px){
+ .fp-lab .fp-fig,.fp-lab .fp-lesson,.fp-lab .fp-top{padding:13px}
+ .fp-lab .fp-top h2{font-size:19px}
+ .fp-lab .fp-top p,.fp-lab .fp-lesson p{font-size:14.5px}
+ .fp-lab .fp-legend{justify-content:flex-start;gap:5px 12px}
+ .fp-lab .fp-axis{font-size:13px}
+ .fp-lab .fp-legend span{font-size:12.5px;gap:4px}
+ .fp-lab .fp-reset{padding:6px 11px;min-height:36px;font-size:14px}
+ .fp-lab .fp-switch{padding:5px 10px}
+ .fp-lab .fp-choice{gap:5px}
+ .fp-lab .fp-choice b{font-size:14px}
+ .fp-lab .fp-pair{gap:6px}
+ .fp-lab .fp-pair button{font-size:14px}
+ .fp-lab td,.fp-lab th{padding:5px 3px;font-size:13px}
+ .fp-lab .fp-key{margin-bottom:7px}
+}
+
+.vg.primer .vg-links{display:grid;grid-template-columns:repeat(3,minmax(0,1fr))}
+.primer .vg-links button{display:flex;align-items:center;justify-content:start;gap:8px;line-height:1.45;white-space:normal}
+.primer .vg-links button span{flex:none}
+.primer .vg-caption b{min-width:122px}
+.primer .vg-caption{min-height:92px}
+.vg .pr-section{margin:32px 0;scroll-margin-top:20px}
+.pr-section:focus{outline:0}
+.pr-section .pr-lead{display:flex;flex-wrap:wrap;gap:7px 16px;align-items:baseline;margin:0 0 13px}
+.pr-section .pr-lead h2,.pr-theory h2{font-size:21px}
+.pr-lead p,.pr-section article p,.pr-theory p,.pr-fine{color:#405c74;font-size:15px;line-height:1.75;margin:0}
+.pr-section .pr-group{display:grid;gap:15px;grid-template-columns:repeat(3,minmax(0,1fr))}
+.pr-section article{display:flex;flex-direction:column;align-items:flex-start;gap:9px;padding:19px 20px 21px;border:1px solid #d1e0ec;border-radius:13px;background:white}
+.pr-section article>span{color:#036d66;font-size:13px;letter-spacing:.3px;font-weight:650;line-height:1.6}
+.pr-section article h3,.pr-section article>a{color:#113553;font-weight:700;font-size:18px;margin:0;line-height:1.5}
+.pr-section article>a,.pr-section .pr-ep a{color:#1056ab;text-decoration:none}
+.pr-section article a:hover,.pr-section article a:focus-visible{text-decoration:underline;text-underline-offset:4px}
+.pr-section article p{margin-bottom:2px}
+.pr-section article button{font-size:14px;margin-top:auto;text-align:left;white-space:normal}
+.pr-section .pr-ep{display:flex;gap:13px;flex-wrap:wrap;font-size:14px;font-weight:650}
+.pr-theory details{border-bottom:1px solid #d2e0ea;padding:0 7px}
+.pr-theory h2{margin:0 0 11px}
+.pr-theory summary{cursor:pointer;color:#133e6b;font-size:16px;font-weight:650;padding:13px 0}
+.pr-theory p{padding:1px 0 16px;max-width:100ch}
+.pr-fine{margin-bottom:32px}
+.pr-mininav{display:flex;flex-wrap:wrap;gap:8px;align-items:center}
+.pr-mininav button{font-size:14px}
+.vg .pr-mininav .vg-pdf{white-space:normal}
+.vg .pr-mininav .lightbtn{min-height:38px;line-height:1.4;padding:7px 12px}
+.vg .vg-tools [data-scroll]{font-size:14px;color:#83f8dd;text-decoration:underline;text-underline-offset:4px;padding:4px}
+@media(max-width:1150px){.vg.primer .vg-links{grid-template-columns:repeat(2,minmax(0,1fr))}}
+@media(max-width:850px){.pr-section .pr-group{grid-template-columns:repeat(2,minmax(0,1fr))}.vg.primer .vg-caption{min-height:0}}
+@media(max-width:660px){.pr-section .pr-group{grid-template-columns:1fr}.pr-section article{padding:16px;gap:6px}.pr-section .pr-lead h2,.pr-theory h2{font-size:19px}.vg .pr-mininav .lightbtn{font-size:13px;min-height:35px;padding:5px 9px}.pr-section .pr-group{gap:10px}.vg .pr-section{margin:23px 0}.vg.primer .vg-links button{align-items:flex-start;flex-direction:column;gap:4px;font-size:14px;justify-content:flex-start}.vg.primer .vg-links button span{font-size:12px}.vg.primer .vg-links{gap:6px}.vg .vg-tools [data-scroll]{font-size:13px}.vg-head .pr-mininav{gap:6px}.primer .vg-caption b{max-width:100%}}
 </style></head>
 <body>
 <a class="skip" href="#main" id="skip">跳至主要內容</a>
@@ -2875,14 +2976,224 @@ const GPStory=(()=>{
  return {types,guide,mount,unmount,pause}
 })();
 
+// This short exercise has its own history. It shares the full Co–Cu₂O lab's
+// GP, acquisition functions and simulator. Only a student's click adds data.
+const FirstPick=(()=>{
+ let run,observer,frame;
+ const co=p=>p.x[0].toFixed(1);
+ const pct=n=>n.toFixed(1)+'%';
+ const val=n=>n.toFixed(2);
+ const group=(name,text,style='',extra='')=>`<button type="button" data-fp="${name}" class="fp-${style||'btn'}" ${extra}>${text}</button>`;
+ const start=()=>{
+  const d=GPData.config(true,false);
+  return {d,obs:d.seed.slice(),beta:1};
+ };
+ function mount(host){
+  observer?.disconnect();cancelAnimationFrame(frame);run=run||start();
+  const {d,obs}=run, get=key=>host.querySelector('.fp-'+key);
+  host.innerHTML=`<section class="fp-lab">
+    <div class="fp-top"><div><h2>${t('第六片薄膜，你會怎麼選？','Which film would you make sixth?')}</h2>
+     <p>${t('Co–Cu₂O 模擬實驗。只改鍍液中鈷的投料比，每次測試通過 8 C 電荷，目標是提高硝酸鹽還原產氨的法拉第效率（FE）。','Co–Cu₂O simulation. Vary only the cobalt fraction in the bath. Each nitrate reduction test passes 8 C of charge. Aim for a higher Faradaic efficiency (FE) for ammonia.')}</p></div>
+    ${group('reset',t('重新開始','Start over'),'reset')}</div>
+    <div class="fp-twin"><div class="fp-fig">
+     <div class="fp-key"><b>${t('產氨 FE (%)','NH₃ FE (%)')}</b><span class="fp-high"></span></div>
+     <div class="fp-draw"></div>
+     <div class="fp-axis">${t('鍍液中鈷的投料比 (mol%)','Cobalt in the bath (mol%)')}</div>
+     <div class="fp-legend"></div>
+    </div>
+    <div class="fp-lesson"><div class="fp-read" role="status" aria-atomic="true"></div><div class="fp-act"></div></div>
+    </div>
+   </section>`;
+  const root=get('lab'),draw=get('draw');
+  let model,line,old,pair,latest;
+  const top=p=>co(p)+' mol%';
+  function plot(phase=1){
+   const w=Math.max(210,Math.round(draw.clientWidth)),n=obs.length;
+   const h=Math.min(280,Math.max(184,.45*w)),x0=31,x1=w-14,y0=24,y1=h-25;
+   const x=v=>+(x0+(x1-x0)*v/8).toFixed(1),y=v=>+(y1-(y1-y0)*v/100).toFixed(1);
+   const text=(u,v,s,color='#516a81',bold=500,anchor='middle')=>`<text x="${u}" y="${v}" fill="${color}" font-size="${w<340?12:14}" font-weight="${bold}" text-anchor="${anchor}">${s}</text>`;
+   const path=(d,color,width=1,dash='')=>`<path d="${d}" fill="none" stroke="${color}" stroke-width="${width}" ${dash?'stroke-dasharray="'+dash+'"':''}/>`;
+   const dot=(u,v,r,fill,stroke)=>`<circle cx="${u}" cy="${v}" r="${r}" stroke="${stroke}" stroke-width="1.8" fill="${fill}"/>`;
+   const coords=(rows,sign=0)=>rows.map(q=>x(q.x[0])+','+y(q.mu+sign*1.96*q.sd));
+   const rows=old&&phase<1?line.map((p,i)=>({...p,mu:old[i].mu*(1-phase)+p.mu*phase,sd:Math.sqrt(old[i].sd**2*(1-phase)+p.sd**2*phase)})):line;
+   const name=t('橫軸為鍍液鈷投料比，縱軸為模擬產氨效率。各點依序為','Cobalt feed in mol% and simulated ammonia FE by film');
+   const info=obs.map(p=>co(p)+' mol% → '+pct(p.fe)).join(', ');
+   let s=`<svg viewBox="0 0 ${w} ${h}" role="img" aria-label="${name} · ${info}">`;
+   for(const k of [0,25,50,75,100]){
+    s+=path('M'+x0+' '+y(k)+'H'+x1,k?'#d9e4ef':'#9ab0c6')+text(x0-6,y(k)+4,k,'#516a81',500,'end');
+   }
+   for(const k of [0,2,4,6,8]){
+    s+=path('M'+x(k)+' '+y0+'V'+y1,'#e0eaf4')+text(x(k),y1+19,k);
+   }
+   s+='<polygon points="'+coords(rows,1).concat(coords(rows,-1).reverse()).join(' ')+'" fill="#cee4ff" fill-opacity=".87"/>';
+   if(old)s+=path('M'+coords(old).join('L'),'#687c93',1.65,'5 4');
+   s+=path('M'+coords(rows).join('L'),'#1862c9',2.55);
+   const picks=n===5?pair:n<5?[model.ei]:[];
+   for(const p of picks){
+    const X=x(p.x[0]),Y=y(p.mu);
+    s+=path('M'+X+' '+(y0-3)+'V'+(Y-4),'#00776c',1.4,'4 3');
+    s+=text(X,y0-8,co(p),'#006f63',750);
+    s+=dot(X,Y,5.1,'#fff','#00776c');
+   }
+   for(const p of obs){
+    const active=latest===p,X=x(p.x[0]),Y=y(p.fe);
+    s+=dot(X,Y,active?5.9:4.5,active?'#c7540e':'#132b47','#fff');
+    if(active){
+     const v=Math.max(15,Y-15);
+     s+=`<rect x="${X-24}" y="${v-14}" width="48" height="20" rx="5" fill="#fff1df"/>`+text(X,v,pct(p.fe),'#984000',750);
+    }
+   }
+   draw.innerHTML=s+'</svg>';
+  }
+  function explain(){
+   const n=obs.length,b=run.beta;
+   let title,copy,controls;
+   if(n<5){
+    const nxt=top(model.ei);
+    title=n===3?t('先看已經做好的三片','Start with the three films'):
+     t('沒超過紀錄，值得嗎？','Did we learn from a lower FE?');
+    copy=n===3?t('深色點是三次量測。藍線是模型的預測，色帶越寬，模型越沒把握。看綠圈，猜猜量完這片，哪裡的色帶會變窄？','Dark dots mark the three measurements. The blue curve is the prediction. A wider band means more uncertainty. Look at the green ring. Where will the band narrow after this test?'):
+     t(`第 4 片量到 ${pct(latest.fe)}，低於目前最佳值。比較灰虛線和新藍線，${top(latest)} 附近的預測降低了，色帶也變窄了。`,`Film 4 gave ${pct(latest.fe)}, below the best so far. Compare the dashed line with the blue curve. The prediction fell near ${top(latest)}, and the band narrowed.`);
+    controls=`<p class="fp-prompt">${t('期望改善量（EI）估計平均能超過紀錄多少，沒超過就記為零。這一輪，EI 最高的是 ','Expected improvement (EI) averages possible gains over the current best, counting losses as zero. The highest EI is at ')}<b>${nxt}</b>${t('。','.')}</p>`+
+     group('add',t(`試做第 ${n+1} 片 · ${nxt}`,`Test film ${n+1} · ${nxt}`),'go');
+   }else if(n===5){
+    const hi=top(model.ucb),ei=top(model.ei);
+    title=t('還有一片，試哪裡？','One film left. Where would you test?');
+    copy=t(`第 5 片把紀錄提高到 ${pct(latest.fe)}。試著切換 β，看看 UCB 會選哪裡。β 越大，越重視不確定性。`,`Film 5 set a record of ${pct(latest.fe)}. Switch β to see where UCB points. A larger β gives uncertainty more weight.`);
+    const row=(label,key,winner)=>'<tr><th scope="row">'+label+'</th>'+pair.map(p=>`<td ${p===winner?'class="fp-win"':''}>${p===winner?'✓ ':''}${key==='ei'?p[key].toFixed(3):val(p[key])}</td>`).join('')+'</tr>';
+    controls=`<div class="fp-choice"><b>UCB = μ + βσ</b><div>${[1,3].map(k=>group('beta'+k,'β = '+k,'switch','aria-pressed="'+(b===k)+'"')).join('')}</div></div>
+    <table aria-label="${t('兩種鍍液條件的選點分數','Scores for the two cobalt fractions')}"><thead><tr><th scope="col">Co (mol%)</th>${pair.map(p=>'<th scope="col">'+co(p)+'</th>').join('')}</tr></thead><tbody>
+    ${row(t('預測 μ (%)','Mean μ (%)'),'mu')}${row(t('不確定性 σ','Uncertainty σ'),'sd')}
+    ${row(t('UCB 分數','UCB score'),'ucb',model.ucb)}${row('EI','ei',model.ei)}</tbody></table>
+    <p class="fp-rule">${t('✓ 為該列最高分。σ 和 EI 的單位是百分點。','✓ marks the higher score. σ and EI are in percentage points.')}</p>
+    <p class="fp-summary" role="status">${t(`UCB 選 ${hi}，EI ${model.ucb===model.ei?'也選':'選'} ${ei}。`,`UCB picks ${hi}. EI picks ${ei}.`)}</p>
+    <div class="fp-pair">${pair.map((p,i)=>group(i?'far':'near',t('試做 ','Try ')+top(p),'go')).join('')}</div>`;
+   }else{
+    const past=obs.slice(0,-1),prior=GPData.fit(d,past,run.beta),pred=prior.points[latest.id],delta=latest.fe-prior.best.fe;
+    const i=pred.id+1,before=prior.points[i],after=model.points[i];
+    title=delta>0?t('這一片創下新紀錄','A new record'):t('沒破紀錄，也縮小了不確定性','No new record, but less uncertainty');
+    copy=t(`你選了 ${top(latest)}。模型原先預測 ${pct(pred.mu)}，模擬量到 ${pct(latest.fe)}，比前五片的最高值${delta>0?'高':'低'} ${Math.abs(delta).toFixed(1)} 個百分點。`,`You chose ${top(latest)}. The model predicted ${pct(pred.mu)}. The simulated FE was ${pct(latest.fe)}, ${Math.abs(delta).toFixed(1)} percentage points ${delta>0?'above':'below'} the best of the first five films.`);
+    controls=`<p class="fp-prompt">${t(`看看相鄰的 ${top(before)}。這裡還沒做過，但不確定性 σ 已從 ${val(before.sd)} 降到 ${val(after.sd)} 個百分點。`,`Look next door at ${top(before)}. It is still untested, but uncertainty σ fell from ${val(before.sd)} to ${val(after.sd)} percentage points.`)}</p>
+    <p class="fp-foot">${t('換另一個條件試試看。一次的好結果還需要重複實驗確認。','Try the other choice. A promising result still needs repeat tests.')}</p>`+group('back',t('回到第 5 片，重新選擇','Return to five films and choose again'),'go');
+   }
+   get('read').innerHTML=`<h3>${title}</h3><p>${copy}</p>`;
+   get('act').innerHTML=controls;
+  }
+  function drawAll(animate=false,focus=''){
+   cancelAnimationFrame(frame);
+   const n=obs.length;
+   model=GPData.fit(d,obs,run.beta);
+   latest=n>3?obs.at(-1):null;
+   line=GPData.getLine(d,obs,run.beta,0,obs[0]);
+   old=latest?GPData.getLine(d,obs.slice(0,-1),run.beta,0,obs[0]):null;
+   if(n===5)pair=[1,3].map(k=>model.points[GPData.fit(d,obs,k).ucb.id]);
+   root.dataset.n=n;root.dataset.beta=run.beta;
+   get('high').textContent=t(`已做 ${n} / 6 片　最佳 ${pct(model.best.fe)}`,`${n} / 6 films · Best ${pct(model.best.fe)}`);
+   const key=(kind,label)=>`<span><i class="fp-${kind}"></i>${label}</span>`;
+   get('legend').innerHTML=key('mean',t('GP 預測 μ','GP mean μ'))+key('band',t('逐點 95% 可信區間','Pointwise 95% credible band'))+key('obs',t('量測','Measured'))+(n<6?key('pick',t('候選','Candidate')):'')+(latest?key('new',t('新量測','New result'))+key('old',t('上次預測','Previous mean')):'');
+   explain();
+   if(animate&&old&&!window.matchMedia?.('(prefers-reduced-motion: reduce)').matches){
+    const begin=performance.now();
+    const update=now=>{
+     if(!root.isConnected)return;
+     const u=Math.min(1,Math.max(0,(now-begin)/670));plot(u*u*(3-2*u));
+     if(u<1)frame=requestAnimationFrame(update);
+    };
+    plot(0);frame=requestAnimationFrame(update);
+   }else plot();
+   if(focus)root.querySelector('[data-fp="'+focus+'"]')?.focus({preventScroll:true});
+  }
+  root.onclick=e=>{
+   const key=e.target.closest('[data-fp]')?.dataset.fp;
+   if(!key)return;
+   if(key==='reset'){obs.splice(3);run.beta=1;drawAll()}
+   else if(key==='back'&&obs.length===6){obs.pop();drawAll(false,'beta'+run.beta)}
+   else if(['beta1','beta3'].includes(key)&&obs.length===5){run.beta=+key.slice(-1);drawAll(false,key)}
+   else if((key==='add'&&obs.length<5)||(['near','far'].includes(key)&&obs.length===5)){
+    const p=key==='add'?model.ei:pair[Number(key==='far')];
+    obs.push(d.D.measure(p));
+    drawAll(true,obs.length<5?'add':obs.length===5?'beta1':'back');
+   }
+  };
+  drawAll();
+  if(typeof ResizeObserver!=='undefined'){
+   let width=draw.clientWidth;
+   observer=new ResizeObserver(()=>{if(draw.clientWidth!==width){width=draw.clientWidth;plot()}});
+   observer.observe(draw);
+  }
+ }
+ return {mount,unmount(){observer?.disconnect();observer=null;cancelAnimationFrame(frame)}};
+})();
+
+const FirstClass=(()=>{
+ const times=[0,26.25,46.625,66.75,85.5,105.375,129.625,148.25,174.75,199.75,227,243.125,261.25,281.5];
+ function intro(){
+ const notes=[
+ ['625 組與 12 片','625 settings, 12 films','貝葉斯最佳化（BO）用已做過的實驗，幫你決定下一片怎麼做。先猜猜看，哪幾組條件值得試？','Bayesian optimization (BO) uses the results so far to help you choose your next experiment. Where would you start?'],
+ ['決定目標','Define the goal','兩組都通過 8 C。若分別有 4 C 與 6 C 用於產氨，哪組的法拉第效率較高？','Both tests pass 8 C. If 4 C and 6 C go to ammonia respectively, which has higher Faradaic efficiency?'],
+ ['黑箱與誤差','The black box','x 是你能設定的條件，y 是量測結果。真實實驗有變異，本練習先用無雜訊的模擬資料。','You set x and measure y. Real measurements vary. For clarity, this simulation is noiseless.'],
+ ['交互作用','Interactions','同樣升溫 10 °C，短時間退火和長時間退火的效果相反。設計矩陣的欄位正交，也可能有交互作用。','The same temperature increase has opposite effects at different hold times. Orthogonal design columns can coexist with interactions.'],
+ ['三種搜尋方式','Search strategies','網格與隨機搜尋可以事先排好順序。BO 會用剛得到的結果改變下一次選擇。','Grid and random searches can be specified in advance. BO uses each outcome to guide the next choice.'],
+ ['主動學習','Active learning','主動學習會挑選接下來要取得的資料。BO 在這裡的任務是用有限的樣品尋找高效率條件。','Active learning chooses what data to collect. Here BO uses a limited film budget to seek high efficiency.'],
+ ['三片起始資料','Three observations','為了讀懂圖，暫時只調鍍液鈷投料比。從 0 到 8 mol%，每隔 0.2 選一格，共有 41 個候選值。','Vary only the cobalt feed. The one-factor grid runs from 0 to 8 mol% in 0.2 steps, giving 41 choices.'],
+ ['高斯過程 GP','The surrogate','先假設相近條件的結果往往相似，再用量測更新對整條曲線的看法。高斯過程是這裡使用的代理模型。','Start by assuming similar settings tend to behave alike. Observations update the Gaussian process model across the range.'],
+ ['平均值與色帶','Mean and band','藍線是預測平均值 μ。色帶是模型的逐點 95% 可信區間。色帶越寬，模型越不確定。','The blue curve is the predicted mean μ. A wider pointwise 95% credible band indicates greater model uncertainty.'],
+ ['第四片與 EI','Film 4 and EI','期望改善量將未超過紀錄的結果計為零。第四片雖然沒有進步，仍能改變模型預測。','Expected improvement counts outcomes below the record as zero gain. A lower result can still teach the model.'],
+ ['第五片的建議','Film 5','同一個評分規則，加入一筆新數據後，建議由 4.2 移到 2.0 mol%。','After one more observation, the same scoring rule moves its recommendation from 4.2 to 2.0 mol%.'],
+ ['利用或探索','Exploit or explore','先暫停。寫下你的選擇和理由。想靠近高點微調，還是試試模型沒把握的區域？','Pause and explain your choice. Would you refine a promising setting or try a less certain region?'],
+ ['為什麼改選？','Why switch?','信賴上界 UCB = μ + βσ。把 β 從 1 調到 3，觀察哪一組的分數增加得比較多。','Upper confidence bound, UCB = μ + βσ. Which score rises faster when β changes from 1 to 3?'],
+ ['怎麼驗證','Validation','在四參數挑戰中，五片起始、七片接續。真實研究還需另留樣品驗證重現性，並量測產氨速率及穩定性。','The four-factor challenge starts with five films and adds seven. Reserve separate replicates in real work and check rate and stability.']
+ ];
+ return {name:t('貝葉斯最佳化入門','BO for beginners'),title:t('625 組條件，只有 12 片薄膜，怎麼選？','625 settings, 12 films. Which would you test?'),prompt:t('先看影片到 4:03，猜猜第六片要做哪一組。再用相同的五筆資料，親手比較兩種選法。','Pause at 4:03 and predict film six. Then compare two choices using the same five observations.'),chapters:notes.map(n=>t(n[0],n[1])),notes:notes.map(n=>t(n[2],n[3])),times,links:[]};
+ }
+ const jump=(id,text,icon,sty)=>'<button type="button" class="'+sty+'" data-scroll="'+id+'">'+I(icon,18)+text+'</button>';
+ const shortcuts=()=>jump('pick6',t('練習選第六片','Choose film six'),'lab','primary')+jump('external',t('延伸影片與觀看提示','Further viewing'),'guide','lightbtn');
+ const resources=()=>{
+  const bil='https://www.bilibili.com/video/',yt='https://www.youtube.com/watch?v=';
+  const list=[
+   [bil+'BV1h8411T7eQ/','Bilibili · Mr克苏','十五分鐘認識貝葉斯最佳化','BO in fifteen minutes','試著不用公式解釋，為什麼下一次實驗要等這次的結果出來再決定？','Without equations, explain why the next trial should depend on the current result.'],
+   [yt+'K_qNcLY3XUI','YouTube · 宇鯨智能－柯達','網格、隨機與貝氏搜尋','Grid, random and Bayesian search','把影片中的超參數換成鍍液 pH 和沉積時間。哪一種搜尋會利用已知結果？','Replace hyperparameters with bath pH and deposition time. Which search learns from past outcomes?'],
+   [bil+'BV1wC4y1Q7pa/','Bilibili · alwaysvbyx','黑箱最佳化與全域搜尋','Black boxes and global search','做完 12 片，你能說「這是目前最好的一片」，還是「這是 625 組中最好的一片」？差別在哪裡？','After twelve films, do you know the best result observed or the best of all 625? What is the difference?'],
+   [bil+'BV1Ae411J76z/','Bilibili · 曹斌','免寫程式的材料設計實作','Materials design without coding','看 Bgolearn／MLMD 示範。想像要匯入自己的表格，哪些欄是製程條件，哪一欄是目標？','In the Bgolearn / MLMD demonstration, identify the input features and target in a table from your own project.'],
+   [yt+'yqspdqa0H-s','YouTube · nanoHUB · EN','用主動學習篩選儲能分子','Active learning for energy storage','把候選分子對照到候選薄膜。從特徵、GP 不確定性到選擇下一個候選者，哪幾步可以沿用？','Map the molecular candidates to thin-film settings. Which steps from featurization to GP predictions and acquisition would you keep?'],
+   [bil+'BV1bz421Z7R2/','Bilibili · PhilLee18','貝葉斯最佳化實戰選讀','Bayesian Optimization in Action','先看第 2 集的高斯過程，再看第 11 集的 UCB。回頭解釋為什麼提高 β 會改變第六片的選擇。','Try episode 2 on Gaussian processes, then episode 11 on UCB. Explain why a larger β can change your choice for film six.']
+  ];
+  return '<section class="pr-section" id="external" tabindex="-1"><div class="pr-lead"><h2>'+t('延伸影片與觀看提示','Further viewing')+'</h2><p>'+t('依問題選看，點標題會另開原始影片。','Pick a question. Each title opens the original video in a new tab.')+'</p></div><div class="pr-group">'+list.map(([href,source,zh,en,q,h],i)=>'<article><span>'+t(['入門','入門','原理','應用','應用','進階'][i],['Intro','Intro','Theory','Applied','Applied','Advanced'][i])+'　/　'+source+'</span><a target="_blank" href="'+href+'" rel="noopener noreferrer">'+t(zh,en)+' ↗</a><p>'+t(q,h)+'</p>'+(i===5?'<div class="pr-ep"><a href="'+href+'?p=2" target="_blank" rel="noopener noreferrer">P2 · GP ↗</a><a href="'+href+'?p=11" target="_blank" rel="noopener noreferrer">P11 · UCB ↗</a></div>':'')+'</article>').join('')+'</div></section>'
+ };
+ function more(){
+  const info=[
+  ['「貝葉斯」在哪裡？','What makes this Bayesian?','做第四片前，根據前三片，模型估計 4.2 mol% 的 FE 約為 58.0%。實際模擬量到 53.7%，模型便把附近的預測往下修。這次更新後的看法叫後驗，會成為下一輪的起點。','After three films, the estimated FE at 4.2 mol% is 58.0%. The simulated result of 53.7% lowers nearby predictions. The updated distribution, or posterior, becomes the starting point for the next trial.'],
+  ['為什麼先做五片？','Why start with five films?','四參數挑戰採用拉丁超立方取樣（LHS）。五個起始樣品讓每個參數的五個水準都出現一次，並沒有試完所有配對。下方單參數練習另從三片開始，用來讀懂一條曲線。','Our four-factor Latin hypercube uses five films so that every level of each factor appears once. Most combinations remain untested. The separate one-factor exercise starts with three films so you can read a single curve.'],
+  ['高效率就代表高產率嗎？','Does high FE mean a high rate?','本例固定通過 8 C，產氨量隨 FE 增加。若反應花的時間不同，每小時的產量排序可能改變。正式研究還要檢查穩定性。若幾個目標無法同時改善，可以比較帕累托前緣上的取捨。','At fixed charge (8 C), more FE means more ammonia. Different reaction times can change the ranking by hourly rate. Check stability too. With conflicting objectives, compare trade-offs along a Pareto front.'],
+  ['如何把這個流程用在專題？','How can I apply this to my project?','寫下可調範圍、固定條件和主要目標。先重複基準樣品，記錄誤差與失敗原因。快篩指標需先驗證能否預測最終性能，候選樣品仍要完整量測。','Write down ranges, controls and a primary objective. Replicate the baseline, report variation and log failed runs. Check whether quick screening signals predict final performance, then fully test promising candidates.']
+  ];
+  const item=(title,desc,tag,action)=>'<article><span>'+tag+'</span><h3>'+title+'</h3><p>'+desc+'</p>'+action+'</article>';
+  return '<section id="pick6" tabindex="-1" class="pr-section"></section>'+
+  '<section class="pr-section pr-theory"><h2>'+t('討論題｜先想一想，再展開說明','Discuss, then open each answer')+'</h2>'+info.map(a=>'<details><summary>'+t(a[0],a[1])+'</summary><p>'+t(a[2],a[3])+'</p></details>').join('')+'</section>'+
+  '<section class="pr-section"><div class="pr-lead"><h2>'+t('接下來，選一個材料案例','Next, choose a materials case')+'</h2><p>'+t('每個案例獨立起算。在 GP 動畫中，重新整理前先匯出 CSV。','The labs have separate histories. Export the GP lab CSV before refreshing.')+'</p></div><div class="pr-group">'+
+   item(t('四個參數一起調','Vary four factors'),t('把鈷投料比、pH、沉積電位和時間一起交給模型。用 12 片找出值得再驗證的條件。','Vary cobalt feed, pH, potential and time. Find a setting worth checking in 12 trials.'),'Co–Cu₂O · FE',act('gpco4',t('開始四參數挑戰','Start the challenge'),'lab','lightbtn'))+
+   item(t('從繞射峰讀出織構','Read texture from XRD'),t('改變水熱條件，看四個繞射峰如何變化，再用參考強度計算 TC(221)。','Change the growth conditions, compare four peaks and calculate TC(221) from reference intensities.'),'Sb₂Se₃ · XRD',act('xrd',t('操作 XRD 圖譜','Explore XRD'),'chart','lightbtn'))+
+   item(t('升溫一定有效嗎？','Does heating help?'),t('比較持溫 10 與 15 分鐘時從 300 升到 310 °C 的效果，檢查兩個參數如何交互作用。','Compare a change from 300 to 310 °C at 10 and 15 minutes. How do the factors interact?'),'Sb₂Se₃ · TC(221)',act('gpan2',t('試做退火實驗','Test annealing'),'map','lightbtn'))+
+  '</div></section>'+resources()+
+  '<div class="pr-fine">'+t('新課含合成國語旁白與模擬數據。課程上的最佳紀錄需要實際驗證。','The lesson uses synthetic Mandarin narration and simulated data. Verify promising conditions experimentally.')+'　'+
+  act('compare',t('比較選點策略','Compare strategies'),'compare','inline')+'　'+act('quiz',t('學習檢核','Take the quiz'),'quiz','inline')+'</div>'
+ }
+ function mount(){
+  FirstPick.mount($('pick6'));
+  document.querySelectorAll('[data-scroll]').forEach(btn=>btn.onclick=()=>{Gallery.pause();const el=$(btn.dataset.scroll);const target='#'+(lang==='en'?'en-':'')+'start-'+(el.id==='pick6'?'practice':'videos');if(location.hash!==target){try{history.replaceState(null,'',target)}catch{}}el.focus({preventScroll:true});el.scrollIntoView({block:'start'})});
+ }
+ return {intro,shortcuts,more,mount}
+})();
+
 // Chapter boundaries follow the rendered frames. Only the selected MP4 is loaded.
 const Gallery=(()=>{
  const mediaBase= 'media/';
- const lengths={gp:84,anneal:84,co:60};
+ const lengths={start:304,gp:84,anneal:84,co:60};
  const keys=Object.keys(lengths), positions={};
- let selected='gp',player=null,current='',chapter=-1,pending=null;
+ let selected='start',player=null,current='',chapter=-1,pending=null;
  const clock=s=>Math.floor(s/60)+':'+String(Math.floor(s%60)).padStart(2,'0');
  const lessons=()=>({
+  start:FirstClass.intro(),
   anneal:{
    name:t('Sb₂Se₃ 退火最佳化','Sb₂Se₃ annealing'),
    title:t('退火溫度和時間，該怎麼搭配？','Which annealing temperature and hold time work together?'),
@@ -2945,6 +3256,7 @@ const Gallery=(()=>{
    return t('按下播放影片，或選擇章節，從指定片段開始。看完後，到模擬實驗中試試看。','Play the video, or pick a chapter to start there. Then try the paired simulation. ')+lessons()[selected].prompt
  }
  function unmount(){
+   FirstPick.unmount();
    if(!player)return;
    const v=player;
    if(v.readyState>=1&&!v.error)positions[current]=v.ended?0:v.currentTime;
@@ -2955,11 +3267,11 @@ const Gallery=(()=>{
    unmount();
    const key=current=selected,all=lessons(),item=all[key],base=mediaBase+key;
    const direct=location.protocol==='file:'&&mediaBase==='media/'?'https://cychen0111.github.io/CYCGROUP/bayesian-optimization/media/'+key+'.mp4':base+'.mp4';
-   const idx=keys.indexOf(key),num=i=>String(i+1).padStart(2,'0');
+   const idx=keys.indexOf(key),isStart=key==='start',num=i=>String(i).padStart(2,'0');
    const title=t('材料實驗短片','Materials lab videos');
    document.title=item.name+' · '+title+' · CYC Group';
-   $('main').innerHTML=`<div class="wrap vg">
-     <div class="vg-head"><div><div class="eyebrow">${title}　/　${num(idx)}　·　${item.name}</div><h1>${item.title}</h1></div><a class="lightbtn vg-pdf" href="${mediaBase}guide.pdf${lang==='en'?'#page=2':''}" target="_blank" rel="noopener">${I('down',17)}${t('中英文操作指引 · PDF','Student guide · PDF')}</a></div>
+   $('main').innerHTML=`<div class="wrap vg${isStart?' primer':''}">
+     <div class="vg-head"><div><div class="eyebrow">${title}　/　${num(idx)}　·　${item.name}</div><h1>${item.title}</h1></div><div class="pr-mininav">${!isStart?act('movies-start',t('第一次來？先看入門','Start with the basics'),'intro','lightbtn'):''}<a class="lightbtn vg-pdf" href="${mediaBase}${isStart?'primer':'guide'}.pdf${lang==='en'?(isStart?'#page=3':'#page=2'):''}" target="_blank" rel="noopener">${I('down',17)}${isStart?t('中英文入門講義 · PDF','Bilingual handout · PDF'):t('中英文操作指引 · PDF','Student guide · PDF')}</a></div></div>
      <div class="vg-grid">
       <section class="vg-screen" aria-label="${item.name}">
        <video id="vgFilm" controls playsinline preload="metadata" width="1280" height="720" poster="${base}.jpg" aria-label="${item.name}" aria-describedby="vgLang">
@@ -2969,39 +3281,40 @@ const Gallery=(()=>{
        <div class="vg-tools">
         <button type="button" class="primary" id="vgPlay">${I('play')}${t('播放影片','Play video')}</button>
         <span id="vgLang">${t('國語旁白 · 繁中字幕 · CC 可選英文','Mandarin audio · English CC')}</span>
-        <a href="${direct}" target="_blank" rel="noopener">${t('開啟 MP4','Open MP4')}${I('expand',15)}</a>
+        ${isStart?'<button data-scroll="pick6" type="button">'+t('選第六片 ↓','Try film 6 ↓')+'</button>':''}<a href="${direct}" target="_blank" rel="noopener">${t('開啟 MP4','Open MP4')}${I('expand',15)}</a>
        </div>
        <p class="vg-warning" id="vgError" role="status" hidden></p>
        <div class="vg-caption"><b id="vgNow"></b><span id="vgNote"></span></div>
       </section>
-      <div class="vg-side"><aside class="vg-queue card" aria-label="${title}"><div class="vg-row"><h2>${t('播放清單','Playlist')}</h2><span>3:48</span></div>
+      <div class="vg-side"><aside class="vg-queue card" aria-label="${title}"><div class="vg-row"><h2>${t('播放清單','Playlist')}</h2><span>8:52</span></div>
         ${keys.map((k,i)=>`<button type="button" class="vg-episode" data-episode="${k}" aria-pressed="${key===k}">
           <span class="vg-poster"><img alt="" src="${mediaBase+k}.jpg"><span>${clock(lengths[k])}</span></span>
           <span class="vg-text"><small>${num(i)} ${key===k?' · '+t('已選取','Selected'):''}</small><b>${all[k].name}</b></span>
         </button>`).join('')}
       </aside>
       <section class="vg-work card"><h2>${I('lab',20)}${t('換你做實驗','Try the experiment')}</h2><p>${item.prompt}</p>
-       ${item.links.map(([id,name],i)=>act(id,name,i?'map':'chart',i?'lightbtn':'primary')).join('')}
+       ${isStart?FirstClass.shortcuts():item.links.map(([id,name],i)=>act(id,name,i?'map':'chart',i?'lightbtn':'primary')).join('')}
       </section>
       </div>
       <section class="vg-chapters" aria-label="${t('影片章節','Chapters')}">
        <div class="vg-row"><h2>${t('從章節播放','Play from a chapter')}</h2><span>${t('教學模擬資料','Simulated data')}</span></div>
-       <div class="vg-links">${item.chapters.map((name,i)=>`<button type="button" data-jump="${i*12}"><span>${clock(i*12)}</span>${name}</button>`).join('')}</div>
+       <div class="vg-links">${item.chapters.map((name,i)=>`<button type="button" data-jump="${item.times?.[i]??i*12}"><span>${clock(item.times?.[i]??i*12)}</span>${name}</button>`).join('')}</div>
       </section>
      </div>
-     <section class="vg-help card">
+     ${isStart?FirstClass.more():`<section class="vg-help card">
       <h2>${t('從影片到實驗','From video to experiment')}</h2>
       <ol>
        <li><b>${t('看一段，停下來猜','Watch and predict')}</b><span>${t('從播放清單選片。點章節直接播放，在下一片的數據揭曉前暫停。','Pick a video and click a chapter. Pause before the next measurement appears and predict the outcome.')}</span></li>
        <li><b>${t('比較兩種建議','Compare the proposals')}</b><span>${t('從「換你做實驗」進入練習。比較 EI 和 UCB，再按「新增一筆」，觀察藍線與色帶如何改變。','Choose an activity under Try the experiment. Compare EI and UCB, then click Add one. Watch the blue curve and its shaded band.')}</span></li>
        <li><b>${t('儲存實驗紀錄','Save your results')}</b><span>${t('各練習分開記錄。重新整理前，到「每一筆預測和量測」匯出 CSV，記下你會怎麼驗證最佳條件。','Each activity has its own history. Before refreshing, export the CSV under Predictions and observations. How would you verify the best setting?')}</span></li>
-      </ol><p class="note">${t('三支影片均內建中文合成旁白。全站使用教學模擬數據。','All three videos have built-in synthesized Mandarin narration and Traditional Chinese on-screen captions. All results are simulated.')}</p>
-     </section>
+      </ol><p class="note">${t('四支影片均內建中文合成旁白。全站使用教學模擬數據。','All four videos have built-in synthesized Mandarin narration and Traditional Chinese on-screen captions. All results are simulated.')}</p>
+     </section>`}
    </div>`;
+   if(isStart)FirstClass.mount();
    const v=player=$('vgFilm'),play=$('vgPlay'),warn=$('vgError');
    const mark=Array.from($('main').querySelectorAll('[data-jump]'));
    const update=s=>{
-     const i=Math.max(0,Math.min(item.chapters.length-1,Math.floor(s/12)));
+     const i=Math.max(0,Math.min(item.chapters.length-1,item.times?item.times.reduce((a,j,k)=>s>=j?k:a,0):Math.floor(s/12)));
      if(chapter===i||player!==v)return;
      chapter=i;
      mark.forEach((b,j)=>j===i?b.setAttribute('aria-current','time'):b.removeAttribute('aria-current'));
@@ -3034,6 +3347,11 @@ const Gallery=(()=>{
    v.ontimeupdate=()=>{if(player===v&&pending===null)update(v.currentTime)};
    v.onplay=()=>{if(player===v){warn.hidden=true;Narrator.stop();state()}};
    v.onpause=v.onended=state;
+   if(isStart){
+     const stopForPractice=()=>{if(player===v&&!v.paused)pause()};
+     const act=$('pick6');act.addEventListener('click',stopForPractice);
+     $('external').addEventListener('click',stopForPractice);
+   }
    v.onerror=report;
    play.onclick=()=>v.paused||v.ended?start():pause();
    mark.forEach(b=>b.onclick=()=>{
@@ -3043,7 +3361,7 @@ const Gallery=(()=>{
    $('main').querySelectorAll('[data-episode]').forEach(b=>b.onclick=()=>{
      if(b.dataset.episode===key)return;
      select(b.dataset.episode);
-     const hash='#'+(lang==='en'?'en-':'')+'movies-'+selected;
+     const hash='#'+(lang==='en'?'en-':'')+(selected==='start'?'start':'movies-'+selected);
      if(hash!==location.hash){try{history.replaceState(null,'',hash)}catch{location.hash=hash}}
      mount();
      const next=$('vgFilm');
@@ -3081,7 +3399,7 @@ const checkbox=(id,label,on,extra='')=>`<label class="check"><input type="checkb
 const range=(id,min,max,step,x,lab)=>`<input aria-label="${lab}" class="range" type="range" id="${id}" min="${min}" max="${max}" step="${step}" value="${x}">`;
 const stats=(a,b)=>`<div class="plotstats">${[a,b].map(z=>`<div><span class="eyelabel">${z[0]}</span><div class="stat">${z[1]}</div></div>`).join('')}</div>`;
 function msg(text){clearTimeout(noticeTimer);$('toast').textContent=text;$('toast').classList.add('show');noticeTimer=setTimeout(()=>$('toast').classList.remove('show'),3000)}
-const navTitle=()=>innerWidth<=550?[t('動畫','Intro'),t('單參數','1D'),t('雙參數','2D'),'Sb₂Se₃',t('原理','Learn'),t('比較','Compare'),t('測驗','Quiz')]:[t('入門動畫','Intro'),t('單參數','1D lab'),t('雙參數','2D lab'),'Sb₂Se₃ TC',t('原理導讀','Learn'),t('策略比較','Compare'),t('學習檢核','Quiz')];
+const navTitle=()=>innerWidth<=550?[t('動畫','Intro'),t('單參數','1D'),t('雙參數','2D'),'Sb₂Se₃',t('原理','Learn'),t('比較','Compare'),t('測驗','Quiz')]:[t('參數動畫','Intro'),t('單參數','1D lab'),t('雙參數','2D lab'),'Sb₂Se₃ TC',t('原理導讀','Learn'),t('策略比較','Compare'),t('學習檢核','Quiz')];
 function bar(){
  document.documentElement.lang=t('zh-Hant-TW','en');document.title=t('貝葉斯最佳化實驗室','Bayesian Optimization Lab')+' · CYC Group';if(view==='intro')document.title=t('貝葉斯最佳化如何加速材料開發？','Bayesian Optimization for Materials')+' · CYC Group';
  if(view==='sbtc'||view==='sbfilm')document.title=t('Sb₂Se₃ 織構係數與水熱成長','Sb₂Se₃ texture optimization')+' · CYC Group';
@@ -3089,7 +3407,7 @@ function bar(){
  if(GPStory.types.includes(view))document.title=(view.includes('co')?'Co–Cu₂O':view.startsWith('gpan')?t('Sb₂Se₃ 退火最佳化','Sb₂Se₃ annealing'):'Sb₂Se₃')+' · GP / EI / UCB · CYC Group';
  const tab=['sbfilm','xrd','sbmath'].includes(view)?'sbtc':view;
  $('skip').textContent=t('跳至主要內容','Skip to main content');
- $('bar').innerHTML=`<button data-a="lab" class="brand" aria-label="CYC Group BO Lab">${logo}CYC Group <small>BO LAB</small></button>
+ $('bar').innerHTML=`<button data-a="movies-start" class="brand" aria-label="CYC Group BO Lab">${logo}CYC Group <small>BO LAB</small></button>
  <nav class="nav" aria-label="${t('主選單','Main navigation')}">${views.map((v,i)=>(i===1?act('movies',innerWidth<=550?t('影片','Videos'):t('教學影片','Videos'),'play',view==='movies'?'active':'',view==='movies'?'aria-current="page"':'')+act('gpsb',innerWidth<=550?'GP':t('GP 動畫','GP lab'),'chart',GPStory.types.includes(view)?'active':'',GPStory.types.includes(view)?'aria-current="page"':''):'')+act(v,navTitle()[i],v,tab===v?'active':'',tab===v?'aria-current="page"':'')).join('')}</nav>
  <div class="actions">${act('audio',`<span>${t('語音導覽','Audio guide')}</span>`,'voice','inline',`aria-label="${t('語音導覽','Audio guide')}"`)}<div class="langs">${act('zh','中','',lang==='zh'?'active':'',`aria-label="繁體中文" aria-pressed="${lang==='zh'}"`)}${act('en','EN','',lang==='en'?'active':'',`aria-label="English" aria-pressed="${lang==='en'}"`)}</div></div>`;
  $('footer').innerHTML=`<div>CYC Group &nbsp;·&nbsp; ${t('國立臺灣海洋大學','National Taiwan Ocean University')} &nbsp; / &nbsp; ${t('全站使用模擬資料，僅供教學。','Synthetic data for teaching only.')}</div><div class="footlinks">${act('sources',t('模型與參考資料','Model & references'),'','')}<a target="_blank" rel="noopener" href="https://cychen0111.github.io/CYCGROUP/sbsse-pec/${lang==='en'?'#en-intro':'#intro'}">Sb₂(S,Se)₃ PEC ↗</a></div>`
@@ -3373,7 +3691,7 @@ function apply(){
 }
 function targetHash(){
  const base='#'+(lang==='en'?'en-':'');
- if(view==='movies')return base+'movies-'+Gallery.key();
+ if(view==='movies')return base+(Gallery.key()==='start'?'start':'movies-'+Gallery.key());
  if(GPStory.types.includes(view))return base+({gpsb:'gp-sb',gpsb4:'gp-sb-4d',gpco:'gp-co',gpco4:'lab-co',gpan:'gp-anneal',gpan2:'anneal-sb'})[view];
  if(view==='xrd')return base+'xrd-sb';if(view==='sbmath')return base+'math-sb';if(view==='sbtc')return base+'lab-sb';
  if(view==='sbfilm')return base+'intro-sb';
@@ -3400,10 +3718,15 @@ function readHash(){
  Gallery.unmount();GPStory.unmount();Overview.unmount();view=views.includes(parts[0])?parts[0]:'intro';c=BO.cases.find(z=>z.id===parts[1])||BO.cases[0];
  if(parts[1]==='sb'&&['xrd','math'].includes(parts[0])){view=parts[0]==='xrd'?'xrd':'sbmath';c=BO.cases[0]}
  if(parts[1]==='sb'&&parts[2]!=='thickness'&&['lab','intro'].includes(parts[0])){view=parts[0]==='intro'?'sbfilm':'sbtc';c=BO.cases[0]}
- if(parts[0]==='movies'){Gallery.select(['gp','anneal','co'].includes(parts[1])?parts[1]:'gp');view='movies';c=BO.cases[0]}
+ if(!parts[0]||parts[0]==='movies'||parts[0]==='start'){Gallery.select(parts[0]==='movies'&&['gp','anneal','co'].includes(parts[1])?parts[1]:'start');view='movies';c=BO.cases[0]}
  const lessonId=({'gp-sb':'gpsb','gp-sb-4d':'gpsb4','gp-co':'gpco','lab-co':'gpco4','gp-co-4d':'gpco4','gp-anneal':'gpan','anneal-sb':'gpan2','lab-anneal':'gpan2','gp-anneal-2d':'gpan2'})[parts.join('-')];
  if(GPStory.types.includes(lessonId)){view=lessonId;c=BO.cases[0]}
  stopAuto();closeModal();render()
+ if(view==='movies'&&Gallery.key()==='start'){
+  const id=parts[1]==='practice'?'pick6':parts[1]==='videos'?'external':null;
+  if(id)requestAnimationFrame(()=>{const el=$(id);if(el){el.focus({preventScroll:true});el.scrollIntoView({block:'start'})}});
+  else window.scrollTo(0,0);
+ }
 }
 function reset(){
  show(t('重設本輪實驗？','Reset this run?'),`<p>${t('保留目前的模型與亂數種子，回到 3 個起始量測點。其他案例的紀錄會保留。','Keep the model settings and seed, return to three initial trials and keep the other cases intact.')}</p><div class="line">${act('close',t('取消','Cancel'))}${act('resetYes',t('重設本輪','Reset run'),'reset','primary')}</div>`)

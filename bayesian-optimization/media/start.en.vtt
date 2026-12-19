@@ -1,0 +1,142 @@
+WEBVTT
+
+00:00:00.350 --> 00:00:06.420 line:2%
+You can make twelve films this week. Where would you start?
+
+00:00:06.580 --> 00:00:13.045 line:2%
+For Co-doped Cu₂O, choose the cobalt fraction and pH of the bath.
+
+00:00:13.205 --> 00:00:19.920 line:2%
+Choose the deposition potential and time too. Five levels each. How many combinations?
+
+00:00:20.080 --> 00:00:26.170 line:2%
+Five to the fourth gives 625 combinations. Twelve films barely scratch the surface.
+
+00:00:26.600 --> 00:00:32.670 line:2%
+Before choosing settings, how will you compare two films?
+
+00:00:32.830 --> 00:00:39.795 line:2%
+We reduce nitrate to ammonia. What fraction of the charge goes to ammonia?
+
+00:00:39.955 --> 00:00:46.545 line:2%
+This fraction is the Faradaic efficiency for ammonia. Our goal is to maximize it.
+
+00:00:46.975 --> 00:00:53.545 line:2%
+Call the process settings x. The measured efficiency is the output y.
+
+00:00:53.705 --> 00:01:00.170 line:2%
+We know how to make and test a film, but cannot predict its efficiency exactly.
+
+00:01:00.330 --> 00:01:06.670 line:2%
+That is a black box. Even repeated measurements may differ.
+
+00:01:07.100 --> 00:01:13.420 line:2%
+For Sb₂Se₃ annealed for ten minutes, a 10 °C increase raises the texture coefficient.
+
+00:01:13.580 --> 00:01:19.420 line:2%
+Hold for fifteen minutes and the same temperature increase lowers it.
+
+00:01:19.580 --> 00:01:25.420 line:2%
+Whether heating helps depends on the hold time. This is an interaction.
+
+00:01:25.850 --> 00:01:32.420 line:2%
+Back to our twelve films. A grid search would run out of budget long before it finished.
+
+00:01:32.580 --> 00:01:39.670 line:2%
+Random sampling reaches different regions, but results do not guide the next draw.
+
+00:01:39.830 --> 00:01:45.295 line:2%
+If the fourth film disappoints, could we change course for the fifth?
+
+00:01:45.725 --> 00:01:52.670 line:2%
+Make a few films, fit a model, then ask which setting to try next.
+
+00:01:52.830 --> 00:01:59.420 line:2%
+Run the experiment, add the result and choose again. This is active learning.
+
+00:01:59.580 --> 00:02:05.420 line:2%
+Our specific goal is to find high efficiency with a limited number of trials.
+
+00:02:05.580 --> 00:02:09.545 line:2%
+The method we use is Bayesian optimization, or BO.
+
+00:02:09.975 --> 00:02:15.670 line:2%
+To read the graph, hold three factors fixed and vary only the cobalt feed.
+
+00:02:15.830 --> 00:02:22.170 line:2%
+Try 0, 3 and 8 mol% on the horizontal axis. Efficiency is on the vertical axis.
+
+00:02:22.330 --> 00:02:28.170 line:2%
+The middle film leads at about 62%. What about its neighbours?
+
+00:02:28.600 --> 00:02:35.170 line:2%
+Many smooth curves pass through these three points. Which one would you trust?
+
+00:02:35.330 --> 00:02:40.920 line:2%
+We start by assuming that similar settings tend to give similar results.
+
+00:02:41.080 --> 00:02:47.295 line:2%
+Bayesian updating starts with assumptions, then revises predictions using the data.
+
+00:02:47.455 --> 00:02:54.670 line:2%
+A Gaussian process serves as our surrogate model. It predicts outcomes and their uncertainty.
+
+00:02:55.100 --> 00:03:01.295 line:2%
+At any setting, the blue line gives the predicted mean.
+
+00:03:01.455 --> 00:03:08.045 line:2%
+Near observations the blue band is narrow. The model is more certain there.
+
+00:03:08.205 --> 00:03:14.170 line:2%
+Look to the right. The gap is wide and so is the band. Does that mean better performance?
+
+00:03:14.330 --> 00:03:19.670 line:2%
+No. A wide band means a wider range of plausible outcomes.
+
+00:03:20.100 --> 00:03:26.795 line:2%
+An acquisition function scores each untested setting.
+
+00:03:26.955 --> 00:03:33.295 line:2%
+Expected improvement weighs the chance of beating the record and the size of the gain.
+
+00:03:33.455 --> 00:03:41.545 line:2%
+The best score is at 4.2 mol%. We measure only about 54%. Was that a waste?
+
+00:03:41.705 --> 00:03:46.920 line:2%
+Look closely. The new observation lowers the nearby prediction and narrows the band.
+
+00:03:47.350 --> 00:03:52.795 line:2%
+Score again. The new suggestion moves left to 2 mol%.
+
+00:03:52.955 --> 00:03:57.670 line:2%
+Film five sets a new record of almost 70%.
+
+00:03:57.830 --> 00:04:03.045 line:2%
+Film four fell short, yet it changed the decision for film five.
+
+00:04:03.475 --> 00:04:07.795 line:2%
+For film six, would you choose 1.6 or 6 mol%?
+
+00:04:07.955 --> 00:04:14.045 line:2%
+At 1.6 the predicted mean is high, near our best film. This is exploitation.
+
+00:04:14.205 --> 00:04:21.170 line:2%
+At 6 the mean is lower but the band is wide. Testing this opportunity is exploration.
+
+00:04:21.600 --> 00:04:28.420 line:2%
+The upper confidence bound adds a multiple of the standard deviation to the mean.
+
+00:04:28.580 --> 00:04:34.795 line:2%
+At a weight of one, 1.6 leads. At three, 6 moves ahead.
+
+00:04:34.955 --> 00:04:41.420 line:2%
+The data have not changed. What changes is how much you value exploration.
+
+00:04:41.850 --> 00:04:48.670 line:2%
+For four factors, spread out five starting films. Choose the other seven one at a time.
+
+00:04:48.830 --> 00:04:55.545 line:2%
+Replicate promising settings. High efficiency alone does not guarantee a high production rate.
+
+00:04:55.705 --> 00:05:02.670 line:2%
+Now try the activity below. Explain your choice before testing film six.
