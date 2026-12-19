@@ -4,7 +4,7 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
 <meta name="theme-color" content="#f3f7fa">
-<meta name="description" content="CYC Group · 國立臺灣海洋大學。用兩分鐘動畫認識貝葉斯最佳化與交互作用，再進行單參數、雙參數及 Sb₂Se₃ 四參數模擬。Explore Bayesian optimization in a two-minute film and interactive labs.">
+<meta name="description" content="CYC Group · 國立臺灣海洋大學。用兩分鐘動畫認識貝葉斯最佳化與交互作用，再進行單參數、雙參數、Sb₂Se₃ 退火最佳化、Sb₂Se₃ 與 Co–Cu₂O 四參數模擬和 GP 動畫。Explore Bayesian optimization in a two-minute film and interactive labs.">
 <title>貝葉斯最佳化實驗室 · CYC Group</title>
 <style>:root{--ink:#132b47;--muted:#526981;--light:#73859a;--border:#d9e3ed;--bg:#f3f7fb;--blue:#175bce;--teal:#087c74;--amber:#c65416;--orange:#ed7726;--wash:#edf4ff;--paper:white;--shadow:0 3px 9px #28496806,0 1px 2px #28496805;--radius:16px;--mono:"SFMono-Regular",Consolas,"Liberation Mono",monospace}
 *{box-sizing:border-box}body{margin:0;color:var(--ink);background:var(--bg);font:15px/1.62 -apple-system,BlinkMacSystemFont,"Segoe UI","Noto Sans TC","PingFang TC","Microsoft JhengHei",Arial,sans-serif;font-variant-numeric:tabular-nums;-webkit-font-smoothing:antialiased}
@@ -243,6 +243,59 @@ dialog{padding:24px 27px 26px;border:0;border-radius:18px;max-width:min(calc(100
 .sbpdf figcaption{font-size:14px;color:#446079;margin-top:10px;line-height:1.62}
 .sbpdf{container-type:inline-size}
 @container (max-width:355px){.sbpdf svg text{font-size:15.5px}.sbpdf svg .sbpdf-x{font-size:16px}}
+
+.gpHero,.gpTabs,.gpKeys,.gpCut,.gpManual,.gpBeta,.gpChem,#gpControls,.gpAsk,.gpOld,.gpChoice>span,#gpCue{display:flex;align-items:center;gap:9px;flex-wrap:wrap}
+.gpHero{justify-content:space-between;margin-top:24px}.gpHero h1{font-size:clamp(23px,2vw,30px);margin-top:4px}.gpHero .segs{border:1px solid #d6e2ef}
+.gpAim{color:#4e6780;font-size:15px;margin:8px 0 16px}
+.gpBody{display:grid;grid-template-columns:minmax(0,1fr) minmax(350px,.515fr);gap:15px;align-items:start}
+.gpPage .card{min-width:0}.gpPage .box{padding:19px 21px}
+.gpActions{display:flex;flex-direction:column;gap:12px;min-width:0}
+#gpCount{color:#3b5471;font-size:14px}#gpCount strong{color:#1759b6}
+.gpKeys{margin-top:8px;gap:7px 15px;font-size:13px;color:#42617c}.gpKeys span{display:flex;align-items:center;gap:6px}.gpKeys span:before{content:'';width:20px;border-top:3px solid #1665cc}.gpKeys span:nth-child(2):before{border:0;background:#c9e2ff;height:11px;border-radius:2px}.gpKeys span:nth-child(3):before{width:8px;height:8px;border-radius:100%;background:#173450;border:none}.gpKeys span:last-child:before{border-top:2px dashed #b77f35}
+.gpCut{color:#48637f;font-size:14px;justify-content:space-between;gap:4px 8px;background:#f2f6fb;padding:7px 11px;border-radius:8px;margin:9px 0}.gpCut label{display:flex;align-items:center;gap:7px}
+#sbRoot .gpCut select,#sbRoot #gpSpeed{padding:5px;font-size:13px}
+.gpChart{display:block;max-height:465px;overflow:visible;min-width:0}.gpChart text{font-family:-apple-system,BlinkMacSystemFont,"Segoe UI","Noto Sans TC",Arial,sans-serif}
+#gpCue{background:#eef5ff;color:#24496d;border-radius:10px;padding:11px 14px;line-height:1.6;margin-top:10px;min-height:66px;flex-wrap:nowrap;font-size:14px}
+#gpCue b{flex:none;color:#16539e;border-right:1px solid #bbd3ec;padding-right:12px}
+.gpTag{font-size:13px;color:#48637e;white-space:nowrap}
+.gpRank{display:grid;gap:9px;margin:12px 0}.gpChoice{display:block;border-radius:11px;border:1.5px solid #d9e4ee;background:#fff;padding:10px 13px;text-align:left;--tint:#007568;--bgc:#eaf9f5}
+.gpChoice.ucb{--tint:#7544ba;--bgc:#f5f1ff}.gpChoice:hover:not(:disabled),.gpChoice.picked{border-color:var(--tint);color:var(--ink);background:var(--bgc);box-shadow:inset 0 0 0 .5px var(--tint)}
+.gpChoice:disabled{opacity:1}.gpChoice>span{color:var(--tint);gap:5px;font-size:14px}.gpChoice>span b{font-weight:800}.gpChoice em{margin-left:auto;font-size:14px;font-style:normal;font-family:var(--mono);font-weight:650}.gpChoice strong{display:block;margin:6px 0 4px;font-size:16px}.gpChoice small{font-size:13px;color:#536981;font-weight:500}
+.gpBeta{gap:12px;flex-wrap:nowrap;margin:9px 0 3px}.gpBeta b{white-space:nowrap;font-size:15px;color:#6336a3;min-width:58px}.gpBeta input{flex:1;min-width:0;margin:0;accent-color:#7945be}
+.gpHelp,.gpOld{font-size:13px;color:#546a81}.gpManual{justify-content:space-between;margin-top:5px}.gpManual .inline{padding-left:0}
+.gpNow,.gpCompare,.gpWinner{font-size:14px;border-radius:9px;padding:10px 12px;background:#eff5ff;color:#185298;line-height:1.65}
+.gpCompare{margin-top:12px;color:#653b1d;background:#fff3e6}.gpCompare strong{color:#a4440b}.gpCompare span{font-size:13px}
+.gpWinner{margin:12px 0;color:#11645c;background:#e8f7f4}.gpWinner strong{display:block;font-size:28px}#gpSide>.note{margin-bottom:13px}
+.gpFields{display:grid;grid-template-columns:repeat(auto-fit,minmax(132px,1fr));gap:7px;margin:7px 0 12px}.gpFields label{display:flex;flex-direction:column;justify-content:space-between;min-width:0;font-size:13px}
+.gpTools{padding:14px 16px}#gpControls{gap:6px}#gpControls button{min-height:34px;padding:7px 10px;font-size:14px}#gpControls .primary,#gpControls .lightbtn{min-height:39px}#gpControls small{color:#9e4b0b}
+.gpAsk{color:var(--amber);font-size:14px;flex-basis:100%}.gpOld{cursor:pointer;margin-top:7px;gap:5px}.gpOld input{accent-color:#175bc8;width:15px;height:15px}
+.gpBelow{display:grid;grid-template-columns:1fr 1fr;align-items:start;gap:15px;margin-top:17px}.gpBelow p{margin:11px 0;color:#38526e}.gpBelow .note{color:#516a81}
+.gpChem span{padding:6px 9px;background:#edf5fd;color:#164e8a;border-radius:7px;font-size:14px;font-weight:600}
+.gei{color:#006e62}.gucb{color:#6d38ad}
+.gpLink{display:flex;gap:8px;flex-wrap:wrap;align-items:center}.gpPage .line{flex-wrap:wrap;gap:6px}
+#gpLog .scroll{margin-top:12px}#gpLog .note{margin-top:9px}
+@media(min-width:1351px) and (max-width:1560px){.bar .nav{gap:18px}.bar .actions>.inline span{display:none}}
+@media(max-width:1350px){.bar .nav{gap:11px}.bar{gap:12px}}@media(max-width:1220px){.bar .nav .icon{display:none}}
+@media(max-width:1040px){.bar .nav{gap:10px}.bar .nav button{font-size:13px}.gpBody{grid-template-columns:minmax(0,1fr) minmax(301px,.61fr);gap:12px}.gpPage .box{padding:15px}.gpHero{margin-top:18px}.gpHero h1{font-size:24px}.gpTabs{gap:6px}.gpPage .gpTabs .segs button{font-size:13px!important;padding:6px 8px!important}}
+@media(max-width:900px){.bar .nav{gap:8px}.bar .nav button{font-size:12px}.bar{gap:7px}}
+@media(max-width:790px){.bar{gap:0}.gpBody,.gpBelow{grid-template-columns:1fr}.gpHero{margin-top:14px}.gpActions{display:contents}.gpTools{grid-row:2}.gpView{grid-row:1}#gpSide{grid-row:3}.gpRank{grid-template-columns:1fr 1fr}.gpChoice{min-width:0}.gpPage .gpChart{max-height:none}.gpHero h1{font-size:22px}.gpPage .eyebrow{display:none}#gpControls button{min-height:36px}.gpTools{padding:11px 13px}.gpCut{font-size:13px}.gpChoice>span{font-size:13px}.gpChoice em{margin-left:0}.gpChoice strong{font-size:15px}#gpCue{min-height:54px;font-size:14px}}
+@media(max-width:550px){.bar .nav{gap:2px}.bar .nav button{font-size:11.7px}.gpPage .box{padding:13px}.gpPage h2{font-size:17px}.gpPage .gpTabs .segs button{font-size:12.5px!important;padding:7px!important}.gpAim{font-size:14px;line-height:1.55;margin-bottom:10px}.gpKeys{gap:6px 10px;font-size:12px}.gpKeys span:before{width:14px}.gpTop h2{font-size:16px}#gpCount{font-size:12px}.gpCut{padding:7px;font-size:12px}#gpCue{padding:9px;font-size:13px;gap:7px}#gpCue b{padding-right:7px}.gpChoice{padding:10px}.gpChoice small{font-size:12px}.gpChoice em{font-size:13px}.gpTools #gpControls button{font-size:13px;padding:6px 7px}.gpTools #gpControls .inline svg{display:none}.gpTabs{width:100%;justify-content:space-between}.gpPage #gpControls{gap:5px}.gpRank{gap:6px}}
+@media(max-width:380px){.bar .nav button{font-size:11px}.gpPage .gpTabs .segs button{font-size:12px!important;padding:6px 5px!important}.gpKeys{font-size:11px}.gpChoice{padding:8px}.gpChoice>span{font-size:12px}}
+.gpBelow.anLayout{grid-template-columns:minmax(0,1.35fr) minmax(0,1fr);align-items:stretch}
+.anPanel .segs{flex-wrap:wrap;max-width:100%}.anPanel .sline{gap:10px}.anPanel .segs button{font-size:13px;padding:6px 9px}.anPanel .notice{margin-top:13px}.anPanel .note{font-size:14px;margin-bottom:0}
+.anGrid{display:grid;grid-template-columns:32px repeat(9,minmax(0,1fr));align-items:center;gap:4px;margin-top:15px;min-width:0;font-family:var(--mono);font-variant-numeric:tabular-nums}
+.anGrid b{font-size:13px;color:#385771;text-align:center}
+.anGrid button{position:relative;min-width:0;width:100%;padding:0 0 4px;font-size:13px;display:flex;justify-content:center;align-items:center;flex-direction:column;border-radius:5px;min-height:46px;font-weight:600;font-family:inherit}
+.anGrid button small{font:600 11.5px var(--mono);height:16px}.anGrid button:disabled{opacity:1}
+.anGrid button[aria-pressed=true]{box-shadow:0 0 0 2.6px #dc7219,0 0 0 1px white inset;z-index:1}
+.anGrid button:hover:enabled{outline:2px solid #1364bb;z-index:3}
+#gpMaterial>.xrLegend{font-size:14px;gap:8px;color:#21507e;margin-bottom:15px}#gpMaterial .sline{flex-wrap:wrap;gap:9px}#gpMaterial #gpSample{font-size:14px;max-width:100%}
+#gpMaterial .mmEq{white-space:normal;overflow-wrap:anywhere}
+@media(max-width:1100px){.gpBelow.anLayout{grid-template-columns:1fr}.gpPage .gpTabs .segs button{font-size:13px;padding:7px 9px}}
+@media(max-width:630px){.sbRoute{grid-template-columns:1fr 1fr}.anGrid{gap:3px;grid-template-columns:24px repeat(9,minmax(0,1fr))}.anGrid button{min-height:40px;font-size:clamp(9px,2.3vw,12px)}.anGrid button small{font-size:10px}.anGrid b{font-size:11px}.anPanel .segs button{font-size:12px;padding:5px 6px}}
+@media(max-width:430px){.anGrid{gap:2px;grid-template-columns:19px repeat(9,minmax(0,1fr))}.anGrid button{font-size:clamp(8.6px,2.45vw,10.6px)}.anGrid b{font-size:10px}.gpPage .gpTabs .segs button{padding-inline:6px!important}.anGrid button[aria-pressed=true]{box-shadow:0 0 0 2px #dc7219,0 0 0 1px white inset}}
+
+#sbRoot .anGrid button small{color:inherit;opacity:1;font-weight:750}.gpPage .anGrid button{letter-spacing:-.025em}.gpPage .anPanel button:focus-visible{outline:2px solid #bb540b}
 </style></head>
 <body>
 <a class="skip" href="#main" id="skip">跳至主要內容</a>
@@ -1261,14 +1314,14 @@ const SBModel=(()=>{
   }
   // Constant-mean Gaussian process on scaled factor levels. No access to
   // simulator outputs other than those explicitly supplied in observations.
-  function fit(obs,objective=2){
+  function fit(obs,objective=2,candidates=grid,length=2.2,config={}){
     if(!obs.length||!Number.isInteger(objective)||!peaks[objective])throw new RangeError('Supply measured samples and a valid reflection index.');
     const y=o=>o.tc[objective],seen=new Set(obs.map(a=>a.id));
     const best=obs.reduce((a,b)=>y(a)>=y(b)?a:b),n=obs.length;
-    const prior=1,amp=.55,length=2.2;
+    const {prior=1,amp=.55,stride=steps}=config;
     function kernel(a,b){
       let d=0;
-      for(let i=0;i<4;i++)d+=((a.x[i]-b.x[i])/(steps[i]*length))**2;
+      for(let i=0;i<4;i++)d+=((a.x[i]-b.x[i])/(stride[i]*length))**2;
       return Math.exp(-.5*d);
     }
     const L=obs.map(()=>new Float64Array(n));
@@ -1288,7 +1341,7 @@ const SBModel=(()=>{
     }
     const alpha=solve(o=>y(o)-prior);
     let next=null;
-    const points=grid.map(p=>{
+    const points=candidates.map(p=>{
       const q=solve(o=>kernel(o,p));
       let mu=prior,v=1;
       for(let i=0;i<n;i++){mu+=alpha[i]*q[i];v-=q[i]*q[i]}
@@ -1299,7 +1352,7 @@ const SBModel=(()=>{
     });
     return {points,next,best};
   }
-  return {axes,grid,initial,measure,fit,peaks,ref,truth};
+  return {axes,grid,initial,measure,fit,peaks,ref,truth,improvement};
 })();
 
 // Sb₂Se₃ teaching film. The response plots and sequential decisions use the lab simulator.
@@ -1665,7 +1718,7 @@ const SBPDF=(()=>{
 })();
 
 function sbNav(){
- const items=[['xrd',t('圖譜與 TC','XRD & TC')],['sbtc',t('12 片挑戰','12-film lab')],['sbmath',t('BO 數學模型','BO math')]];
+ const items=[['xrd',t('圖譜與 TC','XRD & TC')],['sbtc',t('12 片挑戰','12-film lab')],['sbmath',t('BO 數學模型','BO math')],['gpan2',t('退火最佳化','Annealing')]];
  return `<div class="sbRoute" role="navigation" aria-label="Sb₂Se₃"><strong>Sb₂Se₃</strong>${items.map(([k,name],i)=>act(k,'<span>0'+(i+1)+'</span>'+name,'',view===k?'on':'',view===k?'aria-current="page"':'')).join('')}</div>`
 }
 const SBMath=(()=>{
@@ -1682,7 +1735,7 @@ const SBMath=(()=>{
  </div><p class="note">${t('本站的 Sb₂Se₃ 模擬採固定高斯核、無量測雜訊、一次一片。UCB 僅用來比較選點規則。研究論文中的樣品、超參數學習與批次排程另有設定。','Our synthetic Sb₂Se₃ example uses a fixed RBF kernel, no measurement noise and one film at a time. UCB is included for comparing acquisition rules. The papers use their own samples, model fitting and batch procedures.')}</p></section>`}
  function mount(){
   const {obs,obj,m,selected}=SBLab.snapshot(),pool=m.points.filter(p=>!p.seen),n=obs.length,goal='TC('+SBModel.peaks[obj]+')',best=m.best.tc[obj];
-  const root=$('main');root.innerHTML=`<div class="wrap" id="sbRoot">${sbNav()}<section class="pagehead sbhead"><h1>${t('BO 為什麼建議這一片？','Why does BO suggest this film?')}</h1>${act('audio',t('聽數學導讀','Listen to the guide'),'voice','lightbtn')}<p>${t('用挑戰中已量測的 '+n+' 片，預測另外 '+pool.length+' 組。先看機率圖，再把同一組數字代入兩個選點公式。','Use '+n+' measured films to predict '+pool.length+' remaining settings. Read the probability plot, then compare two acquisition rules with the same predictions.')}</p></section>
+  const root=$('main');root.innerHTML=`<div class="wrap" id="sbRoot">${sbNav()}<section class="pagehead sbhead"><h1>${t('BO 為什麼建議這一片？','Why does BO suggest this film?')}</h1><div class="gpLink">${act('gpsb',t('播放 GP 更新動畫','Animate GP updates'),'play','primary')}${act('gpsb4',t('四參數動畫','4D animation'),'chart','lightbtn')}${act('gpco',t('Co–Cu₂O 練習','Co–Cu₂O lab'),'lab','lightbtn')}${act('audio',t('聽數學導讀','Listen to the guide'),'voice','lightbtn')}</div><p>${t('用挑戰中已量測的 '+n+' 片，預測另外 '+pool.length+' 組。先看機率圖，再把同一組數字代入兩個選點公式。','Use '+n+' measured films to predict '+pool.length+' remaining settings. Read the probability plot, then compare two acquisition rules with the same predictions.')}</p></section>
   <div class="mmWrap" id="mmWrap"></div>
   <details class="card box mmDerive" ${keep?'open':''}><summary>${t('進階推導　從四個成長參數算到 μ、σ 與 EI','Derivation · From four growth inputs to μ, σ and EI')}</summary>
   <div id="mmDerived"></div></details>${lesson()}</div>`;
@@ -1770,7 +1823,7 @@ const SBLab=(()=>{
   const seq=Array.from({length:12},(_,i)=>`<i class="${i<n?'filled':i===n?'active':''}"></i>`).join('');
   root.innerHTML=`${sbNav()}<section class="pagehead sbhead">
    <div><div class="eyebrow">${t('水熱成長  /  四參數模擬','Hydrothermal growth  /  Four factors')}</div><h1>${t('Sb₂Se₃ 薄膜的織構最佳化','Optimizing texture in Sb₂Se₃ films')}</h1></div>
-   <div class="row">${act('sbfilm',t('看 1 分鐘動畫','Watch 1 min'),'play','primary')}${act('thickness',t('膜厚練習','Thickness lab'),'sb','lightbtn')}</div>
+   <div class="row">${act('gpsb4',t('GP 更新動畫','Animate GP'),'chart','lightbtn')}${act('sbfilm',t('看 1 分鐘動畫','Watch 1 min'),'play','primary')}${act('thickness',t('膜厚練習','Thickness lab'),'sb','lightbtn')}</div>
    <p>${t('625 組條件，只有 12 片薄膜。起始 5 片已量測，接下來的條件由你決定。每做一片就能查看圖譜，並用新的 '+label(obj)+' 更新模型。','625 settings, 12 films. Five are already measured. Choose the rest, inspect each spectrum and update the model with the new '+label(obj)+'.')}</p></section>
    <div class="layout">
     <section class="card box sbmap">
@@ -2137,6 +2190,586 @@ const Overview=(()=>{
  return {mount,unmount,pause,voiceChanged};
 })();
 
+// Synthetic post-growth comparison. Two other coordinates are fixed padding
+// for a shared four-coordinate kernel. The control never counts as an anneal.
+const AnnealModel=(()=>{
+ const axes=[Array.from({length:9},(_,i)=>260+i*10),[5,10,15,20,25],[0],[0]];
+ const grid=Array.from({length:45},(_,id)=>({id,x:[axes[0][id%9],axes[1][Math.floor(id/9)],0,0]}));
+ const control=SBModel.measure({id:-1,x:[120,120,20,1.5]});
+ const index=x=>axes[0].indexOf(x[0])+9*axes[1].indexOf(x[1]);
+ function measure({id,x}){
+  const a=(x[0]-300)/10,b=(x[1]-10)/5;
+  const peak=(q,r,u,v)=>Math.exp(-.5*((q/u)**2+(r/v)**2));
+  const gain=peak(a+.94*b-1.05,b-.55,1.24,2.5);
+  const alt=peak(a+.66*b+2.25,b-.95,.93,1.95);
+  const loss=1/(1+Math.exp(-1.6*(a+.92*b-2.8)));
+  const scale=1.15+.18*gain+.09*alt-.23*loss;
+  const shape=[1-.26*gain+.31*loss,1+.70*alt-.04*gain, .89+1.04*gain-.38*loss+.45*alt,1+.13*alt+.38*loss];
+  const I=control.I.map((h,i)=>+(h*shape[i]*scale).toFixed(4));
+  const R=I.map((v,i)=>v/SBModel.ref[i]),avg=R.reduce((a,b)=>a+b,0)/4;
+  return {id,x:x.slice(),I,tc:R.map(v=>v/avg)};
+ }
+ const initial=()=>[[260,20],[280,5],[300,25],[320,10],[340,15]].map(x=>measure(grid[index(x)]));
+ return {axes,grid,control,measure,initial,index}
+})();
+
+// The reference never enters the GP, which models only annealed samples.
+const AnnealView=(()=>{
+ const D=AnnealModel,C=D.control,tc=o=>o.tc[2],n=(v,k=3)=>v.toFixed(k),delta=v=>(v>0?'+':'')+n(v);
+ const pair=o=>o.x[0]+' °C × '+o.x[1]+' min';
+ const task=multi=>multi?t('先自選 300、310 °C，各做 10、15 分鐘。升溫的效果會隨持溫時間反轉嗎？再把剩下的試片交給 EI 或 UCB。','Choose 300 and 310 °C at both 10 and 15 minutes. Does the temperature effect reverse? Use EI or UCB for your remaining films.'):t('用 EI 量到第 5 片，先不要做第 6 片。β = 1 時，EI 和 UCB 各選幾度？切換成雙參數後，最佳溫度還會一樣嗎？','Use EI through film 5 and pause. At β = 1, which temperature does each rule suggest for film 6? What happens when you also vary time?');
+ function spectrum(o){
+  const W=525,H=224,L=45,R=W-18,T=38,B=H-39,X=v=>L+(v-14)/21*(R-L),Y=v=>B-v/540*(B-T);
+  const line=(z,col,dash)=>'<path d="'+XRD.trace(z,1,false).map((v,i)=>(i?'L':'M')+n(X(XRD.angles[i]),1)+' '+n(Y(v),1)).join('')+'" stroke="'+col+'" fill="none" stroke-width="2" stroke-dasharray="'+dash+'"/>';
+  const txt=(x,y,v,a='middle',col='#47627b')=>'<text x="'+x+'" y="'+y+'" text-anchor="'+a+'" font-size="14" fill="'+col+'">'+v+'</text>';
+  let g=txt(6,16,t('淨峰高 (a.u.)','Net intensity (a.u.)'),'start')+txt(R,16,'Cu Kα₁  ·  Pbnm','end');
+  for(let v=0;v<=500;v+=100)g+='<path d="M'+L+' '+Y(v)+'H'+R+'" stroke="#dbe6ef"/>'+txt(L-7,Y(v)+5,v,'end');
+  for(let v=14;v<=34;v+=4)g+=txt(X(v),B+18,v);
+  g+=line(C,'#01867d','5 3')+line(o,'#1b5bcd','none')+txt((R+L)/2,H-2,'2θ (°)');
+  XRD.centers.forEach((v,i)=>{
+   const dx=[0,-12,-7,26][i],x=X(v),y=Y(Math.max(C.I[i],o.I[i])),labelY=Math.min(y-13,[85,83,58,94][i]);
+   g+='<path d="M'+(x+dx)+' '+(labelY+3)+'L'+x+' '+(y-3)+'" stroke="#7b92ab" stroke-dasharray="2 3"/>'+txt(x+dx,labelY,'('+SBModel.peaks[i]+')','middle',i===2?'#b9490b':'#234871')
+  });
+  return '<svg viewBox="0 0 '+W+' '+H+'" width="100%" role="img" aria-label="'+t('退火前後四個模擬繞射峰','Four simulated XRD peaks before and after annealing')+'">'+g+'</svg>'
+ }
+ function comparison(s){
+  const obs=s.obs,i=s.inspect!=null&&s.inspect<obs.length?s.inspect:obs.length-1,o=obs[i];
+  const ratios=o.I.map((v,k)=>v/SBModel.ref[k]),r=ratios.reduce((a,b)=>a+b,0)/4;
+  return `<div class="sline"><h2>${t('退火前後的 XRD','XRD before and after')}</h2>
+   <select id="gpSample" aria-label="${t('查看退火樣品','Inspect annealed film')}">${obs.map((v,j)=>'<option value="'+j+'" '+(i===j?'selected':'')+'>#'+(j+1)+' · '+pair(v)+'</option>').join('')}</select></div>
+   <div class="sline xrLegend"><div><span class="xrkey xrpair">${t('未退火對照','As-grown')}</span><span class="xrkey">${t('退火後','Annealed')} #${i+1}</span></div><b>ΔTC(221) ${delta(tc(o)-tc(C))}</b></div>
+   ${spectrum(o)}
+   <div class="scroll"><table><thead><tr><th>(hkl)</th><th>I₀</th><th>${t('退火前 I','Before I')}</th><th>${t('退火後 I','After I')}</th><th>I / I₀</th><th>TC</th></tr></thead><tbody>${SBModel.peaks.map((p,j)=>'<tr class="'+(j===2?'focusrow':'')+'"><td>('+p+')</td><td>'+SBModel.ref[j]+'</td><td>'+n(C.I[j],2)+'</td><td>'+n(o.I[j],2)+'</td><td>'+n(ratios[j])+'</td><td>'+n(o.tc[j])+'</td></tr>').join('')}</tbody></table></div>
+   <div class="mmEq">TC(221) = (I / I₀)₂₂₁ ÷ R̄ = ${n(ratios[2],4)} ÷ ${n(r,4)} ≈ <b>${n(tc(o))}</b><br>${t('未退火','As-grown')} ${n(tc(C))} → ${t('退火後','Annealed')} ${n(tc(o))}</div>
+   <p>${t('以四個淨峰高各自除以教學參考值 I₀，再取四個比值的平均 R̄。相同倍數的整體增強會在相除時抵銷。','Divide each net peak height by its teaching reference I₀. R̄ is the mean of those four ratios. A common scale factor cancels.')}</p>
+   <p class="note">${t('固定水熱成長 120 °C、120 分鐘、Sb 當量 20 mM、Se/Sb = 1.50。各片獨立接受一次模擬富硒退火。未退火對照另計，不參與擬合。圖譜固定峰位與峰寬，僅模擬峰高變化。','Growth is fixed at 120 °C for 120 min, 20 mM Sb equivalent and Se/Sb = 1.50. Each film receives one simulated Se-rich anneal. The separate as-grown control is excluded from the fit. Only heights vary, with fixed peak positions and widths.')}</p>
+   <div class="gpLink"><button data-gp="spectrum" class="lightbtn">${t('匯出退火前後圖譜','Export both spectra')}</button>${act(s.d.multi?'gpan':'gpan2',s.d.multi?t('只改退火溫度','Vary temperature only'):t('挑戰溫度 × 時間','Try temperature × time'),'arrow','soft')}</div>`
+ }
+ function cross(effects){
+  const Y=o=>15+90*(2.04-tc(o))/.25;
+  const labels=effects.map(([minutes,a,b],i)=>{
+   const color=i?'#ac510d':'#00796d',p=Y(a),q=Y(b);
+   return '<g fill="'+color+'"><text x="77" y="'+(p+5)+'" text-anchor="end">'+minutes+' min</text><path stroke="'+color+'" stroke-width="3" stroke-dasharray="'+(i?'7 4':'none')+'" d="M90 '+p+' L268 '+q+'"/><circle cx="90" cy="'+p+'" r="5"/><circle cx="268" cy="'+q+'" r="5"/><text x="282" y="'+(q+5)+'">'+n(tc(b))+'</text></g>'
+  }).join('');
+  return '<svg viewBox="0 0 350 125" role="img" aria-label="'+t('兩條 TC 曲線交叉','The two TC lines cross')+'" style="width:100%;height:133px;margin-top:10px;font-size:14px;font-weight:600"><path d="M90 10V103H268V10" stroke="#c5d5e5" fill="none"/>'+labels+'<g fill="#345477" text-anchor="middle"><text x="90" y="121">300 °C</text><text x="268" y="121">310 °C</text></g></svg>'
+ }
+ function map(s,m,locked){
+  const done=s.obs.length===s.d.budget,truth=done&&s.layer==='truth',layer=truth?'truth':s.layer==='truth'?'mu':s.layer||'mu';
+  const layers={mu:t('預測 μ','Mean μ'),sd:t('不確定性 σ','Spread σ'),ei:'EI',ucb:'UCB',...(done?{truth:t('揭曉全部','Reveal all')}:{})};
+  const vals=m.points.map(q=>truth?tc(D.measure(q)):q[layer]),hi=Math.max(...vals),lo=Math.min(...vals);
+  const sel=done?m.best.id:s.policy==='manual'?s.manual:m[s.policy].id;
+  const opt=vals.indexOf(hi),obs=s.obs;
+  const seen=id=>obs.findIndex(o=>o.id===id);
+  const cell=(x,i)=>{
+   const id=D.index(x),q=m.points[id],value=vals[id],f=(value-lo)/(hi-lo||1);
+   const idx=seen(id),isObs=idx>=0,focus=truth?id===opt:sel===id;
+   const col='hsl('+(194+f*14)+' '+(54+f*10)+'% '+(f>.58?44-(f-.58)*36:96-f*51)+'%)';
+   const text=layer==='ei'&&value>0&&value<.001?value.toExponential(0):n(value,layer==='ei'?3:2);
+   const name=pair(q)+' · '+layers[layer]+' '+n(value,5)+(isObs?' · #'+(idx+1):'');
+   return `<button type="button" data-gp="cell-${id}" aria-pressed="${focus}" title="${name}" aria-label="${name}" ${locked||done&&!isObs?'disabled':''} style="background:${col};color:${f>.58?'white':'#12324a'}"><small>${isObs?'#'+(idx+1):truth&&id===opt?'★':!done?(id===m.ei.id?'E':'')+(id===m.ucb.id?'U':''):''}</small>${text}</button>`
+  };
+  const box=(t1,t2)=>truth?D.measure(D.grid[D.index([t1,t2])]):obs.find(o=>o.x[0]===t1&&o.x[1]===t2);
+  const effects=[10,15].map(b=>{const a=box(300,b),c=box(310,b);return [b,a,c,a&&c?tc(c)-tc(a):null]});
+  return `<section class="card box anPanel"><div class="sline"><h2>${t('退火溫度 × 持溫時間','Temperature × hold time')}</h2><div class="segs">${Object.entries(layers).map(([k,name])=>'<button class="'+(k===layer?'active':'')+'" data-gp="layer-'+k+'" aria-pressed="'+(k===layer)+'">'+name+'</button>').join('')}</div></div>
+    <p class="note">${t('縱軸為持溫時間（min），橫軸為退火溫度（°C）。顏色越深，所選指標越高。# 為已測片號，E 與 U 是全域選點建議。','Rows show hold time in minutes. Columns show annealing temperature in °C. Darker cells indicate higher values. # marks measured films. E and U indicate global proposals.')}</p>
+    <div class="anGrid"><b>min</b>${D.axes[0].map(v=>'<b>'+v+'°</b>').join('')}${D.axes[1].slice().reverse().map(v=>'<b>'+v+'</b>'+D.axes[0].map(w=>cell([w,v])).join('')).join('')}</div>
+    <p class="note">${truth?t('橘框標出 45 組中最高的模擬 TC(221)。','Orange outlines the simulated maximum of all 45.'):done?t('橘框是本輪最佳實測值。按「揭曉全部」比較 45 組結果。','Orange outlines your best observation. Reveal all to compare the 45 outcomes.'):t('點未測格子自選條件，再按上方「新增一筆」。點有片號的格子可查看 XRD。','Select an unmeasured cell and press Add one above. Select a numbered cell to inspect its XRD.')}</p>
+    ${truth?'<div class="notice">'+t('模擬最高值','Grid maximum')+' '+pair(m.points[opt])+' · '+n(hi,4)+'　'+t('與本輪最佳相差','Gap to your best')+' '+n(hi-tc(m.best),4)+'</div>':''}</section>
+   <section class="card box anPanel"><h2>${t('同樣升高 10 °C，效果相同嗎？','Does a 10 °C increase always help?')}</h2><p>${truth?t('以下由揭曉後的模擬數據計算，未量測的格子也會顯示。','The revealed model now supplies all four simulated values.'):t('用四片薄膜作交叉比較。下表只列你已量過的 TC(221)。','Compare four films. Only observations you have made appear below.')}</p>
+    <div class="scroll"><table><thead><tr><th>min</th><th>300 °C</th><th>310 °C</th><th>ΔTC</th></tr></thead><tbody>${effects.map(([b,a,c,g])=>'<tr><td>'+b+'</td>'+[a,c].map(v=>'<td>'+(v?n(tc(v)):'—')+'</td>').join('')+'<td><b>'+(g!=null?delta(g):'—')+'</b></td></tr>').join('')}</tbody></table></div>
+   ${effects.every(v=>v[3]!=null)?cross(effects):''}
+   <div class="notice">${effects.every(v=>v[3]!=null)?t('10 分鐘時升溫使 TC 增加，15 分鐘時卻降低。溫度效應隨時間而變，這就是交互作用。','Heating helps at 10 minutes and hurts at 15. The temperature effect depends on time. This is an interaction.'):done?t('選「揭曉全部」補齊表格，檢查兩列的 ΔTC 是否同號。','Choose Reveal all to fill the table. Do the two differences have the same sign?'):t('先預測兩列的 ΔTC 是否同號。缺少的格子可用上方「自己選條件」補齊。','Predict the sign in each row. Use manual selection to fill the missing cells.')}</div>
+   <p class="note">${t('正交性描述實驗設計矩陣的欄向量。即使四組條件排成正交設計，材料的溫度效應仍可隨時間改變。','Orthogonality describes columns of the design matrix. Temperature and time can interact even in an orthogonal design.')}</p></section>`
+ }
+ function csv(s){
+  const cols=['data','trial','anneal_C','hold_min','policy','beta','mu_before','sigma_before','EI_before','UCB_before',...SBModel.peaks.map(p=>'I_'+p),...SBModel.peaks.map(p=>'I0_'+p),...SBModel.peaks.map(p=>'TC_'+p),'delta_TC221','growth_C','growth_min','Sb_mM','Se_Sb'];
+  const rows=[C,...s.obs].map((o,i)=>['synthetic',i,i?o.x[0]:'',i?o.x[1]:'',i?o.policy:'as_grown',o.beta,o.mu,o.sd,o.ei,o.ucb,...o.I,...SBModel.ref,...o.tc,tc(o)-tc(C),...C.x]);
+  download([cols,...rows],s.d.multi?'anneal_2D':'anneal_1D','Sb2Se3')
+ }
+ function spectra(s){
+  const o=s.obs[s.inspect]||s.obs.at(-1),a=XRD.trace(C,1,false),b=XRD.trace(o,1,false);
+  download([['data','anneal_C','hold_min','2theta_deg','net_as_grown_au','net_annealed_au'],...XRD.angles.map((x,i)=>['synthetic',o.x[0],o.x[1],x,a[i],b[i]])],'XRD_'+o.x[0]+'C_'+o.x[1]+'min','Sb2Se3')
+ }
+ return {map,task,comparison,csv,spectra}
+})();
+
+// Four-factor Co–Cu₂O classroom example. Neither the response nor the
+// ranges were fitted to measurements. Each point is a fresh simulated film.
+const CoModel=(()=>{
+  // Co in the bath (metal mol%), pH, deposition potential vs Ag/AgCl (V),
+  // deposition duration (min). The nitrate reduction test is separate.
+  const axes=[[0,2,4,6,8],[9,9.5,10,10.5,11],[-.55,-.50,-.45,-.40,-.35],[10,15,20,25,30]];
+  const grid=Array.from({length:625},(_,id)=>({id,x:axes.map((a,i)=>a[Math.floor(id/5**i)%5])}));
+  const one=[10,-.45,20];
+  // Five reproducible Latin-hypercube starting films.
+  const starts=[[0,1,3,2],[1,4,0,4],[2,3,4,1],[3,2,1,3],[4,0,2,0]];
+  const initial=()=>starts.map(a=>measure(grid[a.reduce((v,i,k)=>v+i*5**k,0)]));
+  // The two maxima respond differently to bath pH. The E and time terms
+  // are smooth coupled factors, without an assumed kinetic interpretation.
+  const bump=(...x)=>Math.exp(-.5*x.reduce((s,v)=>s+v*v,0));
+  function measure({id,x}){
+    const [co,pH,E,time]=x;
+    const u=(E+.45)/.05,v=(time-20)/5;
+    const broad=bump((co-4)/4,(pH-10)/1.1,u/2.6,v/2.6);
+    const a=bump((co-2.0)/1.10,(pH-9.5)/.71,(u-.38*v)/1.60,v/1.9);
+    const b=bump((co-6.0)/.96,(pH-10.5)/.69,(u+.40*v)/1.55,v/1.8);
+    const fe=+(31+12*broad+36*a+52*b).toFixed(3);
+    // Idealized net NH₃ formed (µmol) at a fixed magnitude of passed charge
+    // in a separate test. Eight electrons per nitrate reduced to NH₃.
+    const Q=8,F=96485,n=fe/100*Q*1e6/(8*F);
+    return {id,x:x.slice(),tc:[fe],fe,Q,n};
+  }
+  return {axes,grid,measure,initial,one};
+})();
+
+// Reuse the classroom GP for all modes. Only the selected observation enters a refit.
+const GPData=(()=>{
+ function config(co,multi,anneal=false){
+  if(anneal){
+   const D=AnnealModel,grid=multi?D.grid:Array.from({length:41},(_,id)=>({id,x:[260+2*id,10,0,0]}));
+   const seed=multi?D.initial():[0,14,36].map(i=>D.measure(grid[i]));
+   const axes=multi?D.axes:[grid.map(p=>p.x[0]),[10],[0],[0]];
+   return {co:false,multi,anneal,axes,tag:2,seed,length:multi?1.55:.91,setup:{prior:1.35,amp:.5,stride:[10,5,1,1]},grid,D,step:2,budget:multi?12:9};
+  }
+  const D=co?CoModel:SBModel,tag=co?0:2,step=co?.2:1;
+  const fixed=co?D.one:[120,25,1.5];
+  const grid=multi?D.grid:Array.from({length:41},(_,id)=>({id,x:[co?id/5:100+id,...fixed]}));
+  const setup=co?{prior:55,amp:15,stride:[2,.5,.05,5]}:{prior:1,amp:.55,stride:[10,30,5,.25]};
+  const length=multi?(co?1.25:2.2):(co?.48:.55);
+  const seed=multi?D.initial():(co?[0,15,40]:[0,13,31]).map(i=>D.measure(grid[i]));
+  const axes=multi?D.axes:[grid.map(p=>p.x[0]),...fixed.map(v=>[v])];
+  return {co,multi,axes,tag,seed,length,setup,grid,D,step,budget:multi?12:9};
+ }
+ const value=(d,o)=>o.tc[d.tag];
+ function fit(d,obs,beta=1,query=d.grid){
+  const m=SBModel.fit(obs,d.tag,query,d.length,d.setup);
+  let ucb=null;
+  for(const p of m.points){
+   p.ucb=p.mu+beta*p.sd;
+   if(!p.seen&&(!ucb||p.ucb>ucb.ucb))ucb=p;
+  }
+  return {...m,ei:m.next,ucb};
+ }
+ function getLine(d,obs,beta,dim,candidate){
+  const levels=d.axes[dim],start=levels[0],stop=levels.at(-1),gap=160/(levels.length-1);
+  const points=Array.from({length:161},(_,i)=>{
+    const x=candidate.x.slice();
+    x[dim]=i%gap===0?levels[i/gap]:start+(stop-start)*i/160;
+    const id=i%gap?-1:d.anneal&&d.multi?d.D.index(x):d.multi?x.reduce((id,v,k)=>id+d.axes[k].indexOf(v)*5**k,0):i/gap;
+    return {id,x};
+  });
+  return fit(d,obs,beta,points).points;
+ }
+ return {config,value,fit,getLine}
+})();
+
+// The GP is fit in its actual input dimension. A rendered slice holds the
+// other three coordinates fixed. Dense curves are not extra candidates.
+const GPPlot=(()=>{
+ const colors=['#1162c9','#007b70','#7544ba'],ink='#173450',muted='#536d86',gold='#c65b0a';
+ const lerp=(a,b,f)=>a+f*(b-a);
+ const f=v=>+v.toFixed(2);
+ const num=(v,prec=3)=>v!==0&&Math.abs(v)<.0005?v.toExponential(1):String(+v.toFixed(prec));
+ const path=(a,col,w=2,dash='')=>`<path d="${a}" fill="none" stroke="${col}" stroke-width="${w}" stroke-linecap="round" stroke-linejoin="round" ${dash?'stroke-dasharray="'+dash+'"':''} vector-effect="non-scaling-stroke"/>`;
+ function plot(scene,progress,reveal,tight){
+  const {d,dim,p,obs,pre,post,meas,beta,oldLine,line,newLine}=scene;
+  const narrow=tight, W=narrow?420:800,H=narrow?508:470,L=narrow?52:62,R=W-18;
+  const font=narrow?15:14, label=(x,y,v,c=muted,a='middle',sz=font,b=500)=>`<text x="${f(x)}" y="${f(y)}" text-anchor="${a}" fill="${c}" font-size="${sz}" font-weight="${b}">${v}</text>`;
+  const mark=(x,y,col,r,fill=col)=>`<circle cx="${f(x)}" cy="${f(y)}" r="${r}" fill="${fill}" stroke="${col}" stroke-width="1.5"/>`;
+  const levels=d.axes[dim],xmin=levels[0],xmax=levels.at(-1),X=v=>L+(R-L)*(v-xmin)/(xmax-xmin);
+  const onSlice=q=>q&&q.x.every((v,i)=>i===dim||v===p.x[i]);
+  const after=progress>=1&&!!post,actual=after?post:pre;
+  const before=progress===0||!newLine,rows=before?line:after?newLine:line.map((v,i)=>{
+   const end=newLine[i],mu=lerp(v.mu,end.mu,progress),sd=Math.sqrt(Math.max(0,lerp(v.sd*v.sd,end.sd*end.sd,progress)));
+   return {...v,mu,sd,ei:lerp(v.ei,end.ei,progress),ucb:mu+beta*sd}
+  });
+  const pts=d.multi?rows.filter(q=>q.id>=0):rows.filter((_,i)=>i%4===0);
+  const vTop=33,vBottom=narrow?234:215,eiTop=vBottom+45,eiBottom=eiTop+(narrow?68:63),uTop=eiBottom+39,uBottom=H-46;
+  const all=(!before||reveal>0)&&newLine?line.concat(newLine):line;
+  const lo=Math.min(...all.map(a=>a.mu-1.96*a.sd),...obs.map(o=>GPData.value(d,o)),...(!before||reveal>0?[GPData.value(d,meas)]:[]));
+  const hi=Math.max(...all.map(a=>a.mu+1.96*a.sd),...obs.map(o=>GPData.value(d,o)),...(!before||reveal>0?[GPData.value(d,meas)]:[]));
+  const dy=d.co?20:.5,low=Math.min(0,dy*Math.floor(lo/dy)),high=Math.max(d.co?100:2.5,dy*Math.ceil(hi/dy));
+  const EImax=Math.max(...rows.map(o=>o.ei),1e-12)*1.13;
+  const ucMax=Math.max(...rows.map(o=>o.ucb)),ucMin=Math.min(...rows.map(o=>o.ucb)),gap=Math.max(ucMax-ucMin,d.co?5:.10);
+  const Y=v=>vBottom-(v-low)*(vBottom-vTop)/(high-low),E=v=>eiBottom-v*(eiBottom-eiTop)/EImax,U=v=>uBottom-(v-ucMin+gap*.12)*(uBottom-uTop)/(gap*1.24);
+  const draw=(ls,fn)=>ls.map((q,i)=>(i?'L':'M')+f(X(q.x[dim]))+' '+f(fn(q))).join('');
+  const xpick=X(p.x[dim]),cut=progress>0&&progress<1;
+  let s=label(L,vTop-14,d.co?'FEₙₕ₃ (%)':'TC(221)',ink,'start',font+1,700);
+  const observed=obs.filter(onSlice),n=observed.length+Number(after);
+  s+=label(R,vTop-14,d.multi?t('切面內 '+n+' 點 · 全部資料皆參與擬合',n+' on slice · all used for fit'):t('高斯過程預測','Gaussian process'),muted,'end',font-1);
+  const ticks=d.multi?levels:levels.filter((_,i)=>i%10===0);
+  for(const x of ticks){
+   const at=X(x);
+   for(const [a,b] of [[vTop,vBottom],[eiTop,eiBottom],[uTop,uBottom]])s+=path('M'+at+' '+a+'V'+b,'#e6edf5',1);
+   s+=label(at,uBottom+20,d.co&&dim===2?x.toFixed(2):x)
+  }
+  for(let v=low;v<=high+1e-6;v+=dy){
+   const y=Y(v);s+=path('M'+L+' '+y+'H'+R,'#dce6f0',1)+label(L-10,y+4,num(v),muted,'end',font-1)
+  }
+  for(const [a,b] of [[vTop,vBottom],[eiTop,eiBottom],[uTop,uBottom]])s+=path('M'+L+' '+a+'V'+b+'H'+R,'#a8bbcc',1.1);
+  const ystar=Y(GPData.value(d,actual.best));
+  const envelope=(ls,opacity)=>`<path d="${draw(ls,q=>Y(q.mu+1.96*q.sd))} ${draw(ls.slice().reverse(),q=>Y(q.mu-1.96*q.sd)).replace(/^M/,'L')}Z" fill="#509ffc" opacity="${opacity}"/>`;
+  s+=envelope(rows,.22);
+  const old=reveal>0?line:oldLine;
+  if(old&&scene.showOld){
+   s+=path(draw(old,q=>Y(q.mu)),'#778399',1.6,'5 4');
+   for(const z of [-1,1])s+=path(draw(old,q=>Y(q.mu+z*1.96*q.sd)),'#8599ae',1,'2 4')
+  }
+  s+=path('M'+L+' '+ystar+'H'+R,'#b77f35',1.15,'6 5');
+  s+=path(draw(rows,q=>Y(q.mu)),colors[0],2.45);
+  const lower=[
+   {k:'ei',col:colors[1],top:eiTop,btm:eiBottom,scale:E,title:'EI',name:t('期望改善量','Expected improvement')},
+   {k:'ucb',col:colors[2],top:uTop,btm:uBottom,scale:U,title:'UCB',name:'μ + '+num(beta,1)+'σ'}
+  ];
+  for(const {k,col,top,btm,scale,title,name} of lower){
+   const winner=actual[k],on=onSlice(winner);
+   const info=cut?t('更新中…','Updating…'):on?t('最高分','Best')+' '+num(winner[k],d.co?2:4):t('全域建議在其他切面','Pick on another slice');
+   s+=label(L,top-11,title+'  ·  '+name,col,'start',font,700)+label(R,top-11,info,col,'end',narrow?12.5:14,600);
+   const a=draw(rows,q=>scale(q[k]));
+   s+=`<path d="${a} L${R} ${btm} H${L}Z" fill="${col}" opacity="0.08"/>`+path(a,col,1.9);
+   const ymax=Math.max(...rows.map(q=>q[k])),ymin=k==='ei'?0:ucMin;
+   const tick=(v)=>Math.abs(v)<.001&&v!==0?v.toExponential(0):num(v,d.co?1:3);
+   if(Math.abs(ymax-ymin)>1e-12)s+=label(L-8,scale(ymax)+4,tick(ymax),muted,'end',narrow?11.5:12.5);
+   s+=label(L-8,scale(ymin)+4,tick(ymin),muted,'end',narrow?11.5:12.5);
+   for(const q of pts){
+    const x=X(q.x[dim]),y=scale(q[k]);if(q.seen){s+=mark(x,y,'#7d8fa5',3,'#fff')}else if(d.multi)s+=mark(x,y,col,2.7)
+   }
+   if(on&&!cut){
+    const x=X(winner.x[dim]),y=scale(winner[k]);
+    s+=mark(x,y,col,6.4,'white')+mark(x,y,col,3.15)
+   }
+  }
+  for(const o of observed)s+=mark(X(o.x[dim]),Y(GPData.value(d,o)),'white',5.1,ink);
+  const arrow=after||reveal>0?gold:scene.policy==='ucb'?colors[2]:scene.policy==='ei'?colors[1]:gold;
+  s+=path('M'+xpick+' '+vTop+'V'+uBottom,arrow,1.25,'4 5');
+  if(meas&&reveal>0){
+   const x=xpick,y=Y(GPData.value(d,meas)),r=1-(1-Math.min(1,reveal*1.8))**3;
+   s+=path('M'+x+' '+Y(p.mu)+'V'+y,gold,2,'2 3');
+   s+=`<g opacity="${r}">`+mark(x,lerp(vTop,y,r),gold,6.5,'#fff')+mark(x,lerp(vTop,y,r),gold,3.4)+'</g>';
+  }else if(scene.active){
+   s+=mark(xpick,Y(p.mu),arrow,6.2,'#fff')+mark(xpick,Y(p.mu),arrow,2.5)
+  }
+  s+=label((L+R)/2,H-3,scene.axis,ink,'middle',font,600);
+  return `<svg viewBox="0 0 ${W} ${H}" width="100%" role="img" aria-label="${scene.description}" class="gpChart">${s}</svg>`
+ }
+ return {plot}
+})();
+
+const GPGuide=(()=>{
+ function material(d,o,n){
+  const co=d.co;
+  const title=t('第 '+n+' 筆從哪裡來？','Where did observation '+n+' come from?');
+  if(co)return `<h2>${title}　NO₃⁻ → NH₃</h2>
+  <p>${t('先在含銅與鈷的鍍液中製備薄膜，再用相同的反應條件測試硝酸鹽還原。改變沉積電位時，反應測試電位維持不變。','Prepare the film in a Cu–Co bath, then test nitrate reduction under fixed conditions. Changing the deposition potential does not change the test potential.')}</p>
+  <div class="gpChem"><span>Co ${o.x[0].toFixed(1)} mol%</span><span>pH ${o.x[1].toFixed(1)}</span><span>${o.x[2].toFixed(2)} V vs Ag/AgCl</span><span>${o.x[3]} min</span></div>
+  <div class="mmEq">FE<sub>NH₃</sub> = 8 F n<sub>NH₃</sub> / |Q| × 100%<br>= 8 × 96485 × (${o.n.toFixed(4)} × 10⁻⁶) / ${o.Q.toFixed(2)} × 100%<br><b>≈ ${o.fe.toFixed(2)}%</b></div>
+  <p>${t('硝酸根轉為氨，每莫耳氨需要 8 莫耳電子。這一片的模擬產氨量（扣除空白）為 '+o.n.toFixed(4)+' µmol，反應通過的電量取絕對值 '+o.Q.toFixed(2)+' C。FE 表示用於產氨的電量比例，與單位時間產量意義不同。','Nitrate to ammonia takes eight electrons per molecule. Here the simulated blank-corrected amount is '+o.n.toFixed(4)+' µmol and the reaction charge magnitude is '+o.Q.toFixed(2)+' C. FE is the fraction of charge used to produce ammonia. Production rate measures output per time.')}</p>
+  <p class="note">${t('Co 投料比 = n(Co) / [n(Co) + n(Cu)] × 100%。實際 Co 含量與是否取代晶格需另行表徵。本練習固定鍍液溫度及反應測試條件，數值僅供模擬。','Bath Co fraction = n(Co) / [n(Co) + n(Cu)] × 100%. Film composition and substitution require separate characterization. Bath temperature and reaction conditions are held fixed. All values are synthetic.')}</p>
+  <p><a href="https://pmc.ncbi.nlm.nih.gov/articles/PMC9794814/" target="_blank" rel="noopener">${t('產氨 FE 計算依據','Ammonia FE calculation')} ↗</a>　<a href="https://doi.org/10.1016/j.jcis.2023.10.125" target="_blank" rel="noopener">${t('延伸閱讀 · Co 修飾 Cu/Cu₂O','Related · Co-modified Cu/Cu₂O')} ↗</a></p>
+  ${act(d.multi?'gpco':'gpco4',d.multi?t('只改 Co 投料比','Vary Co only'):t('進入 Co–Cu₂O 四參數挑戰','Try four Co–Cu₂O inputs'),'arrow','soft')}`;
+  const ratios=o.I.map((v,i)=>v/SBModel.ref[i]),mean=ratios.reduce((a,b)=>a+b,0)/4;
+  return `<h2>${title}　Sb₂Se₃</h2><p>${t('從模擬 XRD 圖譜讀取各峰扣背景後的強度，除以各自的參考強度，得到以下四個比值。','Divide each background-corrected simulated XRD peak height by its reference intensity to get these four ratios.')}</p>
+  <div class="gpChem">${ratios.map((v,i)=>'<span>('+SBModel.peaks[i]+') '+v.toFixed(3)+'</span>').join('')}</div>
+  <div class="mmEq">TC(221) = (I / I₀)<sub>221</sub> ÷ ${t('四峰比值的平均','mean of the four ratios')}<br>= ${ratios[2].toFixed(4)} ÷ ${mean.toFixed(4)} ≈ <b>${o.tc[2].toFixed(3)}</b></div>
+  <p>${t('每片薄膜提供一筆 TC，模型只使用已量測的那幾片。試著看新點離原本預測多遠，再找出哪個區域還有很大的不確定性。','Each measured film contributes one TC to the model. Compare the observation with its old prediction, then look for regions where uncertainty remains high.')}</p>
+  <p class="note">${d.multi?t('沿用 12 片挑戰的初始條件與模型，練習紀錄分開保存於本頁。','Same starting films and model as the 12-film lab, with separate in-page history.'):t('這裡將溫度細分成 41 個水準，每隔 1 °C 一點。四參數挑戰使用每隔 10 °C 的五個水準。','Here 41 temperatures are spaced 1 °C apart. The four-factor challenge uses five levels spaced 10 °C apart.')}</p>
+  ${act('xrd',t('練習 XRD 與 TC 計算','Try XRD and TC'),'sbtc','soft')}`
+ }
+ function explain(d){
+  const exercise=d.anneal?AnnealView.task(d.multi):d.co?(d.multi?t('固定 −0.45 V 和 20 分鐘。比較 pH 9.5 和 10.5 時，Co 從 2 增到 6 mol% 對 FE 的影響。','Hold −0.45 V and 20 min fixed. Compare the effect of increasing Co from 2 to 6 mol% at pH 9.5 and 10.5.'):t('用 EI 量到第 5 片，先停下來。把 β 由 1 調到 3。兩種策略對第 6 片的建議如何改變？','Use EI through film 5, then pause. Change β from 1 to 3. How do the two recommendations change for film 6?')):(d.multi?t('固定橫軸為溫度。切換 EI 與 UCB，檢查另外三個固定條件是否也跟著改變。','Keep temperature on the horizontal axis. Switch from EI to UCB. Do the other three coordinates also change?'):t('用 EI 加入第 4 筆資料。比較橘點附近和遠處的色帶，哪裡變窄最多？','Add observation 4 using EI. Where does uncertainty fall most, close to or far from the orange point?'));
+  return `<section class="card box"><h2>${t('如何讀這三條曲線？','How do I read these curves?')}</h2>
+  <p><b>GP</b>　${t('藍線是高斯過程的預測平均，淺藍帶是逐點 95% 後驗區間。固定模型參數時，新量測能縮小附近的不確定性。','The GP mean is blue. Shading shows pointwise 95% posterior intervals. Under fixed model parameters, measuring a new point reduces uncertainty nearby.')}</p>
+  <p><b class="gei">EI</b>　${t('選平均能打破紀錄最多的點。結果沒進步，改善量就算零。','Choose the largest expected gain over the current record. Losses count as zero gain.')}<br>EI(x) = E[max(f(x) − y★, 0)]</p>
+  <p><b class="gucb">UCB</b>　${t('把預測平均加上不確定性獎勵。β = 0 時只看平均。','Add an uncertainty bonus to the mean. At β = 0, use the mean alone.')}<br>UCB(x) = μ(x) + βσ(x)</p>
+  <p class="note">${t('兩圖各用自己的縱軸。彩色圓圈是最高分的未測候選，空心灰圈是已測點。曲線用來描述趨勢，選點只考慮離散水準。','Each score has its own axis. Colored rings mark the highest-scoring untested settings. Gray rings mark tested ones. Only discrete candidates can be selected.')}${d.anneal&&d.multi?t(' 選點時比較所有未測的溫度與時間組合。切面外的資料也參與擬合。',' Every untested pair is considered, and all observations inform the fit.'):d.multi?t(' 四參數會一起搜尋。切面外的點也參與擬合，但不畫在這條曲線上。',' The search uses all four inputs. Off-slice measurements inform the fit but are not drawn here.'):''}</p>
+  <div class="notice">${exercise}</div>
+  ${d.anneal?`<p class="note">${t('TC(221) 量化選定峰組的相對織構。還需用獨立樣品檢查重現性、相純度、薄膜覆蓋率與元件表現。','TC(221) describes texture relative to the chosen reflections. Verify repeatability, phase purity, film coverage and device performance on independent samples.')}</p>
+   <details class="xrInfo"><summary>${t('研究案例與模擬的差異','Research examples and simulation limits')}</summary><p><a href="https://doi.org/10.1021/acsaem.1c02301" target="_blank" rel="noopener">${t('熱蒸鍍 Sb₂Se₃ 的後硒化','Post-selenization of evaporated Sb₂Se₃')} ↗</a><br><a href="https://doi.org/10.1002/solr.202201009" target="_blank" rel="noopener">${t('水熱 Sb₂(S,Se)₃ 合金的後退火','Annealing hydrothermal Sb₂(S,Se)₃ alloys')} ↗</a></p><p>${t('第一篇採不同成長方式，第二篇使用含硫合金。本模擬自行設定溫度與時間的交互作用，沒有用論文或實驗室數據擬合。','The first study uses a different deposition process, the second a sulfur-containing alloy. The simulated interaction is invented for teaching and is independent of the papers and lab measurements.')}</p></details>`:''}
+  <details class="xrInfo"><summary>${t('模型假設與公式','Assumptions and equations')}</summary>
+   <p>${t('高斯核採固定超參數，先驗平均','Fixed RBF kernel. Prior mean')} m = ${d.setup.prior}，${t('振幅','amplitude')} a = ${d.setup.amp}，${t('長度尺度','length scale')} ℓ = ${d.multi?d.length+' '+t('個水準間距','level steps'):(d.length*d.setup.stride[0]).toFixed(2)+(d.co?' mol%':' °C')}.</p>
+   <div class="mmEq">k(x,x′) = a² exp[−‖x − x′‖² / (2ℓ²)]<br>μ = m + kₓᵀ K⁻¹ (y − m𝟙)<br>σ² = k(x,x) − kₓᵀ K⁻¹ kₓ<br>Δ = μ − y★, z = Δ / σ<br>EI = ΔΦ(z) + σφ(z)　(σ &gt; 0)</div>
+   <p>${t('K 為已量測點的共變異數矩陣，對角加上 a² × 10⁻¹⁰ 維持數值穩定。kₓ 代表候選點與已測點的共變異數。多參數模式下先將各座標差換成水準間距。Φ 與 φ 是標準常態累積分布函數與機率密度。','K is the observed covariance matrix with a² × 10⁻¹⁰ added to the diagonal for numerical stability. kₓ contains covariances with the candidate. Multi-factor differences are scaled by the level spacing. Φ and φ are the standard normal CDF and density.')}</p>
+   <p>${t('無量測雜訊，所以已測點的 σ 接近零。高斯近似可能超出物理範圍。每次更新只在轉場前後顯示實際模型，動畫中間為視覺內插。','Measurements are noiseless, so σ at observed settings is near zero. A Gaussian approximation may exceed physical bounds. The endpoints are fitted models and the transition is visually interpolated.')}</p>
+   ${act('sbmath',t('用 Sb₂Se₃ 範例看完整推導','Derivation with the Sb₂Se₃ example'),'chart','soft')}</details></section>`
+ }
+ return {material,explain}
+})();
+
+// Animated lesson. Each material and each dimensionality owns a separate history.
+const GPStory=(()=>{
+ const G=GPData,runs={},types=['gpsb','gpco','gpsb4','gpco4','gpan','gpan2'];
+ let s,d,host,scene,run,raf=0,rate=1,voice=false,busy=false,voiceToken=0,failed=false,old=true,ask=false;
+ const active=()=>!!host&&host.isConnected;
+ const $g=id=>document.getElementById('gp'+id);
+ const y=o=>G.value(d,o),fmt=(v,n=d.co?2:3)=>Math.abs(v)>0&&Math.abs(v)<.0005?v.toExponential(2):v.toFixed(n);
+ const value=v=>fmt(v)+(d.co?'%':''),score=(v)=>fmt(v,d.co?3:5);
+ const ftype=()=>d.co?'FEₙₕ₃':'TC(221)';
+ const axisNames=()=>d.anneal?[t('退火溫度','Annealing temperature'),t('持溫時間','Hold time')]:d.co?[t('Co 投料比','Co feed'),t('鍍液 pH','Bath pH'),t('沉積電位','Deposition potential'),t('沉積時間','Deposition time')]:[t('成長溫度','Growth temperature'),t('成長時間','Growth time'),t('Sb 當量濃度','Sb concentration'),t('Se/Sb 投料比','Se/Sb feed')];
+ const units=()=>d.co?['mol%','','V vs Ag/AgCl','min']:['°C','min','mM',''];
+ function field(v,i,full=false){return d.co?[v.toFixed(1)+' mol%','pH '+v.toFixed(1),v.toFixed(2)+(full?' V vs Ag/AgCl':' V'),v+' min'][i]:[v+' °C',v+' min',v+' mM','Se/Sb '+v.toFixed(2)][i]}
+ const cond=(p,long=d.multi)=>long?p.x.slice(0,d.anneal?2:4).map((v,i)=>field(v,i)).join(' · '):field(p.x[0],0);
+ const label=pol=>pol==='manual'?t('自選','Manual'):pol==='init'?t('起始','Start'):pol.toUpperCase();
+ const btn=(k,name,cl='lightbtn',icon='',other='')=>`<button type="button" class="${cl}" data-gp="${k}" ${other}>${icon?I(icon):''}${name}</button>`;
+ const pick=(k,name,on,extra='')=>btn(k,name,on?'active':'','','aria-pressed="'+on+'" '+extra);
+ const fresh=d=>({d,obs:d.seed.map(o=>({...o,policy:'init'})),policy:'ei',beta:1,dim:0,manual:null,review:false});
+ const done=()=>s.obs.length>=d.budget;
+ function stopSpeech(){voiceToken++;busy=false;Narrator.stop()}
+ function say(text){
+  stopSpeech();if(!voice||failed)return;
+  const token=voiceToken;busy=true;
+  Narrator.speak(text,lang,rate===1.5?1.2:rate===.75?.8:1,status=>{
+   if(token!==voiceToken)return;
+   busy=['loading','speaking'].includes(status);
+   if(status==='unavailable'||status==='error'){failed=true;voice=false;if(active())controls()}
+  })
+ }
+ function guide(){
+  if(d.anneal)return t('這次，我們把同一批水熱成長的硒化銻薄膜，分成幾片。留一片不退火，作為對照。其他每一片，都只做一次富硒退火。先看看，哪個溫度的預測最好，哪裡的不確定性最大。接著，用下方兩條曲線選下一片。量完以後，看看藍色的範圍縮小了多少。最後，用下方兩張繞射圖的峰高，算出退火前後，二、二、一晶面的織構係數。','Keep one as-grown film as a reference. Give each remaining film one simulated anneal. Compare the predicted mean with the uncertainty, and choose the next setting. After the update, inspect the two diffraction patterns and compare their texture coefficients.');
+  return d.co?t('這次，我們用含鈷的氧化亞銅，研究硝酸鹽還原成氨。請先看藍線。它是模型預測的產氨法拉第效率。淺藍色色帶越寬，模型就越沒把握。接著，比較下方兩條曲線。綠色考慮能進步多少，紫色還會替不確定的地方加分。按下新增一筆，看看剛才的預測，跟模擬量測差多少。','We are optimizing ammonia production from nitrate on cobalt-containing cuprous oxide. The blue line predicts Faradaic efficiency. The blue band indicates uncertainty. Compare the peaks of the green and purple curves. Add one observation to see how much the prediction changes.'):t('我們想讓硒化銻薄膜，二、二、一，這個晶面的織構係數提高。藍線是高斯過程預測的平均值。哪裡還沒把握，色帶就比較寬。下方綠色和紫色的曲線，各自推薦一組條件。先選一種策略，再加一筆資料。看看藍線怎麼移動，還有哪裡的色帶縮得最多。','Our goal is to increase the two two one texture coefficient of antimony selenide. The Gaussian process predicts a blue mean and a band of uncertainty. The green and purple lines each suggest a setting. Choose a rule and add one observation. Where does the band narrow most?')
+ }
+ function setScene(o,base,p,dim=s.dim){
+  const line=G.getLine(d,o,s.beta,dim,p),axis=axisNames()[dim]+(units()[dim]?' ('+units()[dim]+')':'');
+  return {d,obs:o,pre:base,p,dim,line,axis,showOld:old,beta:s.beta,policy:s.policy,active:!done(),description:ftype()+' · '+axis+t(' 的預測平均、95% 逐點區間、EI 及 UCB。',' with GP mean, pointwise 95% interval, EI and UCB.')};
+ }
+ function prepare(){
+  const m=G.fit(d,s.obs,s.beta);
+  let p=s.policy==='manual'?m.points[s.manual]:m[s.policy];
+  if(!p)p=m.ei;
+  scene=setScene(s.obs,m,p);
+  if(old&&s.obs.length>d.seed.length)scene.oldLine=G.getLine(d,s.obs.slice(0,-1),s.beta,s.dim,p);
+  return scene
+ }
+ function measure(sc,known){
+  const p=sc.p;
+  const meas=known||{...d.D.measure(p),policy:s.policy,mu:p.mu,sd:p.sd,ei:p.ei,ucb:p.ucb,beta:s.beta};
+  const updated=sc.obs.concat(meas);
+  sc.meas=meas;sc.post=G.fit(d,updated,s.beta);sc.newLine=G.getLine(d,updated,s.beta,sc.dim,p);
+  return sc
+ }
+ function review(){
+  const before=s.obs.slice(0,-1),meas=s.obs.at(-1),m=G.fit(d,before,s.beta);
+  scene=measure(setScene(before,m,m.points[meas.id]),meas);scene.policy=meas.policy;
+ }
+ function subtitle(sc,stage){
+  const {d,p,pre,post,meas}=sc,pol=label(sc.policy),at=cond(p);
+  if(stage==='choose'){
+   if(sc.policy==='manual')return p.seen?t('這組已量測，請選一組新條件。','Already measured. Select an untested setting.'):t('先預測，再量測。你選的條件會打破紀錄嗎？','Predict first. Will your setting beat the current record?');
+   if(pre.ei.id===pre.ucb.id)return t('這一輪 EI 和 UCB 選到同一組。兩者用不同的方式評估進步空間。','EI and UCB agree this round, though their scoring rules differ.');
+   return t('兩種方法的建議不同。這一輪依 '+pol+' 選點，先猜新資料會落在藍線上方還是下方。','The rules disagree. Following '+pol+', will the new observation land above or below the blue line?')
+  }
+  if(stage==='reveal')return t('第 '+(sc.obs.length+1)+' 筆量到 '+value(y(meas))+'。橘點是新資料，藍線還沒更新。','Observation '+(sc.obs.length+1)+' is '+value(y(meas))+'. The orange dot is new. The blue line is still the prior fit.');
+  if(stage==='fit')return t('加入量測，重新計算平均與變異數。留意橘點附近的色帶與下方兩條分數曲線。','Refitting the mean and variance. Watch the band near the orange point and both score curves.');
+  const improved=y(meas)>y(pre.best);
+  return (improved?t('刷新紀錄。','A new record. '):t('沒有刷新紀錄，仍讓模型更確定。','No new record, but lower uncertainty. '))+t('這一點的 σ 從 '+fmt(p.sd)+' 降到接近 0。','At this point σ dropped from '+fmt(p.sd)+' to nearly zero.')
+ }
+ function stageVoice(sc,k){
+  if(k==='choose'){
+   if(sc.policy==='manual')return t('先猜猜看，你選的條件，有沒有機會突破目前的紀錄？','Will your choice beat the record?');
+   if(sc.pre.ei.id===sc.pre.ucb.id)return t('這一次，兩種選法剛好一致。先看藍線預測在哪裡。','Both rules agree this time. Look at the blue prediction.');
+   return sc.policy==='ei'?t('兩個建議不一樣。我們先試期望改善量最高的那一組。','The rules disagree. Try the highest expected improvement.'):t('這次我們依照信賴上界，選紫色曲線建議的條件。','This time, follow the purple upper confidence bound.')
+  }
+  const result=d.co?t('法拉第效率是百分之','Faradaic efficiency is ')+fmt(y(sc.meas),1)+t('。',' percent.'):t('織構係數是','The texture coefficient is ')+fmt(y(sc.meas),2)+t('。','. ');
+  return result+t('現在，看看橘點旁邊的藍色色帶，縮小了多少。','Now watch the blue band shrink near the orange point.')
+ }
+ function plot(progress=0,reveal=0){
+  const box=$g('Plot');if(!box)return;
+  scene.showOld=old;box.innerHTML=GPPlot.plot(scene,progress,reveal,box.clientWidth<545)
+ }
+ function caption(stage){
+  const sc=scene,q=sc.p;
+  const state={choose:t('選下一點','Select'),reveal:t('揭露量測','Measure'),fit:t('更新模型','Refit'),review:t('更新完成','Updated')}[stage];
+  $g('Cue').innerHTML=`<b>${state}</b><span>${subtitle(sc,stage)}</span>`;
+  const after=stage==='review',v=after?sc.post:sc.pre;
+  $g('Count').innerHTML=`<strong>${sc.obs.length+Number(after)} / ${d.budget}</strong>　${t('最佳','Best')} ${value(y(v.best))}`;
+  $g('Slice').textContent=d.multi?t('切面固定　','Fixed on slice · ')+q.x.slice(0,d.anneal?2:4).map((a,i)=>i===sc.dim?'':field(a,i,true)).filter(Boolean).join(' · '):q.x.slice(1,d.anneal?2:4).map((v,i)=>field(v,i+1,true)).join(' · ');
+ }
+ function controls(){
+  const anim=!!run,playing=anim&&!run.paused,finished=done()&&!anim,manual=s.policy==='manual';
+  const lock=scene.p.seen&&!s.review&&!run;
+  $g('Controls').innerHTML=`
+  ${btn('play',playing?t('暫停','Pause'):anim?t('繼續','Resume'):finished?t('重播','Replay'):t('連續播放','Play all'),'primary',playing?'pause':finished?'reset':'play',lock?'disabled':'')}
+  ${btn('step',anim?t('完成這一步','Finish step'):t('新增一筆','Add one'),'lightbtn','next',!anim&&(finished||lock)?'disabled':'')}
+  ${btn('prev',t('上一步','Undo'),'inline','undo',!anim&&s.obs.length===d.seed.length?'disabled':'')}
+  ${btn('reset',t('重設','Reset'),'inline','reset')}
+  <select aria-label="${t('動畫速度','Animation speed')}" id="gpSpeed">${[.75,1,1.5,2].map(r=>`<option value="${r}" ${rate===r?'selected':''}>${r}×</option>`).join('')}</select>
+  ${btn('voice',voice?t('旁白開','Voice on'):t('旁白關','Voice off'),'inline',voice?'sound':'mute','aria-pressed="'+voice+'"')}
+  ${ask?`<div class="gpAsk">${t('清除此練習的紀錄？','Clear this exercise?')}${btn('confirm',t('確認重設','Confirm'),'soft')}${btn('cancel',t('取消','Cancel'),'inline')}</div>`:''}
+  ${failed?`<small>${t('此裝置無法朗讀，請看圖下字幕。','Voice unavailable. Follow the captions.')}</small>`:''}`
+ }
+ function selectFields(p,disabled){
+  const dims=d.multi?(d.anneal?[0,1]:[0,1,2,3]):[0];
+  return `<div class="gpFields">${dims.map(i=>`<label>${axisNames()[i]}${d.co&&i===2?' (V vs Ag/AgCl)':''}<select data-gfield="${i}" ${disabled?'disabled':''}>${d.axes[i].map((v,j)=>`<option value="${j}" ${v===p.x[i]?'selected':''}>${field(v,i)}</option>`).join('')}</select></label>`).join('')}</div>`
+ }
+ function ranking(m,k,locked){
+  const p=m[k],ei=k==='ei';
+  return `<button class="gpChoice ${k} ${s.policy===k?'picked':''}" data-gp="${k}" aria-pressed="${s.policy===k}" ${locked?'disabled':''}>
+   <span><b>${k.toUpperCase()}</b> ${ei?t('期望改善量','Expected improvement'):t('信賴上界','Upper confidence bound')}<em>${ei?score(p.ei):fmt(p.ucb)}</em></span>
+   <strong>${cond(p)}</strong><small>μ ${fmt(p.mu)}　σ ${fmt(p.sd)}</small></button>`
+ }
+ function side(stage){
+  const locked=!!run,sc=scene,q=sc.p,post=stage==='review',measured=stage!=='choose',m=post?sc.post:sc.pre;
+  const result=post&&done();
+  const picker=s.policy==='manual'?m.points[s.manual]||m.next:m[s.policy];
+  const change=measured?`<div class="gpCompare"><b>#${sc.obs.length+1} · ${label(sc.policy)}　${cond(sc.p)}</b><div>${t('預測','Mean')} ${value(q.mu)} → ${t('量測','Measured')} <strong>${value(y(sc.meas))}</strong></div><span>σ ${fmt(q.sd)} ${post?'→ '+fmt(m.points[q.id].sd,5):''}</span></div>`:'';
+  $g('Side').innerHTML=`<div class="line"><h2>${result?t('實驗結果','Results'):t('下一組選哪裡？','Where next?')}</h2><span class="gpTag">${result?t('本輪完成','Complete'):t('尚未測試','Untested')+' '+(d.grid.length-(post?sc.obs.length+1:sc.obs.length))}</span></div>
+  ${change}
+  ${result?`<div class="gpWinner"><p>${t('本輪最佳量測','Best observed')} · ${ftype()}</p><strong>${value(y(m.best))}</strong><b>${cond(m.best,true)}</b></div><p class="note">${t('有限的實驗次數只能回報已量到的最佳條件。可以用獨立樣品再驗證。','This is the best of the tested settings. Verify it on independent films.')}</p>
+   ${btn('compare',t('用另一種策略再跑一次','Try the other rule'),'soft','reset',locked?'disabled':'')}`:`
+   <div class="gpRank">${ranking(m,'ei',locked)}${ranking(m,'ucb',locked)}</div>
+   <label class="gpBeta"><b>β = ${s.beta.toFixed(1)}</b><input type="range" min="0" max="3" step=".5" value="${s.beta}" aria-label="UCB β" id="gpBeta" ${locked?'disabled':''}></label>
+   <div class="gpHelp">${t('β 越大，UCB 越重視不確定性。','Larger β gives uncertainty more weight.')}</div>
+   ${!locked?`<div class="gpManual">${btn('manual',t('自己選條件','Choose manually'),s.policy==='manual'?'soft':'inline','setup')}${post?btn('continue',t('看下一組','Next proposal'),'lightbtn','arrow'):''}</div>
+    ${s.policy==='manual'&&!post?selectFields(picker,false):''}`:''}
+   ${!measured?`<div class="gpNow">${t('本次採用','This round')} <b>${label(s.policy)}</b>　${picker.seen?t('已量測，請換一組','Already observed'):cond(picker)}</div>`:''}
+   `}`;
+ }
+ function history(){
+  const b=s.obs.reduce((a,o)=>y(a)>=y(o)?a:o),last=s.obs.at(-1);
+  const title=t('每一筆預測和量測','Predictions and observations');
+  $g('Log').innerHTML=`<div class="sline"><h2>${title}</h2>${btn('save',t('匯出 CSV','Export CSV'),'lightbtn','down')}</div>
+   <div class="scroll"><table><thead><tr><th>#</th><th>${t('選點','Rule')}</th><th>${t('實驗條件','Setting')}</th><th>μ</th><th>σ</th><th>EI</th><th>UCB</th><th>${ftype()}${d.co?' (%)':''}</th></tr></thead><tbody>${s.obs.map((o,i)=>`<tr class="${o.id===b.id?'focusrow':''}"><td>${i+1}</td><td>${label(o.policy)}${o.policy==='ucb'?' · β='+o.beta:''}</td><td>${cond(o,true)}</td>${['mu','sd','ei','ucb'].map(k=>'<td>'+(o[k]==null?'—':k==='ei'?score(o[k]):fmt(o[k]))+'</td>').join('')}<td><b>${fmt(y(o))}</b></td></tr>`).reverse().join('')}</tbody></table></div>
+   <p class="note">${t('表中的分數與預測皆取自加入該筆資料之前。底色標出最佳量測。','Scores and predictions are from before adding that observation. The shaded row is the best result.')}</p>`;
+  $g('Material').innerHTML=d.anneal?AnnealView.comparison(s):GPGuide.material(d,last,s.obs.length);
+  anMap()
+ }
+ function anMap(){
+  if(d.anneal&&d.multi)$g('AnMap').innerHTML=AnnealView.map(s,s.review?scene.post:scene.pre,!!run)
+ }
+ function draw(){
+  if(!active())return;
+  if(s.review&&s.obs.length>d.seed.length)review();else {s.review=false;prepare()}
+  const stage=s.review?'review':'choose';
+  const box=$g('View');box.innerHTML=`<div class="sline gpTop"><h2>${ftype()} · ${t('高斯過程','Gaussian process')}</h2><div id="gpCount"></div></div>
+   <div class="gpKeys"><span>${t('預測平均 μ','Mean μ')}</span><span>μ ± 1.96σ</span><span>${t('量測','Data')}</span><span>${t('最佳值','Record')}</span></div>
+   <div class="gpCut">${d.multi?`<label>${t('橫軸','Axis')} <select id="gpAxis" ${run?'disabled':''}>${axisNames().map((name,i)=>`<option value="${i}" ${s.dim===i?'selected':''}>${name}</option>`).join('')}</select></label>`:''}<span id="gpSlice"></span></div>
+   <div id="gpPlot"></div>
+   <div id="gpCue" aria-live="polite"></div>`;
+  plot(+s.review,+s.review);caption(stage);side(stage);controls();history()
+ }
+ function cancel(){clearTimeout(raf);stopSpeech();run=null;ask=false}
+ function pause(){
+  if(!run||run.paused)return;
+  run.paused=true;clearTimeout(raf);stopSpeech();controls()
+ }
+ function unmount(){if(!host)return;cancel();host=null}
+ function commit(){
+  if(!scene.meas)measure(scene);
+  if(!run.applied){s.obs=s.obs.concat(scene.meas);s.inspect=null;run.applied=true;s.review=true;
+    if(s.policy==='manual'){s.policy='ei';s.manual=null}
+  }
+ }
+ function finish(){
+  commit();cancel();draw()
+ }
+ function phase(k){
+  run.stage=k;run.time=0;run.last=performance.now();run.drawAt=0;
+  if(k==='choose'){plot();if(run.auto)say(stageVoice(scene,'choose'))}
+  if(k==='reveal'){measure(scene);plot(0,.02);if(run.auto)say(stageVoice(scene,'reveal'))}
+  if(k==='fit')plot(0,1);
+  if(k==='review'){commit();plot(1,1);history()}
+  caption(k);side(k);controls()
+ }
+ // Time the steps independently of the display refresh rate on classroom projectors.
+ function queueTick(){raf=setTimeout(()=>tick(performance.now()),run.stage==='fit'||run.stage==='reveal'?33:70)}
+ function tick(now){
+  if(!run||run.paused||!active())return;
+  const r=run;
+  const dt=Math.max(0,now-r.last);r.last=now;r.time+=dt*rate;
+  const k=r.stage,duration=({choose:3100,reveal:r.auto?2250:810,fit:r.auto?1900:1180,review:2500})[k],a=Math.min(1,r.time/duration);
+  if(now>=r.drawAt&&['reveal','fit'].includes(k)){
+    const u=a*a*(3-2*a);plot(k==='fit'?u:0,k==='fit'?1:u);r.drawAt=now+30
+  }
+  if(a>=1){
+   if(k==='choose'){if(!busy)phase('reveal')}
+   else if(k==='reveal')phase('fit');
+   else if(k==='fit'){phase('review');if(!r.auto){cancel();draw();return}}
+   else if(!busy){cancel();if(done()){draw();return}start(true);return}
+  }
+  queueTick()
+ }
+ function start(auto){
+  ask=false;
+  if(run){if(!run.paused){pause();return}run.paused=false;run.last=performance.now();controls();queueTick();return}
+  if(done()){const k=s.policy,b=s.beta;s=runs[view]=fresh(d);s.policy=k==='manual'?'ei':k;s.beta=b}
+  s.review=false;prepare();
+  if(scene.p.seen){draw();return}
+  run={auto,applied:false,paused:false};draw();phase(auto?'choose':'reveal');queueTick()
+ }
+ function save(){
+  if(d.anneal)return AnnealView.csv(s);
+  const names=d.co?['Co_molpct','pH','Edep_V_vs_AgAgCl','time_min']:['T_C','time_min','Sb_mM','Se_Sb'];
+  download([['dataset','trial','dimensions','policy','beta',...names,'mu_before','sd_before','EI_before','UCB_before',...(d.co?['Q_C','n_NH3_umol','FE_NH3_pct']:['TC_221'])],
+  ...s.obs.map((o,i)=>['synthetic',i+1,d.multi?4:1,o.policy,o.beta,...o.x,o.mu,o.sd,o.ei,o.ucb,...(d.co?[o.Q,o.n,o.fe]:[y(o)])])],'GP_'+(d.multi?'4D':'1D'),d.co?'CoCu2O':'Sb2Se3')
+ }
+ function mount(){
+  const co=['gpco','gpco4'].includes(view),anneal=view.startsWith('gpan'),multi=['gpco4','gpsb4','gpan2'].includes(view);
+  s=runs[view]||(runs[view]=fresh(G.config(co,multi,anneal)));d=s.d;ask=false;
+  const name=co?'Co–Cu₂O':'Sb₂Se₃';
+  const nav=(key,v,on)=>act(key,v,'',on?'active':'','aria-pressed="'+on+'"');
+  $('main').innerHTML=`<div class="wrap gpPage" id="sbRoot"><div class="gpHero">
+   <div><div class="eyebrow">${t('BO 數學模型　／　逐筆動畫','Bayesian optimization　/　Animation')}</div>
+   <h1>${name} · ${anneal?t('退火最佳化','Annealing optimization'):t('新資料如何改變預測？','How does each result change the GP?')}</h1></div>
+   <div class="gpTabs"><div class="segs">${nav(multi?'gpsb4':'gpsb',t('Sb₂Se₃ 成長','Sb₂Se₃ growth'),!co&&!anneal)}${nav(multi?'gpan2':'gpan',t('Sb₂Se₃ 退火','Sb₂Se₃ anneal'),anneal)}${nav(multi?'gpco4':'gpco','Co–Cu₂O',co)}</div>
+   <div class="segs">${nav(anneal?'gpan':co?'gpco':'gpsb',t('單參數','1D'),!multi)}${nav(anneal?'gpan2':co?'gpco4':'gpsb4',anneal?t('雙參數','2D'):t('四參數','4D'),multi)}</div></div></div>
+   <p class="gpAim">${anneal?t('固定水熱成長條件與富硒氣氛，尋找最高 TC(221)。','Keep growth and a Se-rich atmosphere fixed. Maximize TC(221).'):co?t('Co 摻雜 Cu₂O 練習 · 提高硝酸鹽還原產氨的法拉第效率。Co 比例指鍍液金屬投料比。','Co-doped Cu₂O · Maximize Faradaic efficiency for nitrate-to-ammonia conversion. Co refers to the bath metal fraction.'):t('提高水熱薄膜的 TC(221)。','Maximize the hydrothermal film’s TC(221).')} ${anneal&&multi?t('45 組溫度與時間組合，先量 5 片，再選 7 片。','45 temperature–time pairs. Start with 5 films and choose 7 more.'):multi?t('625 組選 12 片，曲線只顯示其中一個切面。','12 films from 625 settings. Curves show one slice.'):t('41 組條件先量 3 組，再選 6 組。','3 starting observations and 6 choices from 41 settings.')} ${anneal?t('僅供教學模擬，非實驗配方。','Simulation only. No process recipe.'):t('教學模擬。','Simulated data.')}</p>
+   <div class="gpBody"><section id="gpView" class="card box"></section><div class="gpActions"><section class="card box" id="gpSide"></section>
+   <div class="card gpTools"><div id="gpControls"></div><label class="gpOld"><input id="gpOld" type="checkbox" ${old?'checked':''}>${t('灰虛線對照上一次預測','Compare previous fit (gray dashes)')}</label></div></div></div>
+   ${anneal&&multi?'<div class="gpBelow anLayout" id="gpAnMap"></div>':''}
+   <div class="gpBelow"><section class="card box" id="gpMaterial"></section>${GPGuide.explain(d)}</div>
+   <section class="card box below" id="gpLog"></section></div>`;
+  host=$('sbRoot');draw();
+  host.onclick=e=>{
+   const k=e.target.closest('[data-gp]')?.dataset.gp;if(!k)return;
+   if(k==='voice'){stopSpeech();failed=false;voice=!voice;if(voice&&!run)say(t('開始連續播放後，我會陪你看每一筆量測，怎麼改變預測。','Start playback for a spoken explanation of each observation.'));controls();return}
+   if(k==='play'){start(true);return}
+   if(k==='step'){if(run)finish();else if(!done())start(false);return}
+   if(k==='save'){save();return}
+   if(k==='spectrum'){AnnealView.spectra(s);return}
+   if(k.startsWith('layer-')){s.layer=k.slice(6);anMap();return}
+   if(k.startsWith('cell-')&&!run){
+    const id=+k.slice(5),idx=s.obs.findIndex(o=>o.id===id);
+    if(idx>=0){s.inspect=idx;$g('Material').innerHTML=AnnealView.comparison(s);$g('Material').scrollIntoView({block:'center'});return}
+    if(done())return;
+    s.policy='manual';s.manual=id;s.review=false;ask=false;draw();$g('Side').scrollIntoView({block:'center'});return
+   }
+   if(k==='reset'){pause();ask=true;controls();return}
+   if(k==='cancel'){ask=false;controls();return}
+   if(k==='prev'){if(s.layer==='truth')s.layer='mu';const pending=run&&!run.applied;cancel();if(!pending&&s.obs.length>d.seed.length){s.obs=s.obs.slice(0,-1)}s.inspect=null;s.review=false;s.manual=null;if(s.policy==='manual')s.policy='ei';draw();return}
+   if(k==='confirm'||k==='compare'){cancel();const prior=s.policy,b=s.beta;s=runs[view]=fresh(d);if(k==='compare'){s.policy=prior==='ei'?'ucb':'ei';s.beta=b}draw();return}
+   if(run)return;
+   if(['ei','ucb','manual'].includes(k)){if(k==='manual')s.manual=(s.review?scene.post:scene.pre)[s.policy==='manual'?'ei':s.policy].id;s.policy=k}
+   ask=false;s.review=false;draw()
+  };
+  host.oninput=e=>{
+   if(e.target.id!=='gpBeta'||run)return;
+   s.beta=+e.target.value;s.policy='ucb';s.review=false;
+   // Keep the range element mounted during pointer drags.
+   const m=prepare().pre;plot();caption('choose');
+   const el=e.target;el.previousElementSibling.textContent='β = '+s.beta.toFixed(1);
+   host.querySelector('.gpRank').innerHTML=ranking(m,'ei',false)+ranking(m,'ucb',false);
+   host.querySelector('.gpFields')?.remove();host.querySelector('[data-gp="continue"]')?.remove();
+   let now=host.querySelector('.gpNow');if(!now){now=document.createElement('div');now.className='gpNow';$g('Side').append(now)}
+   host.querySelector('.gpCompare')?.remove();now.textContent='UCB · '+cond(m.ucb);controls();anMap()
+  };
+  host.onchange=e=>{
+   const el=e.target;
+   if(el.id==='gpSample'){s.inspect=+el.value;$g('Material').innerHTML=AnnealView.comparison(s);$g('Sample').focus({preventScroll:true});return}
+   if(el.id==='gpSpeed'){rate=+el.value;return}
+   if(el.id==='gpOld'){old=el.checked;if(run)scene.showOld=old;else draw();return}
+   if(run)return;
+   if(el.id==='gpAxis'){s.dim=+el.value;draw();return}
+   if(el.id==='gpBeta'){side('choose');$g('Beta')?.focus({preventScroll:true});return}
+   if(el.dataset.gfield!==undefined){
+    const x=scene.p.x.slice(),i=+el.dataset.gfield,j=+el.value;x[i]=d.axes[i][j];s.policy='manual';s.manual=d.multi&&d.anneal?d.D.index(x):d.multi?x.reduce((v,w,k)=>v+d.axes[k].indexOf(w)*5**k,0):j;
+    s.review=false;draw();host.querySelector('[data-gfield="'+i+'"]')?.focus({preventScroll:true})
+   }
+  }
+ }
+ window.addEventListener('resize',()=>{if(active()&&!run)plot(+s.review,+s.review)});
+ document.addEventListener('visibilitychange',()=>{if(document.hidden)pause()});
+ return {types,guide,mount,unmount,pause}
+})();
+
 
 // Navigation and independent, in-memory runs. No class data leave the student's page.
 const $=id=>document.getElementById(id), t=(zh,en)=>lang==='zh'?zh:en;
@@ -2167,10 +2800,11 @@ function bar(){
  document.documentElement.lang=t('zh-Hant-TW','en');document.title=t('貝葉斯最佳化實驗室','Bayesian Optimization Lab')+' · CYC Group';if(view==='intro')document.title=t('貝葉斯最佳化如何加速材料開發？','Bayesian Optimization for Materials')+' · CYC Group';
  if(view==='sbtc'||view==='sbfilm')document.title=t('Sb₂Se₃ 織構係數與水熱成長','Sb₂Se₃ texture optimization')+' · CYC Group';
  if(view==='xrd'||view==='sbmath')document.title='Sb₂Se₃ · '+(view==='xrd'?'XRD & TC':t('BO 數學模型','BO math'))+' · CYC Group';
+ if(GPStory.types.includes(view))document.title=(view.includes('co')?'Co–Cu₂O':view.startsWith('gpan')?t('Sb₂Se₃ 退火最佳化','Sb₂Se₃ annealing'):'Sb₂Se₃')+' · GP / EI / UCB · CYC Group';
  const tab=['sbfilm','xrd','sbmath'].includes(view)?'sbtc':view;
  $('skip').textContent=t('跳至主要內容','Skip to main content');
  $('bar').innerHTML=`<button data-a="lab" class="brand" aria-label="CYC Group BO Lab">${logo}CYC Group <small>BO LAB</small></button>
- <nav class="nav" aria-label="${t('主選單','Main navigation')}">${views.map((v,i)=>act(v,navTitle()[i],v,tab===v?'active':'',tab===v?'aria-current="page"':'')).join('')}</nav>
+ <nav class="nav" aria-label="${t('主選單','Main navigation')}">${views.map((v,i)=>(i===1?act('gpsb',innerWidth<=550?'GP':t('GP 動畫','GP film'),'chart',GPStory.types.includes(view)?'active':'',GPStory.types.includes(view)?'aria-current="page"':''):'')+act(v,navTitle()[i],v,tab===v?'active':'',tab===v?'aria-current="page"':'')).join('')}</nav>
  <div class="actions">${act('audio',`<span>${t('語音導覽','Audio guide')}</span>`,'voice','inline',`aria-label="${t('語音導覽','Audio guide')}"`)}<div class="langs">${act('zh','中','',lang==='zh'?'active':'',`aria-label="繁體中文" aria-pressed="${lang==='zh'}"`)}${act('en','EN','',lang==='en'?'active':'',`aria-label="English" aria-pressed="${lang==='en'}"`)}</div></div>`;
  $('footer').innerHTML=`<div>CYC Group &nbsp;·&nbsp; ${t('國立臺灣海洋大學','National Taiwan Ocean University')} &nbsp; / &nbsp; ${t('全站使用模擬資料，僅供教學。','Synthetic data for teaching only.')}</div><div class="footlinks">${act('sources',t('模型與參考資料','Model & references'),'','')}<a target="_blank" rel="noopener" href="https://cychen0111.github.io/CYCGROUP/sbsse-pec/${lang==='en'?'#en-intro':'#intro'}">Sb₂(S,Se)₃ PEC ↗</a></div>`
 }
@@ -2189,6 +2823,7 @@ function lab(){
  const question=[t('只有 12 次模擬實驗，哪個 Cu₂O 沉積溫度能讓光電流密度 |J| 最高？','Which Cu₂O deposition temperature gives the largest |J| in 12 simulated trials?'),t('固定量測條件，如何用 12 次模擬實驗找到 |J| 最高的 Sb₂Se₃ 厚度？','Find the Sb₂Se₃ thickness that maximizes |J| in 12 simulated trials.'),t('模擬稀釋 1 mL 染料。加多少水能讓透光率最接近 70%？','Simulate adding water to 1 mL of dye. How close can you get to 70% transmittance?')][BO.cases.indexOf(c)];
  $('main').innerHTML=`<div class="wrap"><section class="hero"><div><div class="eyebrow">${t('Bayesian Optimization','CYC Group  /  Materials Science')}</div><h1>${t('貝葉斯最佳化實驗室','Bayesian Optimization Lab')}</h1><p>${question}</p>${cases()}</div>
  <div class="heroart" id="art"></div></section>
+ ${c.id==='cu'?'<div class="gpLink" style="margin-bottom:15px">'+act('gpco',t('Co 摻雜 Cu₂O · 產氨效率','Co-doped Cu₂O · ammonia FE'),'play','soft')+act('gpco4',t('四參數挑戰','Four-factor challenge'),'chart','lightbtn')+'</div>':''}
  ${c.id==='sb'?'<div style="margin:0 0 16px">'+act('sbtc',t('改用四參數最佳化 TC(221)','Optimize TC(221) with four factors'),'sbtc','soft')+'</div>':''}
  <div class="layout"><section class="card box" id="graph"></section><section class="card panel" id="panel"></section></div>
  <section class="card box below" id="journal"></section></div>`;
@@ -2393,10 +3028,11 @@ function closeModal(){Narrator.stop();if($('modal').open)$('modal').close();$('m
 function info(a){
  const m=s.opts.method,dy=c.minimize;
  if(a==='audio'||a==='read-xrd'){
+ if(GPStory.types.includes(view))GPStory.pause();
  if(view==='intro'||view==='sbfilm')Overview.pause();
  Narrator.stop();
  if(view==='guide'){$('listen').scrollIntoView({block:'center'});listen();return}
- const words=a==='read-xrd'?XRD.speech():({
+ const words=a==='read-xrd'?XRD.speech():GPStory.types.includes(view)?GPStory.guide():({
  xrd:t('先把一張繞射圖固定下來，當作對照。試著把成長溫度調高。你會看到藍色的繞射峰跟著改變。點一下，二、二、一，這個峰。接著往下看，我們用四個步驟，算出這個晶面的織構係數。','Pin the first scan for comparison, then raise the growth temperature. Watch the blue peaks change. Select the two two one reflection and follow the four steps below to calculate its texture coefficient.'),
  sbmath:t('假設只剩一片薄膜。你想選預測結果最好的條件，還是去試一個沒把握，卻可能大幅進步的地方？先看鐘形曲線。綠色的面積，表示超過目前紀錄的機會。期望改善量，還會把進步的幅度算進去。下面有另一種選法，叫做信賴上界。把貝塔調大，看看它會不會改變主意。','Imagine you have one film left. Would you choose the highest predicted value, or take a chance on a less certain setting? The green area is the probability of beating the record. Expected improvement also considers how far you might beat it. Now increase beta in the upper confidence bound and see which setting it picks.'),
  sbfilm:t('我們來看，硒化銻薄膜的織構，怎麼隨著成長條件改變。等一下，可以自己調整參數，看看哪一個繞射峰長得最高。','Let’s explore how growth conditions affect the texture of antimony selenide. Try adjusting a setting to see which peak grows tallest.'),
@@ -2451,6 +3087,7 @@ function apply(){
 }
 function targetHash(){
  const base='#'+(lang==='en'?'en-':'');
+ if(GPStory.types.includes(view))return base+({gpsb:'gp-sb',gpsb4:'gp-sb-4d',gpco:'gp-co',gpco4:'lab-co',gpan:'gp-anneal',gpan2:'anneal-sb'})[view];
  if(view==='xrd')return base+'xrd-sb';if(view==='sbmath')return base+'math-sb';if(view==='sbtc')return base+'lab-sb';
  if(view==='sbfilm')return base+'intro-sb';
  if(view==='lab'&&c.id==='sb')return base+'lab-sb-thickness';
@@ -2459,21 +3096,24 @@ function targetHash(){
 function render(){
  s=runs[c.id]||(runs[c.id]=fresh(c));fit();bar();
  if(view==='intro'||view==='sbfilm'){Overview.mount(view==='sbfilm');return}
+ if(GPStory.types.includes(view)){GPStory.mount();return}
  if(view==='xrd'){XRD.mount();return}if(view==='sbmath'){SBMath.mount();return}if(view==='sbtc'){SBLab.mount();return}
  if(view==='joint'){$('main').innerHTML='<div id="jointRoot" class="wrap"></div>';JointLab.mount($('jointRoot'),lang);return}
  ({lab,guide,compare,quiz})[view]();
 }
 function go(v,resetScroll=true){
- Overview.unmount();stopAuto();closeModal();view=v;
+ GPStory.unmount();Overview.unmount();stopAuto();closeModal();view=v;
  const hash=targetHash();if(location.hash!==hash){try{history.replaceState(null,'',hash)}catch(e){location.hash=hash}}
  render();if(resetScroll)window.scrollTo(0,0)
 }
 function readHash(){
  const parts=location.hash.slice(1).split('-');
  lang=parts[0]==='en'?'en':'zh';if(lang==='en'||parts[0]==='zh')parts.shift();
- Overview.unmount();view=views.includes(parts[0])?parts[0]:'intro';c=BO.cases.find(z=>z.id===parts[1])||BO.cases[0];
+ GPStory.unmount();Overview.unmount();view=views.includes(parts[0])?parts[0]:'intro';c=BO.cases.find(z=>z.id===parts[1])||BO.cases[0];
  if(parts[1]==='sb'&&['xrd','math'].includes(parts[0])){view=parts[0]==='xrd'?'xrd':'sbmath';c=BO.cases[0]}
  if(parts[1]==='sb'&&parts[2]!=='thickness'&&['lab','intro'].includes(parts[0])){view=parts[0]==='intro'?'sbfilm':'sbtc';c=BO.cases[0]}
+ const lessonId=({'gp-sb':'gpsb','gp-sb-4d':'gpsb4','gp-co':'gpco','lab-co':'gpco4','gp-co-4d':'gpco4','gp-anneal':'gpan','anneal-sb':'gpan2','lab-anneal':'gpan2','gp-anneal-2d':'gpan2'})[parts.join('-')];
+ if(GPStory.types.includes(lessonId)){view=lessonId;c=BO.cases[0]}
  stopAuto();closeModal();render()
 }
 function reset(){
@@ -2483,7 +3123,7 @@ document.addEventListener('click',e=>{
  const btn=e.target.closest('[data-a]');if(!btn||btn.disabled)return;
  const a=btn.dataset.a;
  if(a==='thickness'){c=BO.cases[1];go('lab');return}
- if(views.includes(a)||['sbfilm','xrd','sbmath'].includes(a)){go(a);return}
+ if(GPStory.types.includes(a)||views.includes(a)||['sbfilm','xrd','sbmath'].includes(a)){go(a);return}
  if(a==='zh'||a==='en'){lang=a;go(view,false);return}
  if(a.startsWith('case-')){c=BO.cases.find(k=>k.id===a.split('-')[1]);go(view,false);return}
  if(a.startsWith('lesson-')){lesson=+a.split('-')[1];go('guide',false);return}
@@ -2545,7 +3185,7 @@ $('skip').onclick=e=>{e.preventDefault();$('main').focus()};
 window.addEventListener('hashchange',readHash);
 try{window.speechSynthesis?.addEventListener?.('voiceschanged',()=>Narrator.refresh())}catch{}
 const smallNav=window.matchMedia?.('(max-width:550px)');smallNav?.addEventListener?.('change',bar);
-window.addEventListener('pagehide',()=>{stopAuto();Narrator.stop()});
+window.addEventListener('pagehide',()=>{GPStory.pause();stopAuto();Narrator.stop()});
 let frame=0;
 document.addEventListener('visibilitychange',()=>{if(document.hidden&&auto){stopAuto();panel()}});
 
