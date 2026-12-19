@@ -1,0 +1,43 @@
+WEBVTT
+
+00:00:00.420 --> 00:00:05.143 line:5%
+Which temperature is best for hydrothermal growth of these Sb₂Se₃ films?
+
+00:00:06.330 --> 00:00:11.820 line:5%
+Of the first three films, 131 °C did best. Would you try a nearby temperature?
+
+00:00:12.420 --> 00:00:17.596 line:5%
+The Gaussian process uses these three white points to predict the blue curve.
+
+00:00:18.350 --> 00:00:23.795 line:5%
+Wider bands mean more uncertainty. Where would more data help?
+
+00:00:24.420 --> 00:00:29.650 line:5%
+Orange shows EI, expected improvement. Gains below the record count as zero.
+
+00:00:30.359 --> 00:00:35.784 line:5%
+UCB adds an uncertainty bonus. This time, try the orange curve’s pick.
+
+00:00:36.420 --> 00:00:41.210 line:5%
+Try 126 °C for film four. Watch the blue curve shift upward.
+
+00:00:42.347 --> 00:00:47.798 line:5%
+After rescoring, we try 120 °C for film five and see a small gain.
+
+00:00:48.373 --> 00:00:53.765 line:5%
+Both methods pick 123 °C. Film six sets a new record.
+
+00:00:54.420 --> 00:00:59.097 line:5%
+What next? Fine-tune nearby or explore higher temperatures?
+
+00:01:00.420 --> 00:01:05.481 line:5%
+Raise the exploration weight from 1 to 3. The suggestion moves to 140 °C.
+
+00:01:06.420 --> 00:01:11.202 line:5%
+Film seven did not break the record, but we learned about higher temperatures.
+
+00:01:12.420 --> 00:01:17.440 line:5%
+Film eight narrows the band on the left. Film nine returns to the middle.
+
+00:01:18.420 --> 00:01:23.480 line:5%
+The top film grew at 123 °C. How would you verify that result?

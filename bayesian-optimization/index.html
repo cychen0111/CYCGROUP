@@ -4,7 +4,7 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
 <meta name="theme-color" content="#f3f7fa">
-<meta name="description" content="CYC Group · 國立臺灣海洋大學。用兩分鐘動畫認識貝葉斯最佳化與交互作用，再進行單參數、雙參數、Sb₂Se₃ 退火最佳化、Sb₂Se₃ 與 Co–Cu₂O 四參數模擬和 GP 動畫。Explore Bayesian optimization in a two-minute film and interactive labs.">
+<meta name="description" content="CYC Group · 國立臺灣海洋大學。透過中文旁白影片與實作認識貝葉斯最佳化和交互作用，再進行單參數、雙參數、Sb₂Se₃ 退火最佳化、Sb₂Se₃ 與 Co–Cu₂O 四參數模擬和 GP 動畫。Explore Bayesian optimization in a two-minute film and interactive labs.">
 <title>貝葉斯最佳化實驗室 · CYC Group</title>
 <style>:root{--ink:#132b47;--muted:#526981;--light:#73859a;--border:#d9e3ed;--bg:#f3f7fb;--blue:#175bce;--teal:#087c74;--amber:#c65416;--orange:#ed7726;--wash:#edf4ff;--paper:white;--shadow:0 3px 9px #28496806,0 1px 2px #28496805;--radius:16px;--mono:"SFMono-Regular",Consolas,"Liberation Mono",monospace}
 *{box-sizing:border-box}body{margin:0;color:var(--ink);background:var(--bg);font:15px/1.62 -apple-system,BlinkMacSystemFont,"Segoe UI","Noto Sans TC","PingFang TC","Microsoft JhengHei",Arial,sans-serif;font-variant-numeric:tabular-nums;-webkit-font-smoothing:antialiased}
@@ -296,6 +296,111 @@ dialog{padding:24px 27px 26px;border:0;border-radius:18px;max-width:min(calc(100
 @media(max-width:430px){.anGrid{gap:2px;grid-template-columns:19px repeat(9,minmax(0,1fr))}.anGrid button{font-size:clamp(8.6px,2.45vw,10.6px)}.anGrid b{font-size:10px}.gpPage .gpTabs .segs button{padding-inline:6px!important}.anGrid button[aria-pressed=true]{box-shadow:0 0 0 2px #dc7219,0 0 0 1px white inset}}
 
 #sbRoot .anGrid button small{color:inherit;opacity:1;font-weight:750}.gpPage .anGrid button{letter-spacing:-.025em}.gpPage .anPanel button:focus-visible{outline:2px solid #bb540b}
+
+.vg{--vg-navy:#0e263d;--vg-light:#defff8;--vg-tint:#75ebd7;--vg-blue:#1358b7;--vg-br:15px}
+.vg-head{padding:25px 0 19px}
+.vg-head .eyebrow{letter-spacing:1.15px;line-height:1.6}
+.vg-head h1{font-size:clamp(25px,2.3vw,34px);text-wrap:balance}
+.vg-grid{display:grid;grid-template-columns:minmax(0,1fr) clamp(304px,28%,353px);grid-template-areas:"screen side" "chapters side";gap:18px 22px;align-items:start}
+.vg-side{grid-area:side;display:grid;gap:16px;min-width:0}
+.vg-screen{grid-area:screen;color:white;background:var(--vg-navy);overflow:hidden;min-width:0;border-radius:var(--vg-br);box-shadow:0 8px 25px #12354b18}
+.vg video{display:block;width:100%;height:auto;aspect-ratio:16/9;background:#071928;scroll-margin-top:12px}
+.vg video:focus-visible{outline-offset:-3px}
+.vg video::cue{background:#06182bee;font-size:85%}
+.vg-tools,.vg-tools a,.vg-work h2,.vg-row{display:flex;align-items:center;gap:10px}
+.vg-tools{padding:12px 18px;flex-wrap:wrap;gap:11px 16px;background:#081d31}
+.vg-tools .primary{font-size:15px;min-height:39px;padding:8px 16px;background:var(--vg-tint);color:#092b43}
+.vg-tools .primary:hover:not(:disabled){background:#a5f4e6;color:#092b43}
+#vgLang,.vg-tools a{color:#d4e5f4;font-size:14px}
+.vg-tools a{color:var(--vg-light);text-decoration:none;margin-left:auto;gap:6px;min-height:30px}
+.vg-tools a:hover{text-decoration:underline}
+.vg-caption{display:flex;align-items:center;gap:17px;color:#edf6ff;padding:16px 21px;min-height:80px;font-size:15px;line-height:1.6}
+.vg-caption b{color:var(--vg-tint);font-size:15px;min-width:95px;max-width:31%;flex:none;text-wrap:balance;border-right:1px solid #446176;padding-right:16px}
+.vg-warning{padding:12px 18px;font-size:14px;line-height:1.6;color:#ffe8bc;background:#533611}
+.vg-queue{padding:17px 10px 10px}
+.vg-row{justify-content:space-between;gap:6px}
+.vg-row span{color:var(--muted);font-weight:550;font-size:14px}
+.vg-queue .vg-row{padding:0 10px 9px}
+.vg h2{font-size:18px}
+.vg-episode{width:100%;min-width:0;border:1px solid transparent;border-radius:11px;display:flex;align-items:center;justify-content:flex-start;gap:12px;text-align:left;padding:10px 9px}
+.vg-episode+.vg-episode{margin-top:2px}
+.vg-episode[aria-pressed=true]{background:#e9f3ff;border-color:#b5d0f3;color:var(--vg-blue)}
+.vg-episode:hover:not([aria-pressed=true]){background:#f1f6fb}
+.vg-poster{display:block;position:relative;flex:0 0 39%;max-width:122px;aspect-ratio:16/9;overflow:hidden;border-radius:6px;background:#092036}
+.vg-poster img{display:block;width:100%;height:100%;object-fit:cover}
+.vg-poster span{position:absolute;bottom:3px;right:3px;background:#041827e8;font-size:12px;font-variant-numeric:tabular-nums;color:white;padding:1px 5px;border-radius:4px}
+.vg-text{display:grid;gap:5px}
+.vg-text b{font-size:15px;line-height:1.4;font-weight:650}
+.vg-text small{font-size:13px;font-weight:600;line-height:1.25;color:var(--muted)}
+.vg-episode[aria-pressed=true] small{color:var(--vg-blue)}
+.vg-work{padding:20px}
+.vg-work h2{color:#0b716a}
+.vg-work p{color:#36516a;margin:10px 0 17px;font-size:15px;line-height:1.7}
+.vg-work button{width:100%;min-height:42px;line-height:1.4;font-size:14px}
+.vg-work button+button{margin-top:9px}
+.vg-chapters{grid-area:chapters;min-width:0}
+.vg-links{display:flex;flex-wrap:wrap;gap:8px;margin-top:11px}
+.vg-links button{font-size:14px;border-radius:8px;border:1px solid #d1dfed;color:#304c68;background:white;min-height:40px;padding:8px 11px;text-align:left}
+.vg-links button span{font:600 13px var(--mono);color:#536c86}
+.vg-links button:hover:not(:disabled){border-color:#9bbce2;color:#1458b4}
+.vg-links [aria-current]{color:#095c57;border-color:#6ec0b3;background:#e4f7f2}
+.vg-links [aria-current] span{color:#056960}
+@media(max-width:1020px){
+ .vg-grid{grid-template-columns:minmax(0,1fr) 278px;gap:16px}
+ .vg-episode{padding:9px 6px;gap:9px}
+ .vg-text b{font-size:14px}
+ .vg-work{padding:15px}
+ .vg-caption{padding:13px 15px;gap:12px;font-size:14px}
+ .vg-caption b{padding-right:11px;font-size:14px}
+ .vg-tools{padding:10px 14px;gap:9px}
+}
+@media(max-width:840px){
+ .vg-grid{grid-template-columns:minmax(0,1fr);grid-template-areas:"screen" "chapters" "side";gap:18px}
+ .vg-side{grid-template-columns:repeat(2,minmax(0,1fr))}
+ .vg-queue{padding:13px 8px 8px}
+ .vg-queue .vg-row{padding:0 7px 8px}
+ .vg-head{padding:18px 0 15px}
+}
+@media(max-width:625px){
+ .vg-head h1{font-size:clamp(21px,5vw,25px)}
+ .vg-head .eyebrow{font-size:11px;letter-spacing:.55px}
+ .vg-tools .primary{font-size:14px;min-height:36px;padding:8px 12px}
+ .vg-caption{flex-direction:column;align-items:flex-start;gap:4px;min-height:96px}
+ .vg-caption b{max-width:none;border:0;padding:0}
+ .vg-side{grid-template-columns:1fr}
+ .vg-episode{padding:7px}
+ .vg-episode .vg-poster{flex-basis:33%}
+ .vg-text b{font-size:15px}
+ .vg h2{font-size:17px}
+ .vg-links{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:7px}
+ .vg-links button{justify-content:flex-start;padding:7px;gap:6px;font-size:13px;min-height:43px}
+ .vg-links button span{font-size:12px}
+}
+@media(max-width:525px){
+ .vg-tools{padding:10px 13px;gap:6px}
+ #vgLang{order:3;flex-basis:100%;font-size:13px}
+}
+.vg-head{display:flex;align-items:center;gap:8px 16px;flex-wrap:wrap;justify-content:space-between}
+.vg-pdf{display:inline-flex;align-items:center;gap:7px;color:#14529b;text-decoration:none;font-size:14px;border:1px solid #cbd9e7;background:#fff;border-radius:9px;padding:9px 14px;font-weight:650}
+.vg-help{margin-top:24px;padding:19px 22px}
+.vg-help ol{padding:0;margin:12px 0;list-style:none;display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:18px;counter-reset:step}
+.vg-help li{counter-increment:step;font-size:15px;line-height:1.68;color:#405a73}.vg-help li b{display:block;color:#0a6b64;margin-bottom:4px}
+.vg-help li b:before{content:counter(step,decimal-leading-zero);font-family:var(--mono);font-weight:600;color:#1e65b7;margin-right:9px}
+.vg-help .note{border-top:1px solid #dce5ee;padding-top:10px;color:#54718b}
+.gpPage .gpTabs>.lightbtn{font-size:14px}
+@media(min-width:1351px){.bar .nav{gap:clamp(12px,1.06vw,24px)}.bar{gap:12px}}
+@media(max-width:1430px){.bar .actions>.inline span{display:none}.bar .nav{gap:12px}}
+@media(max-width:1360px){.bar .brand small{display:none}.bar .nav{gap:11px}}
+@media(max-width:1285px){.bar .nav .icon{display:none}}
+@media(max-width:1160px){.bar .nav{gap:10px}.bar .nav button{font-size:13px}}
+@media(max-width:1000px){.bar .nav{gap:8px}.bar .nav button{font-size:12px}.bar{gap:6px}}
+@media(max-width:915px) and (min-width:791px){.bar .brand{font-size:0;gap:0}.bar .nav{gap:9px}.bar .brand img{margin-left:-8px}.bar .actions{gap:4px}.bar .nav button{font-size:12.4px}}
+@media(max-width:790px){.bar{gap:0}.bar .nav{gap:2px}.vg-help ol{grid-template-columns:1fr;gap:13px}.vg-help{padding:16px}.gpPage .gpTabs>.lightbtn{padding:7px 9px;font-size:13px}.vg-head{padding-top:16px}.vg-pdf{padding:6px 10px;min-height:35px;font-size:13px}}
+@media(max-width:640px){.bar .nav button{font-size:11.4px}.bar .nav{gap:1px}.vg-head h1{font-size:22px}.vg-head .eyebrow{font-size:11px}}
+@media(max-width:385px){.bar .nav button{font-size:10.7px}.bar .nav{gap:0}}
+@media(max-width:342px){.bar .nav button{font-size:10px}}
+@media(min-width:791px) and (max-width:915px){.bar .brand{letter-spacing:0}.bar .brand img{width:52px;height:48px;margin:0}}
+@media(max-width:550px){.filmHead .filmCtas{display:grid;width:100%;grid-template-columns:repeat(2,minmax(0,1fr));gap:7px}.filmCtas button:first-child{grid-column:1/-1}.filmCtas button{padding:6px 4px;white-space:normal;justify-content:center;gap:5px}.filmCtas .icon{flex:none}}
 </style></head>
 <body>
 <a class="skip" href="#main" id="skip">跳至主要內容</a>
@@ -2122,7 +2227,7 @@ const Overview=(()=>{
   $('main').innerHTML=`<div class="wrap intro">
    <section class="filmHead"><div><div class="eyebrow">${t('課前動畫','Intro film')}　/　0${clock(end)}</div>
    <h1>${title}</h1></div>
-   <div class="filmCtas">${sb?sbBack+act('xrd',t('動手看 XRD','Explore XRD'),'sb','primary'):act('lab',t('單參數練習','One factor'),'cu','lightbtn')+act('joint',t('雙參數練習','Two factors'),'map','primary')}</div></section>
+   <div class="filmCtas">${act('movies-gp',t('中文旁白影片','Narrated videos'),'play','lightbtn')}${sb?sbBack+act('xrd',t('動手看 XRD','Explore XRD'),'sb','primary'):act('lab',t('單參數練習','One factor'),'cu','lightbtn')+act('joint',t('雙參數練習','Two factors'),'map','primary')}</div></section>
    <div class="filmBody"><section id="movie" aria-label="${t('課前動畫播放器','Introduction player')}">
     <button id="filmStage" type="button"></button>
     <div id="filmText" aria-live="off"></div>
@@ -2709,7 +2814,7 @@ const GPStory=(()=>{
   $('main').innerHTML=`<div class="wrap gpPage" id="sbRoot"><div class="gpHero">
    <div><div class="eyebrow">${t('BO 數學模型　／　逐筆動畫','Bayesian optimization　/　Animation')}</div>
    <h1>${name} · ${anneal?t('退火最佳化','Annealing optimization'):t('新資料如何改變預測？','How does each result change the GP?')}</h1></div>
-   <div class="gpTabs"><div class="segs">${nav(multi?'gpsb4':'gpsb',t('Sb₂Se₃ 成長','Sb₂Se₃ growth'),!co&&!anneal)}${nav(multi?'gpan2':'gpan',t('Sb₂Se₃ 退火','Sb₂Se₃ anneal'),anneal)}${nav(multi?'gpco4':'gpco','Co–Cu₂O',co)}</div>
+   <div class="gpTabs">${act('movies-'+(anneal?'anneal':co?'co':'gp'),t('觀看教學影片','Watch video'),'play','lightbtn')}<div class="segs">${nav(multi?'gpsb4':'gpsb',t('Sb₂Se₃ 成長','Sb₂Se₃ growth'),!co&&!anneal)}${nav(multi?'gpan2':'gpan',t('Sb₂Se₃ 退火','Sb₂Se₃ anneal'),anneal)}${nav(multi?'gpco4':'gpco','Co–Cu₂O',co)}</div>
    <div class="segs">${nav(anneal?'gpan':co?'gpco':'gpsb',t('單參數','1D'),!multi)}${nav(anneal?'gpan2':co?'gpco4':'gpsb4',anneal?t('雙參數','2D'):t('四參數','4D'),multi)}</div></div></div>
    <p class="gpAim">${anneal?t('固定水熱成長條件與富硒氣氛，尋找最高 TC(221)。','Keep growth and a Se-rich atmosphere fixed. Maximize TC(221).'):co?t('Co 摻雜 Cu₂O 練習 · 提高硝酸鹽還原產氨的法拉第效率。Co 比例指鍍液金屬投料比。','Co-doped Cu₂O · Maximize Faradaic efficiency for nitrate-to-ammonia conversion. Co refers to the bath metal fraction.'):t('提高水熱薄膜的 TC(221)。','Maximize the hydrothermal film’s TC(221).')} ${anneal&&multi?t('45 組溫度與時間組合，先量 5 片，再選 7 片。','45 temperature–time pairs. Start with 5 films and choose 7 more.'):multi?t('625 組選 12 片，曲線只顯示其中一個切面。','12 films from 625 settings. Curves show one slice.'):t('41 組條件先量 3 組，再選 6 組。','3 starting observations and 6 choices from 41 settings.')} ${anneal?t('僅供教學模擬，非實驗配方。','Simulation only. No process recipe.'):t('教學模擬。','Simulated data.')}</p>
    <div class="gpBody"><section id="gpView" class="card box"></section><div class="gpActions"><section class="card box" id="gpSide"></section>
@@ -2770,6 +2875,187 @@ const GPStory=(()=>{
  return {types,guide,mount,unmount,pause}
 })();
 
+// Chapter boundaries follow the rendered frames. Only the selected MP4 is loaded.
+const Gallery=(()=>{
+ const mediaBase= 'media/';
+ const lengths={gp:84,anneal:84,co:60};
+ const keys=Object.keys(lengths), positions={};
+ let selected='gp',player=null,current='',chapter=-1,pending=null;
+ const clock=s=>Math.floor(s/60)+':'+String(Math.floor(s%60)).padStart(2,'0');
+ const lessons=()=>({
+  anneal:{
+   name:t('Sb₂Se₃ 退火最佳化','Sb₂Se₃ annealing'),
+   title:t('退火溫度和時間，該怎麼搭配？','Which annealing temperature and hold time work together?'),
+   prompt:t('分別持溫 10 和 15 分鐘，把溫度從 300 °C 調到 310 °C。兩次的 TC(221) 變化方向相同嗎？','Raise the temperature from 300 °C to 310 °C at hold times of 10 and 15 minutes. Does TC(221) change in the same direction?'),
+   links:[['gpan',t('先固定時間，調整溫度','Vary temperature')],['gpan2',t('同時調整溫度與時間','Vary temperature and time')]],
+   chapters:[
+    t('設定退火條件','Annealing conditions'),t('從 XRD 算 TC(221)','TC(221) from XRD'),
+    t('固定持溫時間','Hold time fixed'),t('逐片更新預測','Update the model'),
+    t('溫度與時間的交互作用','Temperature × time'),t('比較 45 組選點','Search 45 pairs'),
+    t('驗證微小差異','Verify a small gap')],
+   notes:[
+    t('用同批未退火的薄膜當對照，觀察富硒退火後的織構。','Keep one film from the same batch as an unannealed control. Compare texture after selenium-rich annealing.'),
+    t('比較四個繞射峰相對於粉末參考值的強度，再計算 (221) 的織構係數。','Normalize four diffraction peak heights by their powder references. Divide the (221) ratio by the mean of all four ratios.'),
+    t('固定持溫 10 分鐘。用三片的量測值訓練高斯過程，觀察信賴上界和期望改善量的建議。','Fix the hold at 10 minutes. Fit a Gaussian process to three observations and compare expected improvement (EI) with the upper confidence bound (UCB).'),
+    t('每次加入一個新讀值，觀察附近的不確定性如何縮小、建議如何改變。','After each observation, watch the uncertainty band narrow and the suggested temperature change.'),
+    t('同樣升溫 10 °C，持溫 10 分鐘時 TC 上升，持溫 15 分鐘時 TC 下降。','The same 10 °C increase raises TC at a 10-minute hold but lowers it at a 15-minute hold.'),
+    t('從相同五組條件開始，各做 12 片。比較兩種選點策略從哪一次開始分歧。','Both strategies start with five identical pairs and test 12 films each. Their choices first diverge at trial 10.'),
+    t('兩個最佳讀值只差 0.004。另製樣品確認差異，再量測光電化學表現。','The two best readings differ by only 0.004. Replicate both conditions and test photoelectrochemical performance separately.')]
+  },
+  gp:{
+   name:t('Sb₂Se₃ 水熱成長','Sb₂Se₃ hydrothermal growth'),
+   title:t('每多一片樣品，模型如何改變？','How does each new film change the prediction?'),
+   prompt:t('依照 EI 量到第六片。保留這六筆資料，將 β 從 1 調到 3。UCB 建議的第七片溫度還一樣嗎？','Follow EI through film six. With those six observations fixed, raise β from 1 to 3. Does UCB still suggest the same temperature?'),
+   links:[['gpsb',t('逐筆更新高斯過程','Update the Gaussian process')],['gpsb4',t('挑戰四個成長參數','Explore four growth factors')]],
+   chapters:[
+    t('三片起始資料','First three films'),t('讀懂藍色色帶','Read the GP band'),
+    t('EI 和 UCB 怎麼選','EI versus UCB'),t('第四、五片','Films four and five'),
+    t('第六片後的分歧','After film six'),t('調整探索權重 β','Adjust β'),
+    t('檢查九片結果','Review nine films')],
+   notes:[
+    t('固定另外三個參數，從三個水熱成長溫度出發，找出較高的 TC(221)。','Hold three factors fixed and start with three growth temperatures. The goal is a higher texture coefficient, TC(221).'),
+    t('藍線是高斯過程的預測平均值，藍色色帶越寬，代表模型越不確定。','The blue line is the Gaussian process (GP) mean. A wider blue band indicates greater uncertainty.'),
+    t('EI 看超越目前紀錄的期望幅度。UCB 在預測平均值上加上 β 倍標準差。','Expected improvement (EI) averages the gain above the record. The upper confidence bound (UCB) adds β standard deviations to the mean.'),
+    t('先試 126 °C，再試 120 °C。比較新資料加入前後，藍線和色帶的變化。','Try 126 °C and then 120 °C. Compare the blue line and uncertainty band before and after each result.'),
+    t('兩種策略都選了 123 °C。加入第六片後，兩者下一步的建議開始不同。','Both methods select 123 °C. After that sixth measurement, they disagree on where to go next.'),
+    t('把 β 從 1 調到 3。UCB 的建議從 122 °C 移到 140 °C。','As β rises from 1 to 3, UCB shifts from 122 °C to 140 °C, putting more weight on uncertainty.'),
+    t('九片中以 123 °C 的量測結果最高。下一步如何確認結果能否重現？','The film grown at 123 °C has the highest TC among the nine. How would you test reproducibility?')]
+  },
+  co:{
+   name:t('Co–Cu₂O 產氨效率','Co–Cu₂O ammonia efficiency'),
+   title:t('多少電荷用來把硝酸根還原成氨？','How much of the charge converts nitrate to ammonia?'),
+   prompt:t('依 EI 完成前五筆，再比較 EI 與 UCB 對第六片的建議。為什麼改變探索權重，會影響鍍液鈷比例的選擇？','Follow EI through five observations. Compare the EI and UCB picks for film six. Why does the exploration weight affect the choice of cobalt feed?'),
+   links:[['gpco',t('調整鍍液鈷比例','Vary the cobalt feed')],['gpco4',t('挑戰四個製膜參數','Explore four deposition factors')]],
+   chapters:[
+    t('硝酸根還原成氨','Nitrate reduction'),t('計算法拉第效率','Calculate FE'),
+    t('鍍液與薄膜成分','Bath versus film'),t('加入新量測','Add observations'),
+    t('決定第六片','Plan film six')],
+   notes:[
+    t('每生成一個氨分子需要八個電子。產氨法拉第效率（FE）衡量用在產氨的電荷比例。','Reducing nitrate to one ammonia molecule requires eight electrons. Ammonia Faradaic efficiency (FE) measures the fraction of charge used to make ammonia.'),
+    t('生成 6.00 μmol 氨需要約 4.63 C。除以反應總電荷 8.00 C，得到 FE 約 57.9%。','Making 6.00 μmol of ammonia takes about 4.63 C. Dividing by 8.00 C of reaction charge gives an FE of about 57.9%.'),
+    t('鍍液中鈷占金屬的莫耳百分比可以設定。薄膜實際含鈷量仍需量測。','A 4 mol% cobalt feed describes the bath. The film composition needs its own measurement. Four factors at five levels each give 625 combinations.'),
+    t('從三筆開始，依 EI 加入 4.2 與 2.0 mol% 兩筆結果。看看色帶在哪裡縮窄。','Starting with three films, follow EI to 4.2 and then 2.0 mol% cobalt feed. Where does the uncertainty band narrow?'),
+    t('第六片，EI 建議 6.0 mol%。把 β 從 1 調至 3，UCB 的建議從 1.6 變為 6.0 mol%。','EI suggests 6.0 mol% for film six. Raising β from 1 to 3 shifts the UCB choice from 1.6 to 6.0 mol%.')]
+  }
+ });
+ function select(key){if(keys.includes(key))selected=key}
+ function pause(){player?.pause()}
+ function guide(){
+   pause();
+   return t('按下播放影片，或選擇章節，從指定片段開始。看完後，到模擬實驗中試試看。','Play the video, or pick a chapter to start there. Then try the paired simulation. ')+lessons()[selected].prompt
+ }
+ function unmount(){
+   if(!player)return;
+   const v=player;
+   if(v.readyState>=1&&!v.error)positions[current]=v.ended?0:v.currentTime;
+   player=null;v.pause();
+   v.removeAttribute('src');v.load();
+ }
+ function mount(){
+   unmount();
+   const key=current=selected,all=lessons(),item=all[key],base=mediaBase+key;
+   const direct=location.protocol==='file:'&&mediaBase==='media/'?'https://cychen0111.github.io/CYCGROUP/bayesian-optimization/media/'+key+'.mp4':base+'.mp4';
+   const idx=keys.indexOf(key),num=i=>String(i+1).padStart(2,'0');
+   const title=t('材料實驗短片','Materials lab videos');
+   document.title=item.name+' · '+title+' · CYC Group';
+   $('main').innerHTML=`<div class="wrap vg">
+     <div class="vg-head"><div><div class="eyebrow">${title}　/　${num(idx)}　·　${item.name}</div><h1>${item.title}</h1></div><a class="lightbtn vg-pdf" href="${mediaBase}guide.pdf${lang==='en'?'#page=2':''}" target="_blank" rel="noopener">${I('down',17)}${t('中英文操作指引 · PDF','Student guide · PDF')}</a></div>
+     <div class="vg-grid">
+      <section class="vg-screen" aria-label="${item.name}">
+       <video id="vgFilm" controls playsinline preload="metadata" width="1280" height="720" poster="${base}.jpg" aria-label="${item.name}" aria-describedby="vgLang">
+         <track src="${base}.vtt" kind="captions" srclang="zh-Hant" label="繁體中文逐字稿">
+         <track src="${base}.en.vtt" kind="subtitles" srclang="en" label="English" ${lang==='en'?'default':''}>
+       </video>
+       <div class="vg-tools">
+        <button type="button" class="primary" id="vgPlay">${I('play')}${t('播放影片','Play video')}</button>
+        <span id="vgLang">${t('國語旁白 · 繁中字幕 · CC 可選英文','Mandarin audio · English CC')}</span>
+        <a href="${direct}" target="_blank" rel="noopener">${t('開啟 MP4','Open MP4')}${I('expand',15)}</a>
+       </div>
+       <p class="vg-warning" id="vgError" role="status" hidden></p>
+       <div class="vg-caption"><b id="vgNow"></b><span id="vgNote"></span></div>
+      </section>
+      <div class="vg-side"><aside class="vg-queue card" aria-label="${title}"><div class="vg-row"><h2>${t('播放清單','Playlist')}</h2><span>3:48</span></div>
+        ${keys.map((k,i)=>`<button type="button" class="vg-episode" data-episode="${k}" aria-pressed="${key===k}">
+          <span class="vg-poster"><img alt="" src="${mediaBase+k}.jpg"><span>${clock(lengths[k])}</span></span>
+          <span class="vg-text"><small>${num(i)} ${key===k?' · '+t('已選取','Selected'):''}</small><b>${all[k].name}</b></span>
+        </button>`).join('')}
+      </aside>
+      <section class="vg-work card"><h2>${I('lab',20)}${t('換你做實驗','Try the experiment')}</h2><p>${item.prompt}</p>
+       ${item.links.map(([id,name],i)=>act(id,name,i?'map':'chart',i?'lightbtn':'primary')).join('')}
+      </section>
+      </div>
+      <section class="vg-chapters" aria-label="${t('影片章節','Chapters')}">
+       <div class="vg-row"><h2>${t('從章節播放','Play from a chapter')}</h2><span>${t('教學模擬資料','Simulated data')}</span></div>
+       <div class="vg-links">${item.chapters.map((name,i)=>`<button type="button" data-jump="${i*12}"><span>${clock(i*12)}</span>${name}</button>`).join('')}</div>
+      </section>
+     </div>
+     <section class="vg-help card">
+      <h2>${t('從影片到實驗','From video to experiment')}</h2>
+      <ol>
+       <li><b>${t('看一段，停下來猜','Watch and predict')}</b><span>${t('從播放清單選片。點章節直接播放，在下一片的數據揭曉前暫停。','Pick a video and click a chapter. Pause before the next measurement appears and predict the outcome.')}</span></li>
+       <li><b>${t('比較兩種建議','Compare the proposals')}</b><span>${t('從「換你做實驗」進入練習。比較 EI 和 UCB，再按「新增一筆」，觀察藍線與色帶如何改變。','Choose an activity under Try the experiment. Compare EI and UCB, then click Add one. Watch the blue curve and its shaded band.')}</span></li>
+       <li><b>${t('儲存實驗紀錄','Save your results')}</b><span>${t('各練習分開記錄。重新整理前，到「每一筆預測和量測」匯出 CSV，記下你會怎麼驗證最佳條件。','Each activity has its own history. Before refreshing, export the CSV under Predictions and observations. How would you verify the best setting?')}</span></li>
+      </ol><p class="note">${t('三支影片均內建中文合成旁白。全站使用教學模擬數據。','All three videos have built-in synthesized Mandarin narration and Traditional Chinese on-screen captions. All results are simulated.')}</p>
+     </section>
+   </div>`;
+   const v=player=$('vgFilm'),play=$('vgPlay'),warn=$('vgError');
+   const mark=Array.from($('main').querySelectorAll('[data-jump]'));
+   const update=s=>{
+     const i=Math.max(0,Math.min(item.chapters.length-1,Math.floor(s/12)));
+     if(chapter===i||player!==v)return;
+     chapter=i;
+     mark.forEach((b,j)=>j===i?b.setAttribute('aria-current','time'):b.removeAttribute('aria-current'));
+     $('vgNow').textContent=item.chapters[i];
+     $('vgNote').textContent=item.notes[i];
+   };
+   chapter=-1;pending=positions[key]||0;update(pending);
+   function report(){
+     if(player!==v)return;
+     warn.hidden=false;
+     warn.textContent=t('若影片無法在此播放，請連上網路後選「開啟 MP4」。下方的模擬練習仍可使用。','If playback fails, connect to the internet and choose Open MP4. The paired exercises still work.');
+   }
+   function seek(){
+     if(player!==v||v.readyState<1||pending==null)return;
+     const at=pending;pending=null;
+     if(at!==0||v.currentTime!==0)v.currentTime=at;
+     update(at);
+   }
+   function start(){
+     if(v.error){v.load()}
+     seek();
+     v.play()?.catch(err=>{if(err.name!=='AbortError')report()});
+   }
+   function state(){
+     if(player!==v)return;
+     const on=!v.paused&&!v.ended;
+     play.innerHTML=on?I('pause')+t('暫停','Pause'):v.ended?I('reset')+t('重播','Replay'):I('play')+t('播放影片','Play video');
+   }
+   v.onloadedmetadata=seek;
+   v.ontimeupdate=()=>{if(player===v&&pending===null)update(v.currentTime)};
+   v.onplay=()=>{if(player===v){warn.hidden=true;Narrator.stop();state()}};
+   v.onpause=v.onended=state;
+   v.onerror=report;
+   play.onclick=()=>v.paused||v.ended?start():pause();
+   mark.forEach(b=>b.onclick=()=>{
+     pending=+b.dataset.jump;update(pending);start();
+     if(v.getBoundingClientRect().top<0)v.scrollIntoView({block:'start'});
+   });
+   $('main').querySelectorAll('[data-episode]').forEach(b=>b.onclick=()=>{
+     if(b.dataset.episode===key)return;
+     select(b.dataset.episode);
+     const hash='#'+(lang==='en'?'en-':'')+'movies-'+selected;
+     if(hash!==location.hash){try{history.replaceState(null,'',hash)}catch{location.hash=hash}}
+     mount();
+     const next=$('vgFilm');
+     next.focus({preventScroll:true});
+     if(next.getBoundingClientRect().top<0)next.scrollIntoView({block:'start'});
+   });
+   if(new URL(base+'.mp4',document.baseURI).origin!==location.origin)v.crossOrigin='anonymous';
+   v.src=base+'.mp4';
+ }
+ return {select,mount,unmount,pause,guide,key:()=>selected};
+})();
+
 
 // Navigation and independent, in-memory runs. No class data leave the student's page.
 const $=id=>document.getElementById(id), t=(zh,en)=>lang==='zh'?zh:en;
@@ -2804,7 +3090,7 @@ function bar(){
  const tab=['sbfilm','xrd','sbmath'].includes(view)?'sbtc':view;
  $('skip').textContent=t('跳至主要內容','Skip to main content');
  $('bar').innerHTML=`<button data-a="lab" class="brand" aria-label="CYC Group BO Lab">${logo}CYC Group <small>BO LAB</small></button>
- <nav class="nav" aria-label="${t('主選單','Main navigation')}">${views.map((v,i)=>(i===1?act('gpsb',innerWidth<=550?'GP':t('GP 動畫','GP film'),'chart',GPStory.types.includes(view)?'active':'',GPStory.types.includes(view)?'aria-current="page"':''):'')+act(v,navTitle()[i],v,tab===v?'active':'',tab===v?'aria-current="page"':'')).join('')}</nav>
+ <nav class="nav" aria-label="${t('主選單','Main navigation')}">${views.map((v,i)=>(i===1?act('movies',innerWidth<=550?t('影片','Videos'):t('教學影片','Videos'),'play',view==='movies'?'active':'',view==='movies'?'aria-current="page"':'')+act('gpsb',innerWidth<=550?'GP':t('GP 動畫','GP lab'),'chart',GPStory.types.includes(view)?'active':'',GPStory.types.includes(view)?'aria-current="page"':''):'')+act(v,navTitle()[i],v,tab===v?'active':'',tab===v?'aria-current="page"':'')).join('')}</nav>
  <div class="actions">${act('audio',`<span>${t('語音導覽','Audio guide')}</span>`,'voice','inline',`aria-label="${t('語音導覽','Audio guide')}"`)}<div class="langs">${act('zh','中','',lang==='zh'?'active':'',`aria-label="繁體中文" aria-pressed="${lang==='zh'}"`)}${act('en','EN','',lang==='en'?'active':'',`aria-label="English" aria-pressed="${lang==='en'}"`)}</div></div>`;
  $('footer').innerHTML=`<div>CYC Group &nbsp;·&nbsp; ${t('國立臺灣海洋大學','National Taiwan Ocean University')} &nbsp; / &nbsp; ${t('全站使用模擬資料，僅供教學。','Synthetic data for teaching only.')}</div><div class="footlinks">${act('sources',t('模型與參考資料','Model & references'),'','')}<a target="_blank" rel="noopener" href="https://cychen0111.github.io/CYCGROUP/sbsse-pec/${lang==='en'?'#en-intro':'#intro'}">Sb₂(S,Se)₃ PEC ↗</a></div>`
 }
@@ -3032,7 +3318,7 @@ function info(a){
  if(view==='intro'||view==='sbfilm')Overview.pause();
  Narrator.stop();
  if(view==='guide'){$('listen').scrollIntoView({block:'center'});listen();return}
- const words=a==='read-xrd'?XRD.speech():GPStory.types.includes(view)?GPStory.guide():({
+ const words=view==='movies'?Gallery.guide():a==='read-xrd'?XRD.speech():GPStory.types.includes(view)?GPStory.guide():({
  xrd:t('先把一張繞射圖固定下來，當作對照。試著把成長溫度調高。你會看到藍色的繞射峰跟著改變。點一下，二、二、一，這個峰。接著往下看，我們用四個步驟，算出這個晶面的織構係數。','Pin the first scan for comparison, then raise the growth temperature. Watch the blue peaks change. Select the two two one reflection and follow the four steps below to calculate its texture coefficient.'),
  sbmath:t('假設只剩一片薄膜。你想選預測結果最好的條件，還是去試一個沒把握，卻可能大幅進步的地方？先看鐘形曲線。綠色的面積，表示超過目前紀錄的機會。期望改善量，還會把進步的幅度算進去。下面有另一種選法，叫做信賴上界。把貝塔調大，看看它會不會改變主意。','Imagine you have one film left. Would you choose the highest predicted value, or take a chance on a less certain setting? The green area is the probability of beating the record. Expected improvement also considers how far you might beat it. Now increase beta in the upper confidence bound and see which setting it picks.'),
  sbfilm:t('我們來看，硒化銻薄膜的織構，怎麼隨著成長條件改變。等一下，可以自己調整參數，看看哪一個繞射峰長得最高。','Let’s explore how growth conditions affect the texture of antimony selenide. Try adjusting a setting to see which peak grows tallest.'),
@@ -3087,6 +3373,7 @@ function apply(){
 }
 function targetHash(){
  const base='#'+(lang==='en'?'en-':'');
+ if(view==='movies')return base+'movies-'+Gallery.key();
  if(GPStory.types.includes(view))return base+({gpsb:'gp-sb',gpsb4:'gp-sb-4d',gpco:'gp-co',gpco4:'lab-co',gpan:'gp-anneal',gpan2:'anneal-sb'})[view];
  if(view==='xrd')return base+'xrd-sb';if(view==='sbmath')return base+'math-sb';if(view==='sbtc')return base+'lab-sb';
  if(view==='sbfilm')return base+'intro-sb';
@@ -3096,22 +3383,24 @@ function targetHash(){
 function render(){
  s=runs[c.id]||(runs[c.id]=fresh(c));fit();bar();
  if(view==='intro'||view==='sbfilm'){Overview.mount(view==='sbfilm');return}
+ if(view==='movies'){Gallery.mount();return}
  if(GPStory.types.includes(view)){GPStory.mount();return}
  if(view==='xrd'){XRD.mount();return}if(view==='sbmath'){SBMath.mount();return}if(view==='sbtc'){SBLab.mount();return}
  if(view==='joint'){$('main').innerHTML='<div id="jointRoot" class="wrap"></div>';JointLab.mount($('jointRoot'),lang);return}
  ({lab,guide,compare,quiz})[view]();
 }
 function go(v,resetScroll=true){
- GPStory.unmount();Overview.unmount();stopAuto();closeModal();view=v;
+ Gallery.unmount();GPStory.unmount();Overview.unmount();stopAuto();closeModal();view=v;
  const hash=targetHash();if(location.hash!==hash){try{history.replaceState(null,'',hash)}catch(e){location.hash=hash}}
  render();if(resetScroll)window.scrollTo(0,0)
 }
 function readHash(){
  const parts=location.hash.slice(1).split('-');
  lang=parts[0]==='en'?'en':'zh';if(lang==='en'||parts[0]==='zh')parts.shift();
- GPStory.unmount();Overview.unmount();view=views.includes(parts[0])?parts[0]:'intro';c=BO.cases.find(z=>z.id===parts[1])||BO.cases[0];
+ Gallery.unmount();GPStory.unmount();Overview.unmount();view=views.includes(parts[0])?parts[0]:'intro';c=BO.cases.find(z=>z.id===parts[1])||BO.cases[0];
  if(parts[1]==='sb'&&['xrd','math'].includes(parts[0])){view=parts[0]==='xrd'?'xrd':'sbmath';c=BO.cases[0]}
  if(parts[1]==='sb'&&parts[2]!=='thickness'&&['lab','intro'].includes(parts[0])){view=parts[0]==='intro'?'sbfilm':'sbtc';c=BO.cases[0]}
+ if(parts[0]==='movies'){Gallery.select(['gp','anneal','co'].includes(parts[1])?parts[1]:'gp');view='movies';c=BO.cases[0]}
  const lessonId=({'gp-sb':'gpsb','gp-sb-4d':'gpsb4','gp-co':'gpco','lab-co':'gpco4','gp-co-4d':'gpco4','gp-anneal':'gpan','anneal-sb':'gpan2','lab-anneal':'gpan2','gp-anneal-2d':'gpan2'})[parts.join('-')];
  if(GPStory.types.includes(lessonId)){view=lessonId;c=BO.cases[0]}
  stopAuto();closeModal();render()
@@ -3122,6 +3411,12 @@ function reset(){
 document.addEventListener('click',e=>{
  const btn=e.target.closest('[data-a]');if(!btn||btn.disabled)return;
  const a=btn.dataset.a;
+ if(a==='movies'||a.startsWith('movies-')){
+  if(a.includes('-'))Gallery.select(a.split('-')[1]);
+  else if(GPStory.types.includes(view))Gallery.select(view.startsWith('gpan')?'anneal':view.startsWith('gpco')?'co':'gp');
+  else if(['sbtc','xrd','sbmath','sbfilm'].includes(view))Gallery.select('gp');
+  go('movies');return
+ }
  if(a==='thickness'){c=BO.cases[1];go('lab');return}
  if(GPStory.types.includes(a)||views.includes(a)||['sbfilm','xrd','sbmath'].includes(a)){go(a);return}
  if(a==='zh'||a==='en'){lang=a;go(view,false);return}
@@ -3185,7 +3480,7 @@ $('skip').onclick=e=>{e.preventDefault();$('main').focus()};
 window.addEventListener('hashchange',readHash);
 try{window.speechSynthesis?.addEventListener?.('voiceschanged',()=>Narrator.refresh())}catch{}
 const smallNav=window.matchMedia?.('(max-width:550px)');smallNav?.addEventListener?.('change',bar);
-window.addEventListener('pagehide',()=>{GPStory.pause();stopAuto();Narrator.stop()});
+window.addEventListener('pagehide',()=>{Gallery.pause();GPStory.pause();stopAuto();Narrator.stop()});
 let frame=0;
 document.addEventListener('visibilitychange',()=>{if(document.hidden&&auto){stopAuto();panel()}});
 
