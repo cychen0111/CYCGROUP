@@ -3125,6 +3125,12 @@ const FirstPick=(()=>{
  return {mount,unmount(){observer?.disconnect();observer=null;cancelAnimationFrame(frame)}};
 })();
 
+const boVideoRef={
+ url:'https://www.bilibili.com/video/BV1wC4y1Q7pa/',
+ source:'Bilibili · alwaysvbyx · 19:25',
+ zh:'貝葉斯最佳化｜黑箱最佳化與全域搜尋',
+ en:'Bayesian Optimization: Black-Box and Global Optimization'
+};
 const FirstClass=(()=>{
  const times=[0,26.25,46.625,66.75,85.5,105.375,129.625,148.25,174.75,199.75,227,243.125,261.25,281.5];
  function intro(){
@@ -3153,7 +3159,7 @@ const FirstClass=(()=>{
   const list=[
    [bil+'BV1h8411T7eQ/','Bilibili · Mr克苏','十五分鐘認識貝葉斯最佳化','BO in fifteen minutes','試著不用公式解釋，為什麼下一次實驗要等這次的結果出來再決定？','Without equations, explain why the next trial should depend on the current result.'],
    [yt+'K_qNcLY3XUI','YouTube · 宇鯨智能－柯達','網格、隨機與貝氏搜尋','Grid, random and Bayesian search','把影片中的超參數換成鍍液 pH 和沉積時間。哪一種搜尋會利用已知結果？','Replace hyperparameters with bath pH and deposition time. Which search learns from past outcomes?'],
-   [bil+'BV1wC4y1Q7pa/','Bilibili · alwaysvbyx','黑箱最佳化與全域搜尋','Black boxes and global search','做完 12 片，你能說「這是目前最好的一片」，還是「這是 625 組中最好的一片」？差別在哪裡？','After twelve films, do you know the best result observed or the best of all 625? What is the difference?'],
+   [boVideoRef.url,boVideoRef.source,boVideoRef.zh,boVideoRef.en,'做完 12 片，你能說「這是目前最好的一片」，還是「這是 625 組中最好的一片」？差別在哪裡？','After twelve films, do you know the best result observed or the best of all 625? What is the difference?'],
    [bil+'BV1Ae411J76z/','Bilibili · 曹斌','免寫程式的材料設計實作','Materials design without coding','看 Bgolearn／MLMD 示範。想像要匯入自己的表格，哪些欄是製程條件，哪一欄是目標？','In the Bgolearn / MLMD demonstration, identify the input features and target in a table from your own project.'],
    [yt+'yqspdqa0H-s','YouTube · nanoHUB · EN','用主動學習篩選儲能分子','Active learning for energy storage','把候選分子對照到候選薄膜。從特徵、GP 不確定性到選擇下一個候選者，哪幾步可以沿用？','Map the molecular candidates to thin-film settings. Which steps from featurization to GP predictions and acquisition would you keep?'],
    [bil+'BV1bz421Z7R2/','Bilibili · PhilLee18','貝葉斯最佳化實戰選讀','Bayesian Optimization in Action','先看第 2 集的高斯過程，再看第 11 集的 UCB。回頭解釋為什麼提高 β 會改變第六片的選擇。','Try episode 2 on Gaussian processes, then episode 11 on UCB. Explain why a larger β can change your choice for film six.']
@@ -3666,6 +3672,8 @@ function info(a){
  <div class="math">k(x, x′) = a² (1 + r) exp(−r)<br>r = √3 |x − x′| / ℓ<br>m = ${c.prior} · a = ${c.amp} · ℓ = ${s.opts.length} ${c.unit}</div>
  <p>${dy?t('1 mL 染料加水 x mL。透光率以百分數表示，T = 100 × 10^(−2.4/(1+x))。目標為最小化 |T − 70|。無量測雜訊。','Add x mL of water to 1 mL of stock. Transmittance in percent is T = 100 × 10^(−2.4/(1+x)). Minimize |T − 70| without measurement noise.'):t('兩種薄膜案例由數個高斯峰疊加，用以模擬多峰響應，並非實驗擬合。觀測可加入常態雜訊，並限制在模擬讀值範圍。每一輪不重複選點。','Film examples sum Gaussian peaks to mimic multiple optima. They are synthetic, without experimental fits. Optional Gaussian measurement noise is followed by clipping to the simulated range. No repeat visits within a run.')}</p>
  <p>${t('本教材直接以 β 乘上標準差。含雜訊時以最佳量測值作為 EI 參考，未對未知最佳值積分。模型與選點均由瀏覽器即時計算。','Here β multiplies the standard deviation directly. With noise, EI uses the best observation without integrating over its latent value. Models and strategies run in the browser.')}</p>
+ <h3>${t('參考影片','Reference video')}</h3>
+ <p><a target="_blank" rel="noopener noreferrer" href="${boVideoRef.url}">${t(boVideoRef.zh,boVideoRef.en)} ↗</a><br><span class="note">${boVideoRef.source} · ${t('中文講解','In Mandarin')}</span></p>
  <h3>${t('延伸閱讀','Further reading')}</h3>
  <ul>${[['https://benderill.github.io/agent-O/','Optimization Live · Bayesian optimization'],['https://benderill.github.io/agent-O/lab/dilution.html','Optimization Live · Dilution lab'],['https://arxiv.org/abs/1807.02811','Frazier (2018) · A Tutorial on Bayesian Optimization'],['https://arxiv.org/abs/1506.01349','Frazier & Wang (2015) · Bayesian optimization for materials design'],['https://scikit-learn.org/stable/modules/generated/sklearn.gaussian_process.kernels.Matern.html','scikit-learn · Matérn kernel']].map(([url,v])=>`<li><a target="_blank" rel="noopener noreferrer" href="${url}">${v} ↗</a></li>`).join('')}</ul>
  <p class="note">${t('教學流程參考 Optimization Live。本站的圖表、案例與程式均獨立製作。','The teaching sequence draws inspiration from Optimization Live. The simulations, graphics and implementation here are independent.')}</p>`)
