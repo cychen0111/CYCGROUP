@@ -4,7 +4,7 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
 <meta name="theme-color" content="#f3f7fa">
-<meta name="description" content="CYC Group · 國立臺灣海洋大學。透過中文旁白影片與實作認識貝葉斯最佳化和交互作用，再進行單參數、雙參數、Sb₂Se₃ 退火最佳化、Sb₂Se₃ 與 Co–Cu₂O 四參數模擬和 GP 動畫。Explore Bayesian optimization through a beginner lesson and interactive labs.">
+<meta name="description" content="CYC Group · 國立臺灣海洋大學。透過中文旁白影片與實作認識貝葉斯最佳化和交互作用，再進行單參數、雙參數、Sb₂Se₃ 退火最佳化、Sb₂Se₃ 與 Co–Cu₂O 四參數模擬、WS₂ CVD 成長案例和 GP 動畫。Explore Bayesian optimization through a beginner lesson and interactive labs.">
 <title>貝葉斯最佳化實驗室 · CYC Group</title>
 <style>:root{--ink:#132b47;--muted:#526981;--light:#73859a;--border:#d9e3ed;--bg:#f3f7fb;--blue:#175bce;--teal:#087c74;--amber:#c65416;--orange:#ed7726;--wash:#edf4ff;--paper:white;--shadow:0 3px 9px #28496806,0 1px 2px #28496805;--radius:16px;--mono:"SFMono-Regular",Consolas,"Liberation Mono",monospace}
 *{box-sizing:border-box}body{margin:0;color:var(--ink);background:var(--bg);font:15px/1.62 -apple-system,BlinkMacSystemFont,"Segoe UI","Noto Sans TC","PingFang TC","Microsoft JhengHei",Arial,sans-serif;font-variant-numeric:tabular-nums;-webkit-font-smoothing:antialiased}
@@ -502,6 +502,141 @@ dialog{padding:24px 27px 26px;border:0;border-radius:18px;max-width:min(calc(100
 @media(max-width:1150px){.vg.primer .vg-links{grid-template-columns:repeat(2,minmax(0,1fr))}}
 @media(max-width:850px){.pr-section .pr-group{grid-template-columns:repeat(2,minmax(0,1fr))}.vg.primer .vg-caption{min-height:0}}
 @media(max-width:660px){.pr-section .pr-group{grid-template-columns:1fr}.pr-section article{padding:16px;gap:6px}.pr-section .pr-lead h2,.pr-theory h2{font-size:19px}.vg .pr-mininav .lightbtn{font-size:13px;min-height:35px;padding:5px 9px}.pr-section .pr-group{gap:10px}.vg .pr-section{margin:23px 0}.vg.primer .vg-links button{align-items:flex-start;flex-direction:column;gap:4px;font-size:14px;justify-content:flex-start}.vg.primer .vg-links button span{font-size:12px}.vg.primer .vg-links{gap:6px}.vg .vg-tools [data-scroll]{font-size:13px}.vg-head .pr-mininav{gap:6px}.primer .vg-caption b{max-width:100%}}
+
+/* WS₂ | published study and independent simulator */
+.bar .nav{min-width:0;overflow-x:auto;scrollbar-width:thin}
+.bar .nav button{flex-shrink:0}
+@media(min-width:791px) and (max-width:1500px){.bar .nav .icon{display:none}.bar .nav{gap:clamp(7px,1vw,15px)}.bar .actions>.inline span,.bar .brand small{display:none}}
+@media(max-width:550px){.bar .nav{height:auto;display:grid;grid-template-columns:repeat(5,minmax(0,1fr));gap:0}.bar .nav button{height:33px;font-size:12px}.bar .nav button.active{background:var(--wash);border-radius:6px}.bar .nav .active:after{display:none}.bar .nav{padding:3px 0 6px}}
+@media(max-width:355px){.bar .nav button{font-size:11px}}
+@media(min-width:1040px){.pr-section .pr-group.ws-choices{grid-template-columns:repeat(4,minmax(0,1fr))}}
+@media(min-width:661px) and (max-width:1039px){.pr-section .pr-group.ws-choices{grid-template-columns:repeat(2,minmax(0,1fr))}}
+.ws{padding:28px 0 36px}
+.ws [tabindex="-1"]:not(button){outline:none;scroll-margin-top:15px}
+.ws h1{font-size:clamp(27px,2.42vw,36px);letter-spacing:-.03em}
+.ws h2{font-size:clamp(20px,1.9vw,25px)}
+.ws h3{font-size:18px}
+.ws a{font-weight:650;text-decoration:none}
+.ws a:hover{text-decoration:underline}
+.ws p,.ws-hint{color:#415e77;line-height:1.7}
+.ws p{margin-top:8px}
+.ws-hero,.ws-layout{display:grid;grid-template-columns:minmax(0,1.17fr) minmax(0,1fr);gap:20px}
+.ws-hero{align-items:center;gap:32px}
+.ws-links,.ws-end,.ws-tags,.ws-head,.ws-cap,.ws-run,.ws-key{display:flex;align-items:center;flex-wrap:wrap;gap:9px 12px}
+.ws-links{margin-top:17px;font-size:14px}
+.ws-links .lightbtn{min-height:43px}
+.ws-story{background:linear-gradient(112deg,#102e50,#07555d);color:white;padding:19px 24px 18px;border-radius:17px}
+.ws-cite,.ws-over{font:700 12px/1.5 var(--mono);letter-spacing:1.25px;color:#88eed6}
+.ws-timeline{display:grid;grid-template-columns:repeat(3,1fr);margin:14px 0 8px;gap:7px}
+.ws-timeline div{position:relative;padding-top:10px;border-top:1px solid #91d7d48a}
+.ws-timeline div:before{content:"";position:absolute;left:0;top:-4px;width:7px;height:7px;background:#82edd5;border-radius:50%}
+.ws-timeline b{display:block;line-height:1.32;font-size:clamp(23px,2.05vw,30px);letter-spacing:-.025em}
+.ws-timeline div:nth-child(2) b{color:#8ff1d8}
+.ws-timeline small,.ws-timeline span,.ws-story p,.ws-story a{color:#dcebf7;font-size:13px;line-height:1.55}
+.ws-story a{display:inline-block;margin-top:8px;color:#9cefdc}
+.ws-info{border-bottom:1px solid #cbdbe7;padding:13px 1px}
+.ws-info[open]{padding-bottom:20px}
+.ws-info summary{color:#155280;font-weight:650;padding:5px 0}
+.ws-cols,.ws-reads{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:16px}
+.ws-cols p{font-size:14px}
+.ws-head,.ws-cap{justify-content:space-between}
+.ws-head{margin-top:25px}.ws-sub{margin:6px 0 16px}
+.ws-pad{padding:20px 22px}
+.ws-cap>span{font-size:14px;font-weight:650;color:#006a63}
+.ws-switch{display:flex;flex-wrap:wrap;padding:4px;background:#edf3f8;border-radius:10px;gap:3px;margin:13px 0}
+.ws-switch button{border-radius:7px;flex:1 1 auto;border:1px solid transparent;color:#3d546a;min-height:35px;padding:5px 8px;font-size:14px;white-space:nowrap}
+.ws-switch button[aria-pressed=true]{background:white;border-color:#d4deeb;box-shadow:0 2px 3px #1434590d;color:var(--blue)}
+.ws-map{display:grid;grid-template-columns:23px 38px minmax(0,1fr);grid-template-rows:clamp(282px,24vw,331px) 24px auto;align-items:stretch;margin-top:19px}
+.ws-y,.ws-x,.ws-ticky,.ws-tickx,.ws-field{display:grid;align-items:center;justify-items:center}
+.ws-y,.ws-x{color:#34516b;font-size:13px;font-weight:650}
+.ws-y{writing-mode:vertical-rl;transform:rotate(180deg)}.ws-x,.ws-tickx{grid-column:3}
+.ws-ticky,.ws-tickx{font:12px var(--mono);color:#455d77}
+.ws-ticky{justify-items:end;padding-right:7px;grid-template-rows:repeat(10,1fr)}
+.ws-tickx,.ws-field{grid-template-columns:repeat(10,1fr)}
+.ws-field{grid-template-rows:repeat(10,1fr);gap:1px;align-items:stretch;justify-items:stretch}
+.ws-field button{border-radius:2px;font:600 12px/1.1 var(--mono);position:relative;min-width:0}
+.ws-field button:hover,.ws-field button:focus-visible{z-index:1;box-shadow:inset 0 0 0 2px white,0 0 0 2px #062344}
+.ws-field button[aria-pressed=true]{z-index:2;box-shadow:inset 0 0 0 2px white,0 0 0 3px #c44709}
+.ws-field .ws-seen{font-size:17px}
+.ws-key{justify-content:center;font-size:13px;color:#3e566c;gap:7px;margin:10px 0 4px}
+.ws-key i{height:10px;width:clamp(78px,15vw,184px);border-radius:5px}
+.ws-tags{justify-content:center;color:#466079;font-size:12px}
+.ws-tags b:nth-child(2){color:#a7450f}
+.ws-hint,.ws .ws-hint{margin:10px 0 0;font-size:14px}
+.ws-progress{height:5px;background:#dbe7ed;margin:13px 0;border-radius:6px}
+.ws-progress i{display:block;background:#0a877b;height:100%;border-radius:6px;transition:width .25s}
+.ws-four{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:10px 14px;margin:15px 0}
+.ws-four label{font-size:14px;font-weight:600;display:flex;flex-direction:column;justify-content:flex-end}
+.ws-four small{font-size:12px;font-weight:500}.ws-four select{display:block;width:100%;padding:6px 8px;margin-top:4px;min-height:40px;border:1px solid #c5d7e5;border-radius:8px;background:#fff;font-size:16px}
+.ws-stats{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));text-align:center;border-radius:10px;background:#edf4fb;padding:13px 0}
+.ws-stats b,.ws-stats span{display:block}.ws-stats b{font-size:20px;color:#144479}.ws-stats span{font-size:13px;color:#43617a}.ws-stats>div+div{border-left:1px solid #ceddea}
+.ws-run{margin:15px 0 12px;gap:7px}.ws-run .primary{flex:1;min-height:44px}.ws-run .lightbtn{min-height:44px}
+#ws-result{background:#e7f6f2;color:#085f57;font-size:14px;border-left:3px solid #118a7f;border-radius:3px 9px 9px 3px;padding:12px 14px;line-height:1.7}
+#ws-evidence,#ws-log,.ws-recap{margin-top:18px}
+.ws-recap .ws-stats{max-width:600px;margin-top:15px}
+.ws-scroll{overflow:auto;max-height:275px;margin-top:12px}
+.ws-scroll table{width:100%;min-width:650px;font-size:14px;border-collapse:collapse;white-space:nowrap}
+.ws-scroll th,.ws-scroll td{text-align:right;padding:6px 10px;border-bottom:1px solid #e1eaf3}
+.ws-scroll th{position:sticky;top:0;background:#f2f7fb;color:#405871}
+.ws-scroll td button{color:var(--blue);min-width:29px;min-height:25px;text-decoration:underline;text-underline-offset:3px}
+.ws-on{background:#e4f4ef}
+.ws-papers{padding-top:26px}
+.ws-reads{margin:16px 0 20px}
+.ws-reads .card{display:flex;flex-direction:column;gap:8px;padding:19px}
+.ws-reads h3{font-size:17px;line-height:1.5}
+.ws-reads h3 a{color:#163858}
+.ws-reads article>div:last-child{margin-top:auto;font-size:13px;overflow-wrap:anywhere;line-height:2}
+.ws-reads p{font-size:14px;margin:1px 0 4px}.ws-over{color:#08746d;letter-spacing:.8px}
+@media(max-width:1120px){.ws-pad{padding:16px}.ws-layout,.ws-hero{gap:15px}.ws-story{padding:16px}.ws-reads{gap:10px}.ws-reads .card{padding:15px}.ws-switch button{font-size:13px;padding:6px}.ws-field button{font-size:11px}}
+@media(max-width:940px){.ws-layout{grid-template-columns:minmax(0,1.08fr) minmax(0,1fr)}.ws-hint,.ws .ws-hint{font-size:13px}.ws-stats span{font-size:12px}.ws-cols{grid-template-columns:1fr;gap:0}}
+@media(max-width:848px){.ws-layout,.ws-hero,.ws-reads{grid-template-columns:1fr}.ws{padding-top:17px}.ws-story{padding:17px 19px}.ws-map{grid-template-rows:clamp(270px,52vw,340px) 24px auto}.ws-timeline b{font-size:26px}.ws-layout{gap:13px}.ws-reads h3{font-size:17px}.ws-reads .card{gap:5px}.ws-field button{font-size:13px}}
+@media(max-width:550px){.ws-pad{padding:14px}.ws-story{padding:14px}.ws-timeline b{font-size:21px}.ws h1{font-size:25px}.ws p{font-size:14px}.ws-hero .ws-story p,.ws-timeline span,.ws-timeline small,.ws-story a{font-size:12px}.ws-info{font-size:14px}.ws-cap h3{font-size:16px}.ws-cap span{font-size:12px}.ws-map{grid-template-columns:19px 29px minmax(0,1fr);grid-template-rows:clamp(225px,67vw,290px) 23px auto;margin-top:12px}.ws-ticky,.ws-tickx{font-size:11px}.ws-ticky{padding-right:4px}.ws-stats b{font-size:17px}.ws-stats span{font-size:11.5px}.ws-four{gap:9px}.ws-four label{font-size:13px}.ws .ws-switch button{padding:4px;font-size:12px}.ws-field button{font-size:10.5px}.ws-field button:not(.ws-seen) span{display:none}.ws-key{font-size:12px}.ws-run .primary,.ws-run .lightbtn{padding:8px;font-size:13px}.ws-tags{gap:4px 8px}.ws-links{gap:7px}.ws-links button{font-size:13px;padding:8px}.ws-head{margin-top:17px}.ws-links a{font-size:13px}.ws-cite{font-size:11px}.ws-key i{width:18vw}}
+@media(max-width:390px){.ws-four small{font-size:11px}.ws-hero .ws-story{padding:12px}.ws-map{grid-template-columns:17px 25px minmax(0,1fr)}.ws-switch{gap:1px}.ws .ws-switch button{font-size:11.5px;padding:3px}.ws-timeline b{font-size:19px}}
+
+
+.wsE-pair{display:grid;grid-template-columns:minmax(0,1.18fr) minmax(0,1fr);gap:16px;font-variant-numeric:tabular-nums}
+.wsE-card{min-width:0;display:flex;flex-direction:column;padding:19px 22px;border:1px solid var(--border);border-radius:16px;background:white;box-shadow:var(--shadow)}
+.wsE-head,.wsE-legend,.wsE-note,.wsE-switch,.wsE-params{display:flex;align-items:center;justify-content:space-between;gap:5px 10px;flex-wrap:wrap}
+.wsE-head{min-height:34px}
+.wsE-head h2{font-size:18px;margin:0}
+.wsE-unit,.wsE-legend,.wsE-note,.wsE-params,.wsE-text{color:#456078;font-size:13px;line-height:1.45}
+.wsE-legend{justify-content:flex-start;gap:6px 18px;margin:10px 0 0}
+.wsE-legend span{display:flex;align-items:center;gap:6px}
+.wsE-legend span:before{content:"";width:21px;border-top:2px solid #2864c5}
+.wsE-legend span:last-child:before{border-top:3px dashed #007b72}
+.wsE-plot{margin:23px 0 37px 33px;position:relative;min-height:153px;flex:auto}
+.wsE-plot svg,.wsE-trials{position:absolute;inset:0;width:100%;height:100%;overflow:visible}
+.wsE-rule{position:absolute;width:100%;height:1px;background:#dce6ef}
+.wsE-rule span{position:absolute;right:calc(100% + 7px);font-size:12px;line-height:1;color:#526981;transform:translateY(-50%)}
+.wsE-highlight{position:absolute;top:0;bottom:0;width:calc(100% / 13);background:#3b80de10}
+.wsE-trials{display:grid;grid-template-columns:repeat(13,minmax(0,1fr))}
+.wsE-trials>*{position:relative;display:block;border-radius:5px;padding:0}
+.wsE-trials span{position:absolute;top:calc(100% + 4px);left:0;width:100%;line-height:24px;font-size:12px;text-align:center;color:#808fa0}
+.wsE-trials button span{font-weight:650;color:#2458a4}
+.wsE-trials button:hover,.wsE-trials button:focus-visible{background:#3388ff13}
+.wsE-trials button i{position:absolute;left:50%;width:10px;height:10px;transform:translate(-50%,-50%);background:#145fd4;border-radius:50%;border:1.7px solid white;box-shadow:0 0 0 1px #245eb9}
+.wsE-trials button[aria-pressed=true] i{width:13px;height:13px;box-shadow:0 0 0 2px #1b5cca,0 0 0 6px #246edc20}
+.wsE-trials button[aria-pressed=true] span{background:#155abd;color:#fff;border-radius:6px}
+.wsE-note,.wsE-params{margin-top:auto;padding-top:11px;border-top:1px solid #dbe5ed}
+.wsE-note b,.wsE-params b{color:var(--teal)}
+.wsE-switch{gap:6px;font-size:14px}
+.wsE-switch button{height:32px;width:32px;border-radius:8px;font:23px/1 Arial;background:#eff5fb;color:#1856a4}
+.wsE-switch b{text-align:center;min-width:60px}
+.wsE-sample{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:20px;align-items:center;margin:13px 0 17px}
+.wsE-substrate{width:100%;max-width:205px;margin:auto;aspect-ratio:1;position:relative;border-radius:9px;background:linear-gradient(135deg,#183959,#0e4557);box-shadow:inset 0 0 0 4px #c4e2ed35,inset 0 0 0 1px #143d5c;color:white}
+.wsE-substrate:before{content:"";position:absolute;inset:25%;border:1px dashed #89effe73}
+.wsE-substrate span{display:block;position:absolute;width:9px;height:9px;border-radius:50%;background:#5ff1d0;border:1px solid #e4fff8;transform:translate(-50%,-50%);box-shadow:0 0 0 4px #5ff1d023}
+.wsE-substrate span b{position:absolute;top:calc(100% + 4px);left:50%;transform:translateX(-50%);font:600 13px/1.4 var(--mono);padding:0 2px;border-radius:3px;color:white;background:#103d54}
+.wsE-text strong{display:block;color:var(--ink);font-size:24px;line-height:1.25;margin:1px 0 8px}
+.wsE-text strong:nth-of-type(2){color:var(--teal)}
+.wsE-card .wsE-text p{font-size:13px;line-height:1.52;color:#476077;margin:0}
+.wsE-params span{white-space:nowrap}
+.wsE-params sub{line-height:0}
+@media(max-width:1060px){.wsE-pair{gap:12px;grid-template-columns:repeat(2,minmax(0,1fr))}.wsE-card{padding:16px}.wsE-sample{gap:13px}.wsE-params{display:grid;grid-template-columns:repeat(2,1fr)}}
+@media(max-width:848px){.wsE-pair{grid-template-columns:minmax(0,1fr)}.wsE-card{padding:17px 19px}.wsE-plot{min-height:180px}.wsE-params{display:flex}}
+@media(max-width:500px){.wsE-card{padding:14px}.wsE-head h2{font-size:16px}.wsE-legend{font-size:12px;gap:4px 9px}.wsE-params{display:grid;grid-template-columns:repeat(2,1fr)}.wsE-plot{margin-left:26px;min-height:144px}.wsE-rule span{font-size:11px;right:calc(100% + 3px)}.wsE-trials span{font-size:11px}.wsE-text strong{font-size:21px}.wsE-card .wsE-text p,.wsE-text{font-size:12px}.wsE-substrate span b{font-size:11.5px}.wsE-note{font-size:12px}}
+@media(max-width:370px){.wsE-sample{gap:9px}.wsE-switch button{width:28px;height:28px}.wsE-switch{gap:2px}.wsE-card{padding:12px}.wsE-text strong{font-size:19px;margin-bottom:5px}.wsE-substrate span b{font-size:11px}}
+
 </style></head>
 <body>
 <a class="skip" href="#main" id="skip">跳至主要內容</a>
@@ -3125,6 +3260,355 @@ const FirstPick=(()=>{
  return {mount,unmount(){observer?.disconnect();observer=null;cancelAnimationFrame(frame)}};
 })();
 
+// WS2 teaching data only. Synthetic response; the optimization never sees
+// simulated measurements for untried settings until they are selected.
+const WSModel=(()=>{
+ const axes=[[710,10],[10,5],[50,10],[1,1]].map(([start,step])=>
+   Array.from({length:10},(_,i)=>start+step*i));
+ const initial=[1326,4563,7828], size=10000;
+ const grid=Array.from({length:size},(_,id)=>[1000,100,10,1].map(p=>Math.floor(id/p)%10));
+ function index(x){
+   if(!Array.isArray(x)||x.length!==4)throw RangeError('Expected four coordinates');
+   return x.reduce((id,a,i)=>{
+     const k=axes[i].indexOf(a);
+     if(k<0)throw RangeError('Outside grid');
+     return 10*id+k;
+   },0);
+ }
+ const sq=x=>x*x;
+ function get(id){
+   const d=grid[id],x=d.map((a,i)=>axes[i][a]);
+   const [t,s,a,w]=d.map(k=>k/9);
+   // Two overlapping response peaks with T x S and Ar x W interactions.
+   const peak=Math.exp(-.5*(sq((t-.64-.18*(s-.52))/.31)+sq((s-.52)/.36)
+               +sq((a-.29)/.27)+sq((w-.52-.32*(a-.29))/.26)));
+   const shoulder=Math.exp(-.5*(sq((t-.30)/.24)+sq((s-.69)/.30)
+               +sq((a-.76)/.24)+sq((w-.24)/.25)));
+   const level=78+26*t+12*s-17*a+208*peak+132*shoulder;
+   // Five fields: upper left, upper right, center, lower left, lower right.
+   const h=.22*(a-.43)-.10*(w-.5),v=.19*(s-.6)+.08*(t-.35),
+         c=.025+.07*w+.045*peak;
+   const fields=[1-h-v-c/4,1+h-v-c/4,1+c,1-h+v-c/4,1+h+v-c/4]
+      .map(r=>Math.round(r*level*10)/10);
+   const mean=fields.reduce((sum,y)=>sum+y,0)/5;
+   const cv=100*Math.sqrt(fields.reduce((sum,y)=>sum+sq(y-mean),0)/5)/mean;
+   return {id,x,fields,mean,cv};
+ }
+ // Fisher-Yates, fixed seed for a repeatable baseline.
+ const order=grid.map((_,i)=>i);
+ let seed=2026;
+ for(let i=size-1;i>0;i--){
+   seed=(Math.imul(1664525,seed)+1013904223)>>>0;
+   const j=Math.floor((i+1)*seed/4294967296);
+   [order[i],order[j]]=[order[j],order[i]];
+ }
+ // RBF on [0,1]^4; ell=.40 for every axis. Unit correlation, prior 130 ± 58.
+ const prior=130,amp=58,den=2*sq(9*.40),jitter=1e-8;
+ function corr(x,y){
+   return Math.exp(-(sq(x[0]-y[0])+sq(x[1]-y[1])+sq(x[2]-y[2])+sq(x[3]-y[3]))/den);
+ }
+ function improvement(delta,sd){
+   if(sd<1e-10)return Math.max(0,delta);
+   const z=delta/sd,pdf=.3989422804014327*Math.exp(-.5*z*z);
+   // Abramowitz & Stegun 26.2.17, approximate normal tail probability.
+   const r=1/(1+.2316419*Math.abs(z));
+   const tail=pdf*r*(.31938153+r*(-.356563782+r*(1.781477937+r*(-1.821255978+r*1.330274429))));
+   return Math.max(0,delta*(z<0?tail:1-tail)+sd*pdf);
+ }
+ function fit(ids){
+   const seen=new Set(ids),X=ids.map(id=>grid[id]),y=ids.map(id=>get(id).mean);
+   const best=Math.max(...y),n=ids.length;
+   // Cholesky of K + jitter I and forward solve u=L^-1(y-prior).
+   const L=[],u=new Float64Array(n),v=new Float64Array(n);
+   for(let i=0;i<n;i++){
+     const row=L[i]=new Float64Array(i+1);
+     let val=y[i]-prior;
+     for(let j=0;j<=i;j++){
+       let q=corr(X[i],X[j]);
+       for(let k=0;k<j;k++)q-=row[k]*L[j][k];
+       if(i===j)row[j]=Math.sqrt(q+jitter);
+       else{row[j]=q/L[j][j];val-=row[j]*u[j]}
+     }
+     u[i]=val/row[i];
+   }
+   function point(id){
+     // v=L^-1 k, so posterior mean=prior+v'u and var=amp^2(1-v'v).
+     let mu=prior,variance=1;
+     for(let i=0;i<n;i++){
+       let q=corr(grid[id],X[i]);
+       for(let j=0;j<i;j++)q-=L[i][j]*v[j];
+       v[i]=q/L[i][i];
+       mu+=u[i]*v[i];variance-=v[i]*v[i];
+     }
+     const sd=amp*Math.sqrt(Math.max(0,variance));
+     return {mu,sd,ei:improvement(mu-best,sd),ucb:mu+2*sd};
+   }
+   let ei,ucb,e=-Infinity,b=-Infinity;
+   for(let id=0;id<size;id++){
+     if(seen.has(id))continue;
+     const p=point(id);
+     if(p.ei>e){ei=id;e=p.ei}
+     if(p.ucb>b){ucb=id;b=p.ucb}
+   }
+   return {ei,ucb,random:order.find(id=>!seen.has(id)),point};
+ }
+ return {axes,initial,index,get,fit};
+})();
+
+// Simulation only. Plot per-film means and the running maximum on a common axis.
+const WSEvidence=(()=>{
+ function render(rows,active){
+  if(!rows.length)return '';
+  const n=rows.length, j=Number.isInteger(active)&&active>=0&&active<n?active:n-1;
+  const sel=rows[j], f=x=>x.toFixed(1), best=[];
+  let top=-Infinity, record=0;
+  rows.forEach(({mean},i)=>{if(mean>top){top=mean;record=i} best.push(top)});
+  const unit=Math.max(100,Math.ceil(top/400)*100), ymax=4*unit;
+  const y=v=>100*(1-v/ymax), x=i=>100*(i+.5)/13;
+  const observations=rows.map((r,i)=> (i?'L':'M')+x(i)+' '+y(r.mean)).join(' ');
+  const records=best.map((v,i)=>i?'H'+x(i)+' V'+y(v):'M'+x(i)+' '+y(v)).join(' ');
+  const fields=[[25,25],[75,25],[50,50],[25,75],[75,75]];
+  const fieldNames=t(['左上','右上','中央','左下','右下'],['Upper left','Upper right','Center','Lower left','Lower right']);
+  const film=i=>t('第 '+(i+1)+' 片','Film '+(i+1));
+  const nav=(k,g)=>'<button type="button" data-ws-row="'+k+'" aria-label="'+(k<j?t('上一片','Previous film'):t('下一片','Next film'))+'" '+(k<0||k>=n?'disabled':'')+'>'+g+'</button>';
+  return `<div class="wsE-pair">
+   <section class="wsE-card">
+    <div class="wsE-head"><h2>${t('模擬成長紀錄','Simulated growth history')}</h2><span class="wsE-unit">PL (a.u.)</span></div>
+    <div class="wsE-legend"><span>${t('五點平均','Five-field mean')}</span><span>${t('截至該次的最佳值','Best so far')}</span></div>
+    <div class="wsE-plot" role="group" aria-label="${t('選擇樣品查看五個位置的模擬 PL','Select a film to inspect five simulated PL readings')}">
+     ${Array.from({length:5},(_,i)=>`<div class="wsE-rule" style="top:${i*25}%"><span>${(4-i)*unit}</span></div>`).join('')}
+     <div class="wsE-highlight" style="left:${100*j/13}%"></div>
+     <svg aria-hidden="true" width="100%" height="100%" viewBox="0 0 100 100" preserveAspectRatio="none">
+      <path d="${observations}" fill="none" stroke="#437ada" stroke-width="2" vector-effect="non-scaling-stroke"/>
+      <path d="${records}" fill="none" stroke="#007b72" stroke-width="2.6" stroke-dasharray="6 3" vector-effect="non-scaling-stroke"/>
+     </svg>
+     <div class="wsE-trials">${Array.from({length:13},(_,i)=>{
+      if(i>=n)return '<div aria-hidden="true"><span>'+(i+1)+'</span></div>';
+      const a=film(i)+' · PL '+f(rows[i].mean)+' · '+t('當時最佳 ','Best so far ')+f(best[i]);
+      return `<button type="button" aria-label="${a}" title="${a}" aria-pressed="${j===i}" data-ws-row="${i}"><i style="top:${y(rows[i].mean)}%"></i><span>${i+1}</span></button>`;
+     }).join('')}</div>
+    </div>
+    <div class="wsE-note">${t('點選片號，查看各位置的 PL。','Select a film number to inspect its PL.')} <b>${t('最佳','Best')}　${film(record)} · ${f(top)}</b></div>
+   </section>
+   <section class="wsE-card" aria-live="polite">
+    <div class="wsE-head"><h2>${t('五點模擬量測','Five simulated fields')}</h2>
+     <div class="wsE-switch">${nav(j-1,'‹')}<b>${film(j)}</b>${nav(j+1,'›')}</div>
+    </div>
+    <div class="wsE-sample">
+     <div class="wsE-substrate" role="img" aria-label="${t('五點位置示意','Field locations')+' · PL (a.u.) · '+sel.fields.map((v,i)=>fieldNames[i]+' '+f(v)).join(', ')}">
+      ${fields.map(([u,v],i)=>`<span style="left:${u}%;top:${v}%"><b>${f(sel.fields[i])}</b></span>`).join('')}
+     </div>
+     <div class="wsE-text">
+      <span>${t('平均 PL','Mean PL')} (a.u.)</span><strong>${f(sel.mean)}</strong>
+      <span>${t('變異係數 CV','Spatial CV')}</span><strong>${f(sel.cv)}%</strong>
+      <p>${t('五點標準差 ÷ 平均值 × 100%。CV 越小，五點相對差異越小。','CV = 100% × SD / mean. A lower CV means less relative variation across these five fields.')}</p>
+     </div>
+    </div>
+    <div class="wsE-params">${['T','F<sub>S</sub>','F<sub>Ar</sub>','C<sub>W</sub>'].map((key,i)=>`<span>${key} <b>${sel.x[i]}</b> ${['°C','sccm','sccm','mg/mL'][i]}</span>`).join('')}</div>
+   </section>
+  </div>`;
+ }
+ return {render};
+})();
+
+
+// Literature and the independent CYC Group exercise are kept separate.
+const WSCase=(()=>{
+ const M=WSModel, max=13, thesis='https://nagoya.repo.nii.ac.jp/record/2011574/files/k15077_thesis.pdf#page=53',
+       mdr='https://doi.org/10.48505/nims.5019', profiles='https://www.nims.go.jp/personal/kozawa/research/';
+ const href=(url,txt)=>`<a href="${url}" target="_blank" rel="noopener noreferrer">${txt} ↗</a>`;
+ const works=()=>[
+  ['Zhang et al.','ACS Appl. Mater. Interfaces 16, 59109–59115 (2024)','10.1021/acsami.4c15275',
+    t('用貝葉斯最佳化控制 WS₂ 的 CVD 成長','Bayesian Optimization for Controlled Chemical Vapor Deposition Growth of WS₂'),
+    t('從四項成長參數搜尋能提高平均 PL 的條件。對照第 0 輪與第 7 輪，再看每輪量測值與歷來最佳值，兩條線為何會分開？','Compare rounds 0 and 7 of the WS₂ growth study. Why can the latest PL measurement fall while the best value holds steady?')],
+  ['Urano et al.','Nano Lett. 26, 13255–13262 (2026)','10.1021/acs.nanolett.6c02363',
+    t('WSe₂/WS₂ 莫爾超晶格的應變與線偏振發光','Strain Correlated Linearly Polarized Photoluminescence in WSe₂/WS₂ Moiré Superlattices'),
+    t('研究團隊在低溫下比對偏振 PL 與拉曼圖，發現線偏振度與局部應變指標相關。若只看 PL 強度，會漏掉哪些空間變化？','Low-temperature polarized PL and Raman maps link linear polarization to local strain signatures. What spatial variation would a brightness map miss?')],
+  ['Ahmad et al.','Appl. Phys. Lett. 128, 231901 (2026)','10.1063/5.0335306',
+    t('扭轉 MoSe₂/WSe₂ 異質雙層的多尺度光譜不均勻性','Hierarchical spectral inhomogeneity in photoluminescence of a twisted MoSe₂/WSe₂ heterobilayer moiré superlattice revealed by hyperspectral mapping'),
+    t('高光譜 PL 映射顯示不同微米尺度區域有不同光譜。若兩片的平均強度相同，應如何比較它們的光譜分布？','Hyperspectral PL maps reveal distinct spectra across micrometre-scale regions. How would you compare two samples with the same mean intensity?')]
+ ];
+ const linkList=()=>`<ul>${works().map(([a,j,d,title])=>`<li>${href('https://doi.org/'+d,title)}<br><small>${a} · ${j}</small></li>`).join('')}</ul>`;
+ function paperSection(){
+  return `<section id="ws-papers" class="ws-papers" tabindex="-1"><div class="eyebrow">${t('文獻導讀','Reading guide')}　/　03</div>
+  <h2>${t('從 WS₂ 成長到莫爾超晶格的光譜','From WS₂ growth to moiré spectroscopy')}</h2>
+  <p>${t('三篇研究都有小澤大知（Daichi Kozawa）參與。第一篇用 BO 選擇成長條件，後兩篇提供光譜判讀的例子。','Daichi Kozawa co-authored all three papers. The first applies BO to growth. The other two examine spatial variation in optical spectra.')} ${href(profiles,t('NIMS 研究方向','Research at NIMS'))}</p>
+  <div class="ws-reads">${works().map(([a,j,d,title,body],i)=>`<article class="card"><div class="ws-over">${[t('成長最佳化','Growth optimization'),t('偏振與應變','Polarization & strain'),t('光譜映射','Spectral mapping')][i]}</div>
+    <h3>${href('https://doi.org/'+d,title)}</h3><small>${a} · ${j}</small><p>${body}</p><div>${href('https://doi.org/'+d,'DOI '+d)}${i===0?'<br>'+href(mdr,t('NIMS 作者接受稿','NIMS accepted manuscript')):''}</div></article>`).join('')}</div>
+  <div class="ws-end">${act('movies-start',t('回到第 0 課','Back to Lesson 0'),'intro','lightbtn')}${act('gpco4',t('比較 Co–Cu₂O 四參數案例','Compare with Co–Cu₂O'),'lab','lightbtn')}${btn('lab',t('回到 WS₂ 實驗','Back to the lab'),'soft')}</div></section>`;
+ }
+ const intro=()=>`<section class="ws-hero"><div>
+  <div class="eyebrow">01　/　${t('論文案例','Published study')}　·　WS₂　/　CVD</div>
+  <h1>${t('一萬組條件，怎樣讓單層 WS₂ 更亮？','Which of 10,000 settings gives brighter WS₂?')}</h1>
+  <p>${t('Zhang 等人用貝葉斯最佳化（BO）選擇化學氣相沉積條件。他們把每片單層二硫化鎢在五個固定視野的光致發光（PL）強度取平均，作為下一輪選點的依據。','Zhang and colleagues used Bayesian optimization (BO) to guide chemical vapor deposition of monolayer tungsten disulfide. The mean photoluminescence (PL) intensity across five fixed fields guided the next growth conditions.')}</p>
+  <div class="ws-links">${btn('lab',t('開始模擬 ↓','Try the simulation ↓'),'primary')}${btn('papers',t('三篇論文 ↓','Three papers ↓'),'lightbtn')}${href('https://doi.org/10.1021/acsami.4c15275',t('查看原文','2024 paper'))}</div>
+ </div><div class="ws-story">
+  <div class="ws-cite">ZHANG ET AL.　/　ACS AMI　2024</div>
+  <div class="ws-timeline">${[[0,'155.3',t('起始 PL（counts）','Initial PL (counts)')],[7,'+86.6%',t('比起始值高','Above baseline')],[13,t('停止','Stop'),t('主實驗結束','Main search ends')]].map(([n,v,k])=>`<div><span>${t('第 '+n+' 輪','Round '+n)}</span><b>${v}</b><small>${k}</small></div>`).join('')}</div>
+  <p>${t('最佳結果在第 7 輪出現。其後仍繼續探索，最後五輪未再刷新紀錄。一次更新可測多組條件，因此輪數和試片數要分開看。','The best result came in round 7. The final five rounds brought no new record. A round can test several settings, so rounds and samples are different counts.')}</p>
+  ${href(thesis,t('第一作者博士論文 · 第 3 章，圖 3.2、B3','First author’s thesis · Ch. 3, Figs. 3.2 and B3'))}
+ </div></section>
+ <details class="ws-info"><summary>${t('研究團隊如何從一萬組條件挑選下一組？','How did the researchers choose among 10,000 combinations?')}</summary>
+ <div class="ws-cols"><p>${t('四項參數各有 10 個水準。成長溫度 710–800 °C（每 10 °C）、硫源流量 10–55 sccm（每 5 sccm）、氬氣流量 50–140 sccm（每 10 sccm）、鎢源 Na₂WO₄ 濃度 1–10 mg/mL（每 1 mg/mL）。成長時間固定。原研究特別指出鎢源濃度與氬氣流量的重要性，因此下面的預測圖以這兩項作為座標。','Ten levels per variable give 10⁴ combinations. Temperature spans 710–800 °C by 10, sulfur precursor flow 10–55 sccm by 5, Ar flow 50–140 sccm by 10, and Na₂WO₄ concentration 1–10 mg/mL by 1. Growth time was fixed. The study highlighted W concentration and Ar flow, so these are the axes of the map below.')}</p>
+ <p>${t('依第一作者博士論文，研究使用 PHYSBO 與期望改善量（EI）。累積三組資料後，演算法每步提出五組候選，研究者測試前兩組。與隨機搜尋的比較採用隨機森林預測的虛擬資料。','According to the first author’s thesis, PHYSBO used expected improvement (EI) after three observations. The team tested the top two of five suggestions per step. The random-search comparison used a virtual dataset from a random forest.')}</p>
+ <p>${t('每個視野先扣暗影像、校正照明並排除背景，再取五個視野的平均。PL 上升 86.6% 是相對於第 0 輪的影像指標。評估單層覆蓋率、均勻性或元件效能，還需要另外的量測。','The team subtracted a dark image, corrected illumination, masked background and averaged five field means. The 86.6% increase refers to this image metric relative to round 0. Coverage, uniformity and device performance need separate checks.')}</p></div></details>`;
+ function btn(key,txt,cls='lightbtn',attrs=''){return `<button type="button" data-ws="${key}" class="${cls}" ${attrs}>${txt}</button>`}
+ const num=(v,n=1)=>v==null?'—':v.toFixed(n);
+ const labels=()=>[t('成長溫度','Growth temperature'),t('硫源流量','Sulfur feed'),t('氬氣流量','Ar flow'),t('鎢源濃度','W precursor')];
+ const units=['°C','sccm','sccm','mg/mL'];
+ const policy=k=>({init:t('起始','Initial'),ei:'EI',ucb:'UCB',random:t('隨機','Random'),manual:t('自選','Manual')})[k];
+ const models=()=>t('四軸縮放到 0–1。高斯過程（GP）使用 RBF 核，長度尺度 0.40，先驗平均 130、標準差 58 a.u.。固定的雙峰模擬函數包含溫度與硫源流量、氬氣流量與鎢源濃度的交互作用。每組條件的五個視野為固定的模擬值。','All axes are scaled to 0–1. The Gaussian process (GP) uses an RBF kernel of length scale 0.40, prior mean 130 and standard deviation 58 a.u. A synthetic two-peak response couples temperature with sulfur feed and Ar flow with W concentration. Five simulated field means are fixed for each setting.');
+ const math=()=>`<p>${models()}</p><p>${t('μ 是預測平均值，σ 是模型對該條件的預測標準差。y★ 是目前最佳平均 PL。EI 計算超越紀錄的預期幅度。UCB 用兩倍標準差鼓勵探索，兩者各自從所有未測條件中挑選分數最高者。','μ is the predicted mean and σ the model standard deviation. y★ is the best observed mean PL. EI averages the positive gain over that record. UCB rewards uncertainty with two standard deviations. Each strategy maximizes its own score over all untested points.')}</p><div class="math">EI = E[max(0, Y − y★)]<br>UCB = μ + 2σ</div><p>${t('隨機選點依固定亂數種子 2026 抽取未測組合。每次重設保留相同起點，以利比較。此練習比較單次路徑，不能證明某種策略一定較優。','Random search uses a fixed shuffle (seed 2026). Resetting restores identical starting points. Comparing single trajectories does not establish general superiority.')}</p>`;
+ const guide=()=>t('這是二硫化鎢的成長練習。想想看，如果一片樣品只有中心特別亮，其他位置都很暗，這算好樣品嗎？我們用五個位置的平均發光強度，來評估每一片。先按模擬成長，看看新結果有沒有超越紀錄。再切換期望改善量和信賴上界，觀察建議的條件有什麼不同。','In this tungsten disulfide exercise, imagine a bright centre with dim corners. Would you call it a good sample? We use the mean light intensity across five fields. Simulate the next growth and see if it beats the record. Then compare the settings suggested by expected improvement and the upper confidence bound.');
+
+
+ let rows=[], gp, picked, rule='ei', metric='mu', inspect, referenceRuns;
+ function resetRun(){rows=M.initial.map(id=>({...M.get(id),method:'init'}));rule='ei';metric='mu';refit()}
+ const complete=()=>rows.length>=max, seen=id=>rows.some(r=>r.id===id), top=()=>rows.reduce((a,b)=>a.mean>=b.mean?a:b);
+ function refit(){
+  inspect=rows.length-1;gp=M.fit(rows.map(r=>r.id));
+  if(rule==='manual')rule='ei';
+  picked=complete()?top().id:gp[rule];
+ }
+ const coords=id=>[Math.floor(id/1000),Math.floor(id/100)%10,Math.floor(id/10)%10,id%10].map((v,i)=>M.axes[i][v]);
+ const palette=['#182f62','#255d96','#198a9c','#3ab49b','#9bd97b','#f4e978'];
+ function shade(u){
+  const v=5*Math.max(0,Math.min(1,u)),i=Math.min(4,Math.floor(v));
+  return 'rgb('+[1,3,5].map(k=>Math.round(parseInt(palette[i].slice(k,k+2),16)*(1-v+i)+parseInt(palette[i+1].slice(k,k+2),16)*(v-i))).join(',')+')'
+ }
+ const titles=()=>({mu:t('預測平均 μ','Mean μ'),sd:t('不確定性 σ','Uncertainty σ'),ei:'EI',ucb:'UCB'});
+ function heat(){
+  const [temp,sul]=coords(picked),vals=[];
+  for(const ar of [...M.axes[2]].reverse())for(const w of M.axes[3]){
+   const id=M.index([temp,sul,ar,w]),val=gp.point(id)[metric];
+   vals.push({ar,w,id,val})
+  }
+  const lo=Math.min(...vals.map(z=>z.val)),hi=Math.max(...vals.map(z=>z.val)),dp=metric==='ei'?2:1;
+  const axis=t('氬氣流量','Ar flow')+' (sccm)',label=t('鎢源濃度','W concentration')+' (mg/mL)';
+  return `<div class="ws-cap"><h3>${t('模型預測圖','Model predictions')}</h3><span>${temp} °C　·　F<sub>S</sub> ${sul} sccm</span></div>
+  <div class="ws-switch">${Object.entries(titles()).map(([m,v])=>btn('map-'+m,v,'',`aria-pressed="${metric===m}"`)).join('')}</div>
+  <div class="ws-map"><div class="ws-y">${axis}</div>
+   <div class="ws-ticky">${[...M.axes[2]].reverse().map(a=>'<span>'+a+'</span>').join('')}</div>
+   <div class="ws-field">${vals.map(({ar,w,id,val})=>{
+    const u=(val-lo)/(hi-lo||1),vis=seen(id),curr=id===picked,cap=`Ar ${ar} sccm · W ${w} mg/mL · ${titles()[metric]} ${num(val,dp)}${vis?t(' · 已測',' · Tested'):''}`;
+    return `<button type="button" data-ws-point="${id}" tabindex="${curr?0:-1}" aria-label="${cap}" aria-pressed="${curr}" title="${cap}" class="${vis?'ws-seen':''}" style="background:${shade(u)};color:${u<.49?'white':'#0a3045'}"><span>${vis?'●':metric==='ei'?num(val,1):num(val,0)}</span></button>`
+   }).join('')}</div>
+   <div class="ws-tickx">${M.axes[3].map(w=>'<span>'+w+'</span>').join('')}</div><div class="ws-x">${label}</div>
+  </div>
+  <div class="ws-key"><span>${titles()[metric]} (a.u.)</span>${num(lo,dp)}<i style="background:linear-gradient(to right,${palette.join(',')})"></i>${num(hi,dp)}</div>
+  <div class="ws-tags"><b>● ${t('已測','Tested')}</b><b>▣ ${t('目前選取','Selected')}</b><span>${t('色階依目前切面調整','Scale follows the current slice')}</span></div>
+  <p class="ws-hint">${t('固定溫度和硫源流量後，圖中顯示 100 組條件。點選方格可換一組。模型從全部 10,000 組中推薦未測條件。','This slice shows 100 combinations at fixed temperature and sulfur feed. Pick a cell to change the selection. Suggestions consider all untested combinations in the 10,000-point grid.')}</p>`
+ }
+ function controls(){
+  const n=rows.length,full=complete(),x=coords(picked),p=gp.point(picked),used=seen(picked);
+  const desc={ei:t('EI 優先選擇預期能超越紀錄最多的組合。','EI seeks the largest expected gain over the record.'),ucb:t('UCB 用 μ + 2σ 評分，讓不確定的區域也有機會被選中。','UCB uses μ + 2σ to give uncertain regions a chance.'),random:t('這次從未測組合中隨機抽取，選點不看 GP 分數。','Random search picks an untested setting without using GP scores.'),manual:t('這組由你選擇。按 EI 或 UCB 可回到模型建議。','You chose this setting. Select EI or UCB for a suggestion.')};
+  const stat=(k,v)=>`<div><span>${k}</span><b>${v}</b></div>`;
+  return `<div class="ws-cap"><h3>${full?t('回顧模擬','Review run'):t('第 '+(n+1)+' 片怎麼選？','Choose film '+(n+1))}</h3><span>${n} / 13 ${t('片已測','tested')}</span></div>
+  <div class="ws-progress"><i style="width:${100*n/max}%"></i></div>
+  ${full?`<p class="ws-hint">${t('已完成 13 片。可繼續查看不同條件的預測，並在下方比較三種策略。','All 13 films are complete. Inspect other predictions or compare strategies below.')}</p>`:
+   `<div class="ws-switch">${['ei','ucb','random','manual'].map(k=>btn('rule-'+k,policy(k),'',`aria-pressed="${rule===k}"`)).join('')}</div><div class="ws-hint">${desc[rule]}</div>`}
+  <div class="ws-four">${labels().map((name,i)=>`<label><span>${name} <small>(${units[i]})</small></span><select id="ws-axis-${i}" data-ws-axis="${i}">${M.axes[i].map(a=>`<option ${x[i]===a?'selected':''}>${a}</option>`).join('')}</select></label>`).join('')}</div>
+  <div class="ws-stats" aria-live="polite">${stat(t('平均 μ','Mean μ'),num(p.mu))+stat(t('標準差 σ','SD σ'),num(p.sd))+stat('EI',num(p.ei,2))+stat('UCB',num(p.ucb))}</div>
+  <p class="ws-hint">${used?t('這組已測過，平均 PL 為 ','Already tested. Mean PL was ')+num(rows.find(r=>r.id===picked).mean)+' a.u.':t('以上皆為模型計算值（a.u.）。模擬成長後，才會揭曉這片的五點平均 PL。','Model estimates in a.u. Simulate growth to reveal the five-field mean PL.')}</p>
+  <div class="ws-run">${full?btn('best',t('查看最佳條件','Inspect best settings'),'primary'):btn('grow',t('模擬成長第 '+(n+1)+' 片','Simulate film '+(n+1)),'primary',used?'disabled':'')}
+  ${btn('undo',t('復原','Undo'),'lightbtn',n===3?'disabled':'')+btn('reset',t('重設','Reset'),'lightbtn')}</div>
+  <div id="ws-result" role="status">${message()}</div>`
+ }
+ function message(){
+  const r=rows.at(-1),b=top(),n=rows.length,old=Math.max(...rows.slice(0,-1).map(o=>o.mean));
+  if(n===3)return t('先看三片起始樣品，再試一次 EI。前三片的最高平均 PL 為 ','Start with three films, then try EI. Best initial mean PL is ')+num(b.mean)+' a.u.';
+  return `<b>${t('第 '+n+' 片','Film '+n)} · ${policy(r.method)}</b>　${t('預測','Predicted')} ${num(r.mu)} → ${t('模擬值','Simulated')} ${num(r.mean)} a.u.<br>${r.mean>old?t('最佳平均 PL 提高了 ','The best mean PL gained ')+num(r.mean-old)+' a.u.':t('未超越紀錄，這筆資料仍會更新 GP。','No new record. The GP still learns from this result.')} ${t('目前最佳','Best so far')} <b>${num(b.mean)}</b>`
+ }
+ function trialLog(){
+  const headers=['#',t('策略','Policy'),'T (°C)','Fₛ (sccm)','FAr (sccm)','CW (mg/mL)','μ','σ','PL','CV (%)'];
+  return `<div class="ws-cap"><h3>${t('逐片紀錄','Trial log')} <small>· PL (a.u.)</small></h3>${btn('export',t('匯出 CSV','Export CSV'),'lightbtn')}</div>
+   <div class="ws-scroll" tabindex="0"><table><thead><tr>${headers.map(h=>'<th>'+h+'</th>').join('')}</tr></thead><tbody>
+   ${rows.map((r,i)=>`<tr class="${inspect===i?'ws-on':''}"><td><button data-ws-log="${i}">${i+1}</button></td>${[policy(r.method),...r.x,num(r.mu),num(r.sd),num(r.mean),num(r.cv)].map(z=>'<td>'+z+'</td>').join('')}</tr>`).join('')}</tbody></table></div>
+   <p class="ws-hint">${t('點片號回看五點讀值。μ 和 σ 取自選點前的 GP，前三片沒有預測。重新整理前請匯出，紀錄只保留在當前頁面。','Choose a film number to see its fields. μ and σ are pre-trial estimates, absent for the three starting films. Export before reloading. History stays in this tab only.')}</p>`
+ }
+ function recap(){
+  if(!complete())return '';
+  if(!referenceRuns)referenceRuns=['ei','ucb','random'].map(k=>{
+   const ids=M.initial.slice();
+   while(ids.length<max)ids.push(M.fit(ids)[k]);
+   return [k,Math.max(...ids.map(id=>M.get(id).mean))]
+  });
+  const r=top();
+  return `<section class="card ws-pad ws-recap"><h2>${t('用同樣的 13 片預算，比較最佳平均 PL','Best mean PL with the same 13-film budget')}</h2>
+  <p>${t('三種策略都用同樣的起始樣品。你的最佳樣品是第 '+(rows.indexOf(r)+1)+' 片，','All runs start with the same three films. Your best is film '+(rows.indexOf(r)+1)+', ')}${r.x.map((v,i)=>v+' '+units[i]).join(' · ')}${t('。','.')}</p>
+  <div class="ws-stats">${[['mine',r.mean],...referenceRuns].map(([k,v])=>`<div><span>${k==='mine'?t('本次','Your run'):policy(k)}</span><b>${num(v)}</b></div>`).join('')}</div>
+  <p class="ws-hint">${t('分數單位為 a.u.。這是固定起點與一次隨機抽樣的模擬比較。它不能證明某種策略總是更好，也不能證明已達全域最佳。','Values in a.u. This comparison uses fixed initial points and a single random permutation. It cannot prove that one method always wins or that a global optimum has been found.')}</p></section>`
+ }
+ function csv(){
+  let b=-Infinity;
+  const data=rows.map((r,i)=>{b=Math.max(b,r.mean);return ['synthetic','WS2',i+1,r.method,...r.x,...r.fields,num(r.mean,2),num(r.cv,4),num(b,2),...[r.mu,r.sd,r.ei,r.ucb].map(v=>v==null?'':num(v,6))]});
+  download([['data','material','trial','method','T_C','S_feed_sccm','Ar_sccm','Na2WO4_mg_mL','PL_TL','PL_TR','PL_center','PL_BL','PL_BR','PL_mean_au','spatial_CV_pct','best_mean_au','predicted_mu_before','predicted_sd_before','EI_before','UCB_before'],...data],'synthetic_trials','WS2')
+ }
+
+
+ function jump(key){
+  const el=$('ws-'+key),hash='#'+(lang==='en'?'en-':'')+'lab-ws2'+(key==='papers'?'-papers':key==='lab'?'-practice':'');
+  if(key==='lab'||key==='papers'){try{history.replaceState(null,'',hash)}catch{}}
+  if(el){el.focus({preventScroll:true});el.scrollIntoView({block:'start'})}
+ }
+ function dataPanels(){
+  $('ws-evidence').innerHTML=WSEvidence.render(rows,inspect);
+  $('ws-log').innerHTML=trialLog();
+ }
+ function paint(data=true){
+  $('ws-map').innerHTML=heat();$('ws-control').innerHTML=controls();
+  if(data){dataPanels();$('ws-comparison').innerHTML=recap()}
+ }
+ const focus=sel=>$('ws-view').querySelector(sel)?.focus({preventScroll:true});
+ function choose(id){picked=id;rule='manual';paint(false)}
+ function handler(e){
+  const b=e.target.closest('button');if(!b||b.disabled)return;
+  const d=b.dataset,key=d.ws;
+  if(d.wsRow!=null||d.wsLog!=null){
+   inspect=+(d.wsRow??d.wsLog);dataPanels();if(d.wsLog!=null)jump('evidence');
+   focus('.wsE-trials [data-ws-row="'+inspect+'"]');return
+  }
+  if(d.wsPoint!=null){choose(+d.wsPoint);focus('[data-ws-point="'+picked+'"]');return}
+  if(!key)return;
+  if(key==='papers'||key==='lab'){jump(key);return}
+  if(key==='export'){csv();return}
+  if(key.startsWith('map-')){metric=key.slice(4);$('ws-map').innerHTML=heat()}
+  else if(key.startsWith('rule-')){rule=key.slice(5);if(rule!=='manual'){picked=gp[rule];metric=rule==='random'?'mu':rule}paint(false)}
+  else if(key==='grow'&&!complete()&&!seen(picked)){
+   rows.push({...M.get(picked),...gp.point(picked),method:rule});refit();paint();
+   focus(complete()?'[data-ws="best"]':'[data-ws="grow"]');return
+  }else if(key==='undo'&&rows.length>3){const r=rows.pop();rule=r.method;refit();picked=r.id;rule=r.method;paint()}
+  else if(key==='best'){picked=top().id;inspect=rows.findIndex(z=>z.id===picked);paint();jump('evidence');return}
+  else if(key==='reset'){if(rows.length>3&&!confirm(t('重設為三片起始樣品？若需保留紀錄，請先匯出 CSV。','Return to three initial films? Export the CSV first to keep this run.')))return;resetRun();paint()}
+  focus('[data-ws="'+key+'"]')
+ }
+ function mount(){
+  if(!gp)resetRun();
+  $('main').innerHTML=`<div class="wrap ws" id="ws-view">${intro()}
+  <section id="ws-lab" tabindex="-1"><div class="ws-head"><div><div class="eyebrow">02　/　${t('教學模擬','Teaching simulation')}</div><h2>${t('用 13 片樣品，找出最高的五點平均 PL','Find the highest five-field mean PL in 13 films')}</h2></div>
+  ${btn('evidence',t('查看成長紀錄 ↓','See trial history ↓'),'lightbtn')}</div>
+  <p class="ws-sub">${t('沿用文獻的四個參數範圍，改用合成資料。先給 3 片，再逐片選 10 次。這裡的 13 片與論文的 13 輪不同，所有模擬值僅供教學。','Use the published parameter ranges with synthetic data. Start with three films and choose ten more, one at a time. This 13-film exercise differs from the study’s 13 rounds. Values are for teaching only.')}</p>
+  <div class="ws-layout"><section class="card ws-pad" id="ws-map"></section><section class="card ws-pad" id="ws-control"></section></div>
+  <details class="ws-info"><summary>${t('GP 如何更新？EI 和 UCB 怎麼選？','How does the GP update, and how do EI and UCB choose?')}</summary>
+  <p>${t('每增加一筆平均 PL，模型就重新計算全部條件的預測。試著先點「不確定性」，記下建議位置的 σ，模擬成長後再回到同一組條件，看看 σ 有何改變。','After each mean PL result, the model updates predictions for the whole grid. Choose Uncertainty and note σ at the proposed point. Simulate it, then revisit those settings and check σ again.')}</p>${math()}</details></section>
+  <div id="ws-evidence" tabindex="-1"></div><div id="ws-comparison"></div>
+  <section class="card ws-pad" id="ws-log"></section>
+  <details class="ws-info"><summary>${t('討論題｜PL 最亮的樣品，五點也最均勻嗎？','Discussion · Is the brightest sample also the most uniform?')}</summary>
+  <p>${t('在紀錄表找出平均 PL 最高及空間變異係數（CV）最低的兩個片號。若片號不同，請先說明研究需要「亮」還是「均勻」。CV 描述同片五個視野的相對差異，GP 的 σ 描述模型對某組條件的預測不確定性。兩者無法互相代替。','Compare the film with the highest mean PL and the one with the lowest spatial coefficient of variation (CV). Which property matters for your application? CV describes spatial spread across five fields on one film. GP σ measures uncertainty in a prediction at a given setting.')}</p>
+  <p>${t('若要確認最佳條件可以重現，可以重做數片獨立樣品，統一量測功率、曝光與位置，並另量單層覆蓋率及 Raman 光譜。這是延伸實驗的建議。','For a follow-up experiment, grow independent repeats at the best settings. Keep optical power, exposure and positions fixed. Measure monolayer coverage and Raman spectra separately.')}</p></details>
+  ${paperSection()}</div>`;
+  const root=$('ws-view');root.onclick=e=>{if(e.target.closest('[data-ws="evidence"]'))jump('evidence');else handler(e)};
+  root.onchange=e=>{const i=e.target.dataset.wsAxis;if(i==null)return;const x=coords(picked);x[+i]=+e.target.value;choose(M.index(x));focus('#ws-axis-'+i)};
+  root.onkeydown=e=>{if(e.target.dataset.wsPoint==null)return;
+   const k={ArrowRight:1,ArrowLeft:-1,ArrowUp:10,ArrowDown:-10}[e.key];if(!k)return;
+   e.preventDefault();const next=picked+k;if(Math.floor(next/100)!==Math.floor(picked/100)||Math.abs(k)===1&&Math.floor(next/10)!==Math.floor(picked/10))return;choose(next);focus('[data-ws-point="'+next+'"]')
+  };paint()
+ }
+ function refs(){return `<h3>${t('WS₂ 成長與光譜文獻','WS₂ growth and spectroscopy')}</h3>${linkList()}<p>${href(thesis,t('Zhang 博士論文第 3 章','Zhang’s thesis, Chapter 3'))}</p>`}
+ return {mount,guide,refs,math,jump}
+})();
+
+
 const boVideoRef={
  url:'https://www.bilibili.com/video/BV1wC4y1Q7pa/',
  source:'Bilibili · alwaysvbyx · 19:25',
@@ -3176,10 +3660,11 @@ const FirstClass=(()=>{
   const item=(title,desc,tag,action)=>'<article><span>'+tag+'</span><h3>'+title+'</h3><p>'+desc+'</p>'+action+'</article>';
   return '<section id="pick6" tabindex="-1" class="pr-section"></section>'+
   '<section class="pr-section pr-theory"><h2>'+t('討論題｜先想一想，再展開說明','Discuss, then open each answer')+'</h2>'+info.map(a=>'<details><summary>'+t(a[0],a[1])+'</summary><p>'+t(a[2],a[3])+'</p></details>').join('')+'</section>'+
-  '<section class="pr-section"><div class="pr-lead"><h2>'+t('接下來，選一個材料案例','Next, choose a materials case')+'</h2><p>'+t('每個案例獨立起算。在 GP 動畫中，重新整理前先匯出 CSV。','The labs have separate histories. Export the GP lab CSV before refreshing.')+'</p></div><div class="pr-group">'+
+  '<section class="pr-section"><div class="pr-lead"><h2>'+t('接下來，選一個材料案例','Next, choose a materials case')+'</h2><p>'+t('每個案例獨立起算。在 GP 動畫中，重新整理前先匯出 CSV。','The labs have separate histories. Export the GP lab CSV before refreshing.')+'</p></div><div class="pr-group ws-choices">'+
    item(t('四個參數一起調','Vary four factors'),t('把鈷投料比、pH、沉積電位和時間一起交給模型。用 12 片找出值得再驗證的條件。','Vary cobalt feed, pH, potential and time. Find a setting worth checking in 12 trials.'),'Co–Cu₂O · FE',act('gpco4',t('開始四參數挑戰','Start the challenge'),'lab','lightbtn'))+
    item(t('從繞射峰讀出織構','Read texture from XRD'),t('改變水熱條件，看四個繞射峰如何變化，再用參考強度計算 TC(221)。','Change the growth conditions, compare four peaks and calculate TC(221) from reference intensities.'),'Sb₂Se₃ · XRD',act('xrd',t('操作 XRD 圖譜','Explore XRD'),'chart','lightbtn'))+
    item(t('升溫一定有效嗎？','Does heating help?'),t('比較持溫 10 與 15 分鐘時從 300 升到 310 °C 的效果，檢查兩個參數如何交互作用。','Compare a change from 300 to 310 °C at 10 and 15 minutes. How do the factors interact?'),'Sb₂Se₃ · TC(221)',act('gpan2',t('試做退火實驗','Test annealing'),'map','lightbtn'))+
+   item(t('哪片單層 WS₂ 更亮？','Which WS₂ film is brighter?'),t('從一萬組 CVD 條件中選點，比較五點平均 PL 與均勻性，並閱讀三篇研究。','Explore 10,000 CVD settings, compare mean PL and spatial variation, and read three papers.'),'WS₂ · CVD / PL',act('ws2',t('進入 WS₂ 實驗','Open the WS₂ lab'),'lab','lightbtn'))+
   '</div></section>'+resources()+
   '<div class="pr-fine">'+t('新課含合成國語旁白與模擬數據。課程上的最佳紀錄需要實際驗證。','The lesson uses synthetic Mandarin narration and simulated data. Verify promising conditions experimentally.')+'　'+
   act('compare',t('比較選點策略','Compare strategies'),'compare','inline')+'　'+act('quiz',t('學習檢核','Take the quiz'),'quiz','inline')+'</div>'
@@ -3277,7 +3762,7 @@ const Gallery=(()=>{
    const title=t('材料實驗短片','Materials lab videos');
    document.title=item.name+' · '+title+' · CYC Group';
    $('main').innerHTML=`<div class="wrap vg${isStart?' primer':''}">
-     <div class="vg-head"><div><div class="eyebrow">${title}　/　${num(idx)}　·　${item.name}</div><h1>${item.title}</h1></div><div class="pr-mininav">${!isStart?act('movies-start',t('第一次來？先看入門','Start with the basics'),'intro','lightbtn'):''}<a class="lightbtn vg-pdf" href="${mediaBase}${isStart?'primer':'guide'}.pdf${lang==='en'?(isStart?'#page=3':'#page=2'):''}" target="_blank" rel="noopener">${I('down',17)}${isStart?t('中英文入門講義 · PDF','Bilingual handout · PDF'):t('中英文操作指引 · PDF','Student guide · PDF')}</a></div></div>
+     <div class="vg-head"><div><div class="eyebrow">${title}　/　${num(idx)}　·　${item.name}</div><h1>${item.title}</h1></div><div class="pr-mininav">${isStart?act('ws2',t('WS₂ 成長與文獻','WS₂ lab & papers'),'lab','lightbtn'):''}${!isStart?act('movies-start',t('第一次來？先看入門','Start with the basics'),'intro','lightbtn'):''}<a class="lightbtn vg-pdf" href="${mediaBase}${isStart?'primer':'guide'}.pdf${lang==='en'?(isStart?'#page=3':'#page=2'):''}" target="_blank" rel="noopener">${I('down',17)}${isStart?t('中英文入門講義 · PDF','Bilingual handout · PDF'):t('中英文操作指引 · PDF','Student guide · PDF')}</a></div></div>
      <div class="vg-grid">
       <section class="vg-screen" aria-label="${item.name}">
        <video id="vgFilm" controls playsinline preload="metadata" width="1280" height="720" poster="${base}.jpg" aria-label="${item.name}" aria-describedby="vgLang">
@@ -3313,7 +3798,7 @@ const Gallery=(()=>{
        <li><b>${t('看一段，停下來猜','Watch and predict')}</b><span>${t('從播放清單選片。點章節直接播放，在下一片的數據揭曉前暫停。','Pick a video and click a chapter. Pause before the next measurement appears and predict the outcome.')}</span></li>
        <li><b>${t('比較兩種建議','Compare the proposals')}</b><span>${t('從「換你做實驗」進入練習。比較 EI 和 UCB，再按「新增一筆」，觀察藍線與色帶如何改變。','Choose an activity under Try the experiment. Compare EI and UCB, then click Add one. Watch the blue curve and its shaded band.')}</span></li>
        <li><b>${t('儲存實驗紀錄','Save your results')}</b><span>${t('各練習分開記錄。重新整理前，到「每一筆預測和量測」匯出 CSV，記下你會怎麼驗證最佳條件。','Each activity has its own history. Before refreshing, export the CSV under Predictions and observations. How would you verify the best setting?')}</span></li>
-      </ol><p class="note">${t('四支影片均內建中文合成旁白。全站使用教學模擬數據。','All four videos have built-in synthesized Mandarin narration and Traditional Chinese on-screen captions. All results are simulated.')}</p>
+      </ol><p class="note">${t('四支影片均內建中文合成旁白。影片中的實驗使用教學模擬數據。','All four videos have built-in synthesized Mandarin narration and Traditional Chinese on-screen captions. Video experiments use simulated data.')}</p>
      </section>`}
    </div>`;
    if(isStart)FirstClass.mount();
@@ -3383,7 +3868,7 @@ const Gallery=(()=>{
 
 // Navigation and independent, in-memory runs. No class data leave the student's page.
 const $=id=>document.getElementById(id), t=(zh,en)=>lang==='zh'?zh:en;
-const views=['intro','lab','joint','sbtc','guide','compare','quiz'],methods=['ei','ucb','greedy','explore','random'],budget=12;
+const views=['intro','lab','joint','sbtc','ws2','guide','compare','quiz'],methods=['ei','ucb','greedy','explore','random'],budget=12;
 const colors=['#145fd4','#00877b','#cd5618','#7d53cc','#52637b'],patterns=['','9 3','3 3','8 3 2 3','1 5'];
 let lang='zh',view='lab',c=BO.cases[0],runs={},s,model,lesson=0,qIndex=0,answers=[],auto=null,noticeTimer,voiceRate=1,voicing=false,mode='single',mSeed=42;
 const settings=(k,seed=42,noisy=!!k.noise)=>({seed,noisy:noisy&&!!k.noise,length:k.length,beta:2,method:'ei'});
@@ -3405,18 +3890,19 @@ const checkbox=(id,label,on,extra='')=>`<label class="check"><input type="checkb
 const range=(id,min,max,step,x,lab)=>`<input aria-label="${lab}" class="range" type="range" id="${id}" min="${min}" max="${max}" step="${step}" value="${x}">`;
 const stats=(a,b)=>`<div class="plotstats">${[a,b].map(z=>`<div><span class="eyelabel">${z[0]}</span><div class="stat">${z[1]}</div></div>`).join('')}</div>`;
 function msg(text){clearTimeout(noticeTimer);$('toast').textContent=text;$('toast').classList.add('show');noticeTimer=setTimeout(()=>$('toast').classList.remove('show'),3000)}
-const navTitle=()=>innerWidth<=550?[t('動畫','Intro'),t('單參數','1D'),t('雙參數','2D'),'Sb₂Se₃',t('原理','Learn'),t('比較','Compare'),t('測驗','Quiz')]:[t('參數動畫','Intro'),t('單參數','1D lab'),t('雙參數','2D lab'),'Sb₂Se₃ TC',t('原理導讀','Learn'),t('策略比較','Compare'),t('學習檢核','Quiz')];
+const navTitle=()=>innerWidth<=550?[t('動畫','Intro'),t('單參數','1D'),t('雙參數','2D'),'Sb₂Se₃','WS₂',t('原理','Learn'),t('比較','Compare'),t('測驗','Quiz')]:[t('參數動畫','Intro'),t('單參數','1D lab'),t('雙參數','2D lab'),'Sb₂Se₃ TC','WS₂',t('原理導讀','Learn'),t('策略比較','Compare'),t('學習檢核','Quiz')];
 function bar(){
  document.documentElement.lang=t('zh-Hant-TW','en');document.title=t('貝葉斯最佳化實驗室','Bayesian Optimization Lab')+' · CYC Group';if(view==='intro')document.title=t('貝葉斯最佳化如何加速材料開發？','Bayesian Optimization for Materials')+' · CYC Group';
  if(view==='sbtc'||view==='sbfilm')document.title=t('Sb₂Se₃ 織構係數與水熱成長','Sb₂Se₃ texture optimization')+' · CYC Group';
  if(view==='xrd'||view==='sbmath')document.title='Sb₂Se₃ · '+(view==='xrd'?'XRD & TC':t('BO 數學模型','BO math'))+' · CYC Group';
  if(GPStory.types.includes(view))document.title=(view.includes('co')?'Co–Cu₂O':view.startsWith('gpan')?t('Sb₂Se₃ 退火最佳化','Sb₂Se₃ annealing'):'Sb₂Se₃')+' · GP / EI / UCB · CYC Group';
+ if(view==='ws2')document.title=t('WS₂ 成長最佳化與五點 PL','WS₂ growth and five-field PL')+' · CYC Group';
  const tab=['sbfilm','xrd','sbmath'].includes(view)?'sbtc':view;
  $('skip').textContent=t('跳至主要內容','Skip to main content');
  $('bar').innerHTML=`<button data-a="movies-start" class="brand" aria-label="CYC Group BO Lab">${logo}CYC Group <small>BO LAB</small></button>
- <nav class="nav" aria-label="${t('主選單','Main navigation')}">${views.map((v,i)=>(i===1?act('movies',innerWidth<=550?t('影片','Videos'):t('教學影片','Videos'),'play',view==='movies'?'active':'',view==='movies'?'aria-current="page"':'')+act('gpsb',innerWidth<=550?'GP':t('GP 動畫','GP lab'),'chart',GPStory.types.includes(view)?'active':'',GPStory.types.includes(view)?'aria-current="page"':''):'')+act(v,navTitle()[i],v,tab===v?'active':'',tab===v?'aria-current="page"':'')).join('')}</nav>
+ <nav class="nav" aria-label="${t('主選單','Main navigation')}">${views.map((v,i)=>(i===1?act('movies',innerWidth<=550?t('影片','Videos'):t('教學影片','Videos'),'play',view==='movies'?'active':'',view==='movies'?'aria-current="page"':'')+act('gpsb',innerWidth<=550?'GP':t('GP 動畫','GP lab'),'chart',GPStory.types.includes(view)?'active':'',GPStory.types.includes(view)?'aria-current="page"':''):'')+act(v,navTitle()[i],v==='ws2'?'lab':v,tab===v?'active':'',tab===v?'aria-current="page"':'')).join('')}</nav>
  <div class="actions">${act('audio',`<span>${t('語音導覽','Audio guide')}</span>`,'voice','inline',`aria-label="${t('語音導覽','Audio guide')}"`)}<div class="langs">${act('zh','中','',lang==='zh'?'active':'',`aria-label="繁體中文" aria-pressed="${lang==='zh'}"`)}${act('en','EN','',lang==='en'?'active':'',`aria-label="English" aria-pressed="${lang==='en'}"`)}</div></div>`;
- $('footer').innerHTML=`<div>CYC Group &nbsp;·&nbsp; ${t('國立臺灣海洋大學','National Taiwan Ocean University')} &nbsp; / &nbsp; ${t('全站使用模擬資料，僅供教學。','Synthetic data for teaching only.')}</div><div class="footlinks">${act('sources',t('模型與參考資料','Model & references'),'','')}<a target="_blank" rel="noopener" href="https://cychen0111.github.io/CYCGROUP/sbsse-pec/${lang==='en'?'#en-intro':'#intro'}">Sb₂(S,Se)₃ PEC ↗</a></div>`
+ $('footer').innerHTML=`<div>CYC Group &nbsp;·&nbsp; ${t('國立臺灣海洋大學','National Taiwan Ocean University')} &nbsp; / &nbsp; ${t('互動實驗使用模擬資料，文獻數據另註明。','Interactive experiments use synthetic data. Published results are labeled.')}</div><div class="footlinks">${act('sources',t('模型與參考資料','Model & references'),'','')}<a target="_blank" rel="noopener" href="https://cychen0111.github.io/CYCGROUP/sbsse-pec/${lang==='en'?'#en-intro':'#intro'}">Sb₂(S,Se)₃ PEC ↗</a></div>`
 }
 function cases(){
  return `<div class="casebar" role="group" aria-label="${t('選擇實驗','Select experiment')}">${BO.cases.map((d,i)=>act('case-'+d.id,names()[i],d.id,c===d?'active':'',`aria-pressed="${c===d}"`)).join('')}</div>`
@@ -3642,7 +4128,7 @@ function info(a){
  if(view==='intro'||view==='sbfilm')Overview.pause();
  Narrator.stop();
  if(view==='guide'){$('listen').scrollIntoView({block:'center'});listen();return}
- const words=view==='movies'?Gallery.guide():a==='read-xrd'?XRD.speech():GPStory.types.includes(view)?GPStory.guide():({
+ const words=view==='ws2'?WSCase.guide():view==='movies'?Gallery.guide():a==='read-xrd'?XRD.speech():GPStory.types.includes(view)?GPStory.guide():({
  xrd:t('先把一張繞射圖固定下來，當作對照。試著把成長溫度調高。你會看到藍色的繞射峰跟著改變。點一下，二、二、一，這個峰。接著往下看，我們用四個步驟，算出這個晶面的織構係數。','Pin the first scan for comparison, then raise the growth temperature. Watch the blue peaks change. Select the two two one reflection and follow the four steps below to calculate its texture coefficient.'),
  sbmath:t('假設只剩一片薄膜。你想選預測結果最好的條件，還是去試一個沒把握，卻可能大幅進步的地方？先看鐘形曲線。綠色的面積，表示超過目前紀錄的機會。期望改善量，還會把進步的幅度算進去。下面有另一種選法，叫做信賴上界。把貝塔調大，看看它會不會改變主意。','Imagine you have one film left. Would you choose the highest predicted value, or take a chance on a less certain setting? The green area is the probability of beating the record. Expected improvement also considers how far you might beat it. Now increase beta in the upper confidence bound and see which setting it picks.'),
  sbfilm:t('我們來看，硒化銻薄膜的織構，怎麼隨著成長條件改變。等一下，可以自己調整參數，看看哪一個繞射峰長得最高。','Let’s explore how growth conditions affect the texture of antimony selenide. Try adjusting a setting to see which peak grows tallest.'),
@@ -3666,12 +4152,14 @@ function info(a){
  const v=BO.fit(c,s.obs,{...s.opts,method:k}).next,eq={ei:dy?'E[max(0, y★ − f)]':'E[max(0, f − y★)]',ucb:(dy?'−μ':'μ')+' + βσ',greedy:dy?'−μ':'μ',explore:'σ',random:'U(0, 1)'}[k];
  return `<div class="strow ${k===m?'chosen':''}"><div class="line"><strong>${methodName(k)}</strong>${done()?'':`<b class="no-wrap">${v.x} ${c.unit}</b>`}</div><div>${eq}${done()?'':' = '+nice(v.acq)}</div><p>${textMethods()[k]}</p></div>`}).join('')}<p class="note">${t('y★ 代表最佳量測值。分數只能在同一策略內比較。含雜訊時，此處的 EI 以最佳量測值近似門檻。','y★ is the best observation. Scores are only comparable within each method. With noise, EI here uses the observed best as an approximate threshold.')}</p>`)
  }else if(a==='sources'){
- show(t('模型與參考資料','Model & references'),`<p>${t('本教材由國立臺灣海洋大學 CYC Group 製作。所有案例均為合成教學函數，未使用未發表的量測資料。','Developed for CYC Group at National Taiwan Ocean University. All cases are synthetic teaching functions. No unpublished measurements were used.')}</p>
+ if(view==='ws2'){show(t('模型與參考資料','Model & references'),`<h3>${t('WS₂ 成長模擬','WS₂ growth simulation')}</h3>${WSCase.math()}${WSCase.refs()}`);return}
+ show(t('模型與參考資料','Model & references'),`<p>${t('本教材由國立臺灣海洋大學 CYC Group 製作。互動實驗採用合成教學函數，文獻案例另列來源。','Developed for CYC Group at National Taiwan Ocean University. The simulations use synthetic data. Published examples have separate citations.')}</p>
  <h3>${t('目前案例','Selected case')} · ${names()[BO.cases.indexOf(c)]}</h3><p>${t('候選條件','Grid')}　${c.min}–${c.max} ${c.unit} · Δx = ${c.step} ${c.unit} · n = ${c.xs.length}</p>
  <p>${t('固定參數的高斯過程。採用 Matérn 3/2 核，m 為常數先驗平均值，a 為先驗標準差，ℓ 為長度尺度。','Fixed Gaussian process with a Matérn 3/2 kernel, prior mean m, prior standard deviation a and length scale ℓ.')}</p>
  <div class="math">k(x, x′) = a² (1 + r) exp(−r)<br>r = √3 |x − x′| / ℓ<br>m = ${c.prior} · a = ${c.amp} · ℓ = ${s.opts.length} ${c.unit}</div>
  <p>${dy?t('1 mL 染料加水 x mL。透光率以百分數表示，T = 100 × 10^(−2.4/(1+x))。目標為最小化 |T − 70|。無量測雜訊。','Add x mL of water to 1 mL of stock. Transmittance in percent is T = 100 × 10^(−2.4/(1+x)). Minimize |T − 70| without measurement noise.'):t('兩種薄膜案例由數個高斯峰疊加，用以模擬多峰響應，並非實驗擬合。觀測可加入常態雜訊，並限制在模擬讀值範圍。每一輪不重複選點。','Film examples sum Gaussian peaks to mimic multiple optima. They are synthetic, without experimental fits. Optional Gaussian measurement noise is followed by clipping to the simulated range. No repeat visits within a run.')}</p>
  <p>${t('本教材直接以 β 乘上標準差。含雜訊時以最佳量測值作為 EI 參考，未對未知最佳值積分。模型與選點均由瀏覽器即時計算。','Here β multiplies the standard deviation directly. With noise, EI uses the best observation without integrating over its latent value. Models and strategies run in the browser.')}</p>
+ ${WSCase.refs()}
  <h3>${t('參考影片','Reference video')}</h3>
  <p><a target="_blank" rel="noopener noreferrer" href="${boVideoRef.url}">${t(boVideoRef.zh,boVideoRef.en)} ↗</a><br><span class="note">${boVideoRef.source} · ${t('中文講解','In Mandarin')}</span></p>
  <h3>${t('延伸閱讀','Further reading')}</h3>
@@ -3699,6 +4187,7 @@ function apply(){
 }
 function targetHash(){
  const base='#'+(lang==='en'?'en-':'');
+ if(view==='ws2')return base+'lab-ws2'+(/lab-ws2-(papers|practice)$/.test(location.hash)?'-'+location.hash.split('-').pop():'');
  if(view==='movies')return base+(Gallery.key()==='start'?'start':'movies-'+Gallery.key());
  if(GPStory.types.includes(view))return base+({gpsb:'gp-sb',gpsb4:'gp-sb-4d',gpco:'gp-co',gpco4:'lab-co',gpan:'gp-anneal',gpan2:'anneal-sb'})[view];
  if(view==='xrd')return base+'xrd-sb';if(view==='sbmath')return base+'math-sb';if(view==='sbtc')return base+'lab-sb';
@@ -3710,6 +4199,7 @@ function render(){
  s=runs[c.id]||(runs[c.id]=fresh(c));fit();bar();
  if(view==='intro'||view==='sbfilm'){Overview.mount(view==='sbfilm');return}
  if(view==='movies'){Gallery.mount();return}
+ if(view==='ws2'){WSCase.mount();return}
  if(GPStory.types.includes(view)){GPStory.mount();return}
  if(view==='xrd'){XRD.mount();return}if(view==='sbmath'){SBMath.mount();return}if(view==='sbtc'){SBLab.mount();return}
  if(view==='joint'){$('main').innerHTML='<div id="jointRoot" class="wrap"></div>';JointLab.mount($('jointRoot'),lang);return}
@@ -3727,9 +4217,14 @@ function readHash(){
  if(parts[1]==='sb'&&['xrd','math'].includes(parts[0])){view=parts[0]==='xrd'?'xrd':'sbmath';c=BO.cases[0]}
  if(parts[1]==='sb'&&parts[2]!=='thickness'&&['lab','intro'].includes(parts[0])){view=parts[0]==='intro'?'sbfilm':'sbtc';c=BO.cases[0]}
  if(!parts[0]||parts[0]==='movies'||parts[0]==='start'){Gallery.select(parts[0]==='movies'&&['gp','anneal','co'].includes(parts[1])?parts[1]:'start');view='movies';c=BO.cases[0]}
+ if(parts[0]==='lab'&&parts[1]==='ws2')view='ws2';
  const lessonId=({'gp-sb':'gpsb','gp-sb-4d':'gpsb4','gp-co':'gpco','lab-co':'gpco4','gp-co-4d':'gpco4','gp-anneal':'gpan','anneal-sb':'gpan2','lab-anneal':'gpan2','gp-anneal-2d':'gpan2'})[parts.join('-')];
  if(GPStory.types.includes(lessonId)){view=lessonId;c=BO.cases[0]}
  stopAuto();closeModal();render()
+ if(view==='ws2'){
+  if(['papers','practice'].includes(parts[2]))requestAnimationFrame(()=>{if(view==='ws2')WSCase.jump(parts[2]==='papers'?'papers':'lab')});
+  else window.scrollTo(0,0);
+ }
  if(view==='movies'&&Gallery.key()==='start'){
   const id=parts[1]==='practice'?'pick6':parts[1]==='videos'?'external':null;
   if(id)requestAnimationFrame(()=>{const el=$(id);if(el){el.focus({preventScroll:true});el.scrollIntoView({block:'start'})}});
