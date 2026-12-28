@@ -504,7 +504,11 @@ dialog{padding:24px 27px 26px;border:0;border-radius:18px;max-width:min(calc(100
 @media(max-width:660px){.pr-section .pr-group{grid-template-columns:1fr}.pr-section article{padding:16px;gap:6px}.pr-section .pr-lead h2,.pr-theory h2{font-size:19px}.vg .pr-mininav .lightbtn{font-size:13px;min-height:35px;padding:5px 9px}.pr-section .pr-group{gap:10px}.vg .pr-section{margin:23px 0}.vg.primer .vg-links button{align-items:flex-start;flex-direction:column;gap:4px;font-size:14px;justify-content:flex-start}.vg.primer .vg-links button span{font-size:12px}.vg.primer .vg-links{gap:6px}.vg .vg-tools [data-scroll]{font-size:13px}.vg-head .pr-mininav{gap:6px}.primer .vg-caption b{max-width:100%}}
 
 /* WS₂ | published study and independent simulator */
-.bar .nav{min-width:0;overflow-x:auto;scrollbar-width:thin}
+.bar .nav{min-width:0;overflow-x:auto;overflow-y:hidden;scrollbar-width:none}
+.bar .nav::-webkit-scrollbar{display:none}
+.bar .nav .active:after{bottom:0}
+.bar .nav button:focus-visible{outline-offset:-3px}
+.ws-hero h1{text-wrap:balance}
 .bar .nav button{flex-shrink:0}
 @media(min-width:791px) and (max-width:1500px){.bar .nav .icon{display:none}.bar .nav{gap:clamp(7px,1vw,15px)}.bar .actions>.inline span,.bar .brand small{display:none}}
 @media(max-width:550px){.bar .nav{height:auto;display:grid;grid-template-columns:repeat(5,minmax(0,1fr));gap:0}.bar .nav button{height:33px;font-size:12px}.bar .nav button.active{background:var(--wash);border-radius:6px}.bar .nav .active:after{display:none}.bar .nav{padding:3px 0 6px}}
@@ -3439,8 +3443,8 @@ const WSCase=(()=>{
  }
  const intro=()=>`<section class="ws-hero"><div>
   <div class="eyebrow">01　/　${t('論文案例','Published study')}　·　WS₂　/　CVD</div>
-  <h1>${t('一萬組條件，怎樣讓單層 WS₂ 更亮？','Which of 10,000 settings gives brighter WS₂?')}</h1>
-  <p>${t('Zhang 等人用貝葉斯最佳化（BO）選擇化學氣相沉積條件。他們把每片單層二硫化鎢在五個固定視野的光致發光（PL）強度取平均，作為下一輪選點的依據。','Zhang and colleagues used Bayesian optimization (BO) to guide chemical vapor deposition of monolayer tungsten disulfide. The mean photoluminescence (PL) intensity across five fixed fields guided the next growth conditions.')}</p>
+  <h1>${t('一萬組條件，怎樣讓單層 WS₂ 更亮？','How can we grow brighter WS₂?')}</h1>
+  <p>${t('Zhang 等人用貝葉斯最佳化（BO）選擇化學氣相沉積條件。他們把每片單層二硫化鎢在五個固定視野的光致發光（PL）強度取平均，作為下一輪選點的依據。','Zhang and colleagues used Bayesian optimization (BO) to search 10,000 growth settings for monolayer WS₂ by chemical vapor deposition. The mean photoluminescence (PL) intensity across five fixed fields guided the next growth conditions.')}</p>
   <div class="ws-links">${btn('lab',t('開始模擬 ↓','Try the simulation ↓'),'primary')}${btn('papers',t('三篇論文 ↓','Three papers ↓'),'lightbtn')}${href('https://doi.org/10.1021/acsami.4c15275',t('查看原文','2024 paper'))}</div>
  </div><div class="ws-story">
   <div class="ws-cite">ZHANG ET AL.　/　ACS AMI　2024</div>
@@ -3485,8 +3489,8 @@ const WSCase=(()=>{
   }
   const lo=Math.min(...vals.map(z=>z.val)),hi=Math.max(...vals.map(z=>z.val)),dp=metric==='ei'?2:1;
   const axis=t('氬氣流量','Ar flow')+' (sccm)',label=t('鎢源濃度','W concentration')+' (mg/mL)';
-  return `<div class="ws-cap"><h3>${t('模型預測圖','Model predictions')}</h3><span>${temp} °C　·　F<sub>S</sub> ${sul} sccm</span></div>
-  <div class="ws-switch">${Object.entries(titles()).map(([m,v])=>btn('map-'+m,v,'',`aria-pressed="${metric===m}"`)).join('')}</div>
+  return `<div class="ws-cap"><h3>${t('切換預測圖層','Choose a map layer')}</h3><span>${temp} °C　·　F<sub>S</sub> ${sul} sccm</span></div>
+  <div class="ws-switch">${Object.entries(titles()).map(([m,v])=>btn('map-'+m,v,'',`aria-label="${t('圖層','Map')} · ${v}" aria-pressed="${metric===m}"`)).join('')}</div>
   <div class="ws-map"><div class="ws-y">${axis}</div>
    <div class="ws-ticky">${[...M.axes[2]].reverse().map(a=>'<span>'+a+'</span>').join('')}</div>
    <div class="ws-field">${vals.map(({ar,w,id,val})=>{
@@ -3503,10 +3507,10 @@ const WSCase=(()=>{
   const n=rows.length,full=complete(),x=coords(picked),p=gp.point(picked),used=seen(picked);
   const desc={ei:t('EI 優先選擇預期能超越紀錄最多的組合。','EI seeks the largest expected gain over the record.'),ucb:t('UCB 用 μ + 2σ 評分，讓不確定的區域也有機會被選中。','UCB uses μ + 2σ to give uncertain regions a chance.'),random:t('這次從未測組合中隨機抽取，選點不看 GP 分數。','Random search picks an untested setting without using GP scores.'),manual:t('這組由你選擇。按 EI 或 UCB 可回到模型建議。','You chose this setting. Select EI or UCB for a suggestion.')};
   const stat=(k,v)=>`<div><span>${k}</span><b>${v}</b></div>`;
-  return `<div class="ws-cap"><h3>${full?t('回顧模擬','Review run'):t('第 '+(n+1)+' 片怎麼選？','Choose film '+(n+1))}</h3><span>${n} / 13 ${t('片已測','tested')}</span></div>
+  return `<div class="ws-cap"><h3>${full?t('回顧模擬','Review run'):t('第 '+(n+1)+' 片的選點策略','Strategy for film '+(n+1))}</h3><span>${n} / 13 ${t('片已測','tested')}</span></div>
   <div class="ws-progress"><i style="width:${100*n/max}%"></i></div>
   ${full?`<p class="ws-hint">${t('已完成 13 片。可繼續查看不同條件的預測，並在下方比較三種策略。','All 13 films are complete. Inspect other predictions or compare strategies below.')}</p>`:
-   `<div class="ws-switch">${['ei','ucb','random','manual'].map(k=>btn('rule-'+k,policy(k),'',`aria-pressed="${rule===k}"`)).join('')}</div><div class="ws-hint">${desc[rule]}</div>`}
+   `<div class="ws-switch">${['ei','ucb','random','manual'].map(k=>btn('rule-'+k,policy(k),'',`aria-label="${t('策略','Strategy')} · ${policy(k)}" aria-pressed="${rule===k}"`)).join('')}</div><div class="ws-hint">${desc[rule]}</div>`}
   <div class="ws-four">${labels().map((name,i)=>`<label><span>${name} <small>(${units[i]})</small></span><select id="ws-axis-${i}" data-ws-axis="${i}">${M.axes[i].map(a=>`<option ${x[i]===a?'selected':''}>${a}</option>`).join('')}</select></label>`).join('')}</div>
   <div class="ws-stats" aria-live="polite">${stat(t('平均 μ','Mean μ'),num(p.mu))+stat(t('標準差 σ','SD σ'),num(p.sd))+stat('EI',num(p.ei,2))+stat('UCB',num(p.ucb))}</div>
   <p class="ws-hint">${used?t('這組已測過，平均 PL 為 ','Already tested. Mean PL was ')+num(rows.find(r=>r.id===picked).mean)+' a.u.':t('以上皆為模型計算值（a.u.）。模擬成長後，才會揭曉這片的五點平均 PL。','Model estimates in a.u. Simulate growth to reveal the five-field mean PL.')}</p>
@@ -3653,7 +3657,7 @@ const FirstClass=(()=>{
  function more(){
   const info=[
   ['「貝葉斯」在哪裡？','What makes this Bayesian?','做第四片前，根據前三片，模型估計 4.2 mol% 的 FE 約為 58.0%。實際模擬量到 53.7%，模型便把附近的預測往下修。這次更新後的看法叫後驗，會成為下一輪的起點。','After three films, the estimated FE at 4.2 mol% is 58.0%. The simulated result of 53.7% lowers nearby predictions. The updated distribution, or posterior, becomes the starting point for the next trial.'],
-  ['為什麼先做五片？','Why start with five films?','四參數挑戰採用拉丁超立方取樣（LHS）。五個起始樣品讓每個參數的五個水準都出現一次，並沒有試完所有配對。下方單參數練習另從三片開始，用來讀懂一條曲線。','Our four-factor Latin hypercube uses five films so that every level of each factor appears once. Most combinations remain untested. The separate one-factor exercise starts with three films so you can read a single curve.'],
+  ['為什麼先做五片？','Why start with five films?','Co–Cu₂O 四參數挑戰採用拉丁超立方取樣（LHS）。五個起始樣品讓每個參數的五個水準都出現一次，並沒有試完所有配對。下方單參數練習另從三片開始，用來讀懂一條曲線。','The four-factor Co–Cu₂O Latin hypercube uses five films so that every level of each factor appears once. Most combinations remain untested. The separate one-factor exercise starts with three films so you can read a single curve.'],
   ['高效率就代表高產率嗎？','Does high FE mean a high rate?','本例固定通過 8 C，產氨量隨 FE 增加。若反應花的時間不同，每小時的產量排序可能改變。正式研究還要檢查穩定性。若幾個目標無法同時改善，可以比較帕累托前緣上的取捨。','At fixed charge (8 C), more FE means more ammonia. Different reaction times can change the ranking by hourly rate. Check stability too. With conflicting objectives, compare trade-offs along a Pareto front.'],
   ['如何把這個流程用在專題？','How can I apply this to my project?','寫下可調範圍、固定條件和主要目標。先重複基準樣品，記錄誤差與失敗原因。快篩指標需先驗證能否預測最終性能，候選樣品仍要完整量測。','Write down ranges, controls and a primary objective. Replicate the baseline, report variation and log failed runs. Check whether quick screening signals predict final performance, then fully test promising candidates.']
   ];
