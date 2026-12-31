@@ -251,7 +251,7 @@ select.sel{width:100%;min-height:40px;padding:6px 10px;border-radius:10px;border
 @media (max-aspect-ratio:5/4) and (max-width:479px){.stagewrap{padding:0 8px}.panel{padding:10px 14px 8px}.cap{min-height:0;margin-bottom:10px}}
 @media (min-aspect-ratio:5/4) and (max-height:520px){.lab .seg button,.lab .sm,.opt3{min-height:40px}}
 @media print{.doc .note{background:#f4f8fb;border-color:#c9d6df}.doc h3{color:#0b2540}}
-@media (min-aspect-ratio:5/4) and (min-height:621px){
+@media (min-aspect-ratio:5/4) and (min-height:521px){
  .bar{flex-wrap:wrap;padding:12px 12px 4px 16px;row-gap:4px}
  .brand{flex:1 1 100%}
  .tools{margin-left:-6px;width:100%}
@@ -260,8 +260,11 @@ select.sel{width:100%;min-height:40px;padding:6px 10px;border-radius:10px;border
 .brand .short{display:none}.brand .nm{margin-left:.9em}
 @media (max-aspect-ratio:5/4) and (max-width:560px){.brand .full,.brand .nm{display:none}.brand .short{display:inline}.bar{padding-left:12px}}
 @media (max-aspect-ratio:5/4) and (max-width:400px){.tools .ib{width:40px}.tools .ib.lang{width:auto;margin-right:0}.brand{gap:8px}.brand svg{width:26px;height:26px}}
-@media (min-aspect-ratio:5/4) and (max-height:520px){.brand .full{display:none}.brand .short{display:inline}.tools{gap:0}}
+@media (min-aspect-ratio:5/4) and (max-height:520px){.brand .full,.brand .nm{display:none}.brand .short{display:inline}.tools{gap:0}}
 @media (max-aspect-ratio:5/4) and (max-width:560px){.app.fresh .cap{display:none}}
+.ib.lang{flex:none;white-space:nowrap}.rate{flex:none}
+@media (min-aspect-ratio:5/4){.trans{gap:4px}.time{min-width:4.9em}}
+@media (max-aspect-ratio:5/4) and (max-width:340px){.brand svg{display:none}.tools .ib{width:38px}.trans{gap:2px;padding:2px 12px 6px}.tb{width:38px;height:38px}.tb.play{width:44px;height:44px}.time{min-width:4.9em}.track{height:30px}.rail,.fill{top:12px}.tick{top:10px}.knob{top:6px}.bar{padding-top:2px;padding-bottom:2px}}
 
 </style>
 </head>
@@ -734,7 +737,7 @@ function layout() {
   F.tall = Math.min(W / 800, H / 500) < .74 && Math.min(W / 420, H / th) > Math.min(W / 800, H / 500) * 1.08;
  } else {
   W = wrap.clientWidth - (wrap.clientWidth < 480 ? 16 : 32); F.tall = W < 600;
-  const r = F.tall ? 420 / th : 1.6, mh = app.clientHeight * (F.tall ? .54 : .56); H = W / r; if (H > mh) { H = mh; W = Math.min(W, H * r * 1.12); }
+  const r = F.tall ? 420 / th : 1.6, mh = app.clientHeight * (F.tall ? (app.clientHeight < 600 ? .47 : .54) : .56); H = W / r; if (H > mh) { H = mh; W = Math.min(W, H * r * 1.12); }
  }
  F.w = F.tall ? 420 : 800; F.h = F.tall ? th : 500;
  W = Math.max(160, Math.floor(W)); H = Math.max(100, Math.floor(H));
