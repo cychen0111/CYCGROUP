@@ -2,9 +2,9 @@
 window.COURSE = {
   title: ['光電科技導論', 'Fundamentals of Electro-optics'],
   term: ['115 學年度第 2 學期', 'Spring 2027'],
-  /* 作業後台網址（Google Apps Script 網路應用程式）。還沒部署時留空。 */
   voice: 'device', /* Chinese narration: 'device' = the visitor's own Taiwan Mandarin voice, 'file' = the recordings in audio/zh */
-  api: '',
+  /* 作業後台網址（Google Apps Script 網頁應用程式）。留空時，作業頁只顯示題目，不能繳交。 */
+  api: 'https://script.google.com/macros/s/AKfycbwnbd5Xg9Mlw7n0gohmCdWOykSk09Oyh_78UM64cc8HMbmX11KxWyNG2K6G1mM6UvyU/exec',
   /* 十六週進度。k: class 上課、self 自主學習、exam 考試。p: 第 6、7、8 節，s 是片段，x 是其他活動 */
   weeks: [
     { w: 1, d: '2027-02-23', k: 'class', t: ['課程介紹、光的特性', 'Introduction, nature of light'], p: [{ s: ['1.1', '1.2'], x: ['課程介紹、分組、試用網站', 'Introduction to the course and this website'] }, { s: ['1.3', '1.4', '1.5'], x: ['動手做：兩片偏振片轉轉看', 'Try it: turn two polarizers'] }, { s: ['1.6', '1.7', '1.8'] }] },
