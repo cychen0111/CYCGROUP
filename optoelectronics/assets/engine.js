@@ -248,7 +248,10 @@ function speak(text, done, fail) {
 function setRec(v) { rec = v; store.set('rec', v); vbad = false; buildCover(); }
 function voiceNote() {
   if (lang !== 'zh' || K.voice !== 'device') return null; var b = function (t, v) { return el('button', { class: 'lk', text: t, onclick: function () { setRec(v); } }); };
-  if (!canSpeak()) return el('p', { class: 'note', text: '講解聲音：' + (voice ? '這台裝置的台灣國語語音沒有反應' : '這裡沒有台灣國語語音') + '，所以播放錄音檔（不是台灣口音）。用 Edge、Chrome 或 Safari 開啟，通常就有台灣口音。' });
+  if (!canSpeak()) {
+    var inLine = /\bLine\//.test(navigator.userAgent), u = new URL(location.href); u.searchParams.set('openExternalBrowser', '1'); u.hash = ''; /* LINE opens such a link in the phone's own browser */
+    return el('p', { class: 'note' }, ['講解聲音：' + (voice ? '這台裝置的台灣國語語音沒有反應' : inLine ? 'LINE 裡面沒有台灣國語語音' : '這裡沒有台灣國語語音') + '，所以播放錄音檔（不是台灣口音）。', inLine ? el('a', { href: u.href, text: '改用手機的瀏覽器開啟' }) : '用 Edge、Chrome 或 Safari 開啟，通常就有台灣口音。']);
+  }
   return el('p', { class: 'note' }, rec ? ['講解聲音：錄音檔（不是台灣口音）。', b('改用台灣口音', false)] : ['講解聲音：台灣國語，用這台裝置內建的語音（' + voice.name.replace(/ - .*$/, '') + '）。', b('改用錄音檔', true)]);
 }
 if (SY) { if (SY.addEventListener) SY.addEventListener('voiceschanged', pickVoice); else SY.onvoiceschanged = pickVoice; addEventListener('pagehide', hush); pickVoice(); }
