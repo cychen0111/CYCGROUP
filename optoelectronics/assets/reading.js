@@ -1,0 +1,89 @@
+/* 讀原文 Reading guides for the textbook. The book's own text is not copied here: every task points to a page and a paragraph. */
+window.READING = {
+  1: {
+    t: ['讀原文：光子與光電效應', 'Read the book: photons and the photoelectric effect'],
+    pg: ['課本第 7 到 9 頁，看每一頁最下面印的頁碼', 'Textbook pages 7 to 9. Use the numbers printed at the bottom of each page'], min: 35,
+    lead: ['整章讀完太長，這次只精讀兩頁多。目標不是每個字都懂，是看得出作者在說什麼，並且能用英文說出兩句話。', 'A whole chapter is too long, so today you read just over two pages closely. You do not need to know every word. Aim to see what the authors are saying, and to say it yourself in two English sentences.'],
+    words: [['photon', '光子'], ['wavelength', '波長'], ['photoelectric effect', '光電效應'], ['discrete', '一份一份的，不連續'], ['emit', '放出'], ['eject', '打出來，彈出去'], ['intensity', '強度'], ['threshold', '門檻'], ['escape', '逃出去'], ['kinetic energy', '動能']],
+    guess: { q: ['用很亮的紅光照一片金，打得出電子嗎？先猜一個，讀完再回來看。', 'You shine very bright red light on gold. Does it knock out electrons? Guess now and check after reading.'], o: [['可以，因為很亮', 'Yes, because it is bright'], ['照久一點就可以', 'Yes, if you wait long enough'], ['不行，再亮也沒有用', 'No, however bright it is']], a: 2, w: ['第 8 頁最後一段說的就是這件事：光子的能量低於門檻，再亮也打不出電子。', 'The last paragraph on page 8 says exactly this. Below the threshold no electrons come out, however bright the light.'] },
+    gist: { how: ['從第 7 頁的標題 Dual Nature of Light 開始，讀到第 9 頁的 Example 1-2。不要查字典，看不懂先跳過，10 分鐘讀完。', 'Start at the heading Dual Nature of Light on page 7 and read to Example 1-2 on page 9. No dictionary. Skip what you do not understand and finish in 10 minutes.'],
+      qs: [
+        { q: ['這兩頁主要在說什麼？', 'What are these pages mainly about?'], o: [['光可以看成波，也可以看成粒子；光電效應要用粒子解釋', 'Light can be seen as a wave or as particles, and the photoelectric effect needs particles'], ['怎麼用透鏡把光聚在一起', 'How to focus light with a lens'], ['雷射光為什麼是同一種顏色', 'Why laser light has a single color'], ['金屬為什麼會發亮', 'Why metals are shiny']], a: 0, w: ['標題就已經告訴你了。dual 是「兩面的、雙重的」。', 'The heading already tells you. "Dual" means having two sides.'] },
+        { q: ['哪一個實驗結果，和早期的波動理論不合？', 'Which result did not fit the early wave theory?'], o: [['光變強，每個電子的能量沒有變大', 'Stronger light did not give each electron more energy'], ['光變強，電子的數目變多', 'Stronger light freed more electrons'], ['金屬會反射光', 'Metal reflects light'], ['光走直線', 'Light travels in straight lines']], a: 0, w: ['在第 8 頁上半部，作者用 1、2 兩點列出來。', 'The authors list it on the upper half of page 8, in points 1 and 2.'] }] },
+    close: [
+      { at: ['第 7 頁，Dual Nature of Light 那一段', 'Page 7, the paragraph under Dual Nature of Light'], q: ['作者用哪兩個東西來比喻光？英文各是哪一個字？', 'To which two things do the authors compare light? Find the two words.'], a: ['波 (wave) 和粒子 (particle)。', 'A wave and a particle.'], tip: ['兩個字都跟在 like 後面。「像什麼」就找 like。', 'Both follow the word "like". Look for it when something is compared.'] },
+      { at: ['第 7 頁，Concept of a photon 第一段', 'Page 7, first paragraph under Concept of a photon'], q: ['光子沒有哪兩樣東西？它帶著什麼？', 'Which two things does a photon not have? What does it carry?'], a: ['沒有質量 (mass)，也沒有電荷 (charge)。它帶著電磁能量。', 'It has no mass and no charge. It carries electromagnetic energy.'], tip: ['no 後面接名詞，就是「沒有」。', '"No" before a noun tells you what is missing.'] },
+      { at: ['第 7 頁，式 1-1', 'Page 7, Equation 1-1'], q: ['三個量裡，哪兩個是常數？λ 變長，E 變大還是變小？', 'Of the three quantities on the right, which two are constants? If λ grows, what happens to E?'], a: ['h 和 c 是常數。λ 在分母，所以 λ 變長，E 變小。紅光的光子能量比藍光小。', 'h and c are constants. λ is below the line, so a longer λ gives a smaller E. A red photon has less energy than a blue one.'], tip: ['看到公式，先問：什麼會變，什麼不會變。課本的 h 是 6.625，現在用 6.626 × 10⁻³⁴ J·s。', 'For any equation, first ask what changes and what does not. The book uses h = 6.625. The value used today is 6.626 × 10⁻³⁴ J·s.'] },
+      { at: ['第 8 頁，標了 1 和 2 的兩點', 'Page 8, the points numbered 1 and 2'], q: ['作者列了兩件波動理論解釋不了的事。用中文各說一句。', 'The authors list two things wave theory could not explain. Say each in your own words.'], a: ['一，光再強，打出來的每個電子，能量也不會比較大。二，電子的能量由波長決定，不是由波的振幅決定。', 'One: stronger light does not give each electron more energy. Two: the energy of an electron depends on the wavelength, not on the amplitude of the wave.'], tip: ['amplitude 是振幅，和光的強度有關。', 'Amplitude is the height of the wave. It goes with the strength of the light.'] },
+      { at: ['第 8 頁，圖 1-2 下面那一段', 'Page 8, the paragraph below Figure 1-2'], q: ['這一段先假設光是什麼？However 後面，實際看到的又是什麼？', 'What does this paragraph first suppose light to be? After "However", what was really seen?'], a: ['先假設光是連續的波，那麼弱光要照很久，電子才會出來。實際上，頻率高的弱光也馬上打出電子，所以光像粒子。', 'It supposes light is a continuous wave. Then dim light would need a long time to free an electron. In fact, dim light of high frequency freed electrons at once, so light acts like particles.'], tip: ['If 加 might 是「假如……可能會」，說的不是事實。However 是轉彎，重點通常在它後面。', '"If" with "might" describes something imagined. "However" marks a turn, and the main point usually follows it.'] },
+      { at: ['第 8 頁，最後一段', 'Page 8, the last paragraph'], q: ['光子的頻率低於門檻時，把光調亮有用嗎？作者用哪三個字說「不管多」？', 'Below the threshold, does brighter light help? Which three words mean "it makes no difference how"?'], a: ['沒有用。那三個字是 no matter how，後面接形容詞。', 'No, it does not. The words are "no matter how", followed by an adjective.'], tip: ['這個句型很好用，最後一步會請你寫一次。', 'This is a useful pattern. You will write it yourself in the last step.'] },
+      { at: ['第 9 頁，式 1-2', 'Page 9, Equation 1-2'], q: ['課本把 p 叫做金屬的 escape energy。我們在 1.3 學過，它更常用的名字是什麼？', 'The book calls p the escape energy of the metal. What is its more common name, from slice 1.3?'], a: ['功函數 (work function)。同一個東西，不同的書會用不同的名字。', 'The work function. Different books use different names for the same thing.'], tip: ['遇到新名字，先看它的定義，再想想是不是學過的東西。', 'When you meet a new name, read its definition and ask whether you already know it.'] }],
+    calc: [
+      { q: ['例題 1-1：先蓋住第 8 頁的解答。500 nm 的光子，能量是多少 eV？', 'Example 1-1: cover the solution on page 8. What is the energy of a 500 nm photon in eV?'], u: 'eV', lo: 2.44, hi: 2.52, a: ['E = 1240 ÷ 500 = 2.48 eV。課本算的是 3.97 × 10⁻¹⁹ J，除以 1.602 × 10⁻¹⁹ 也是 2.48 eV。', 'E = 1240 ÷ 500 = 2.48 eV. The book gives 3.97 × 10⁻¹⁹ J. Divide by 1.602 × 10⁻¹⁹ to get 2.48 eV as well.'] },
+      { q: ['例題 1-2：金的門檻波長是 0.259 μm。金的功函數是多少 eV？', 'Example 1-2: the threshold wavelength of gold is 0.259 μm. What is its work function in eV?'], u: 'eV', lo: 4.7, hi: 4.88, a: ['0.259 μm = 259 nm，1240 ÷ 259 = 4.79 eV。紅光的光子只有 1.9 eV 左右，所以打不出電子。', '0.259 μm = 259 nm, and 1240 ÷ 259 = 4.79 eV. A red photon has only about 1.9 eV, so it frees no electrons.'] }],
+    bug: { q: ['課本也會印錯。第 11 頁的 Example 1-3，有一個 10 的次方印錯了。找得到嗎？', 'Books have misprints too. In Example 1-3 on page 11 one power of ten is wrong. Can you find it?'], a: ['光速印成 10⁻⁸ m/s，應該是 10⁸ m/s。最後的答案是對的，所以只是印刷錯誤。讀原文的時候，也要自己算一次。', 'The speed of light is printed with 10⁻⁸ m/s. It should be 10⁸ m/s. The final answer is right, so it is only a misprint. Always check the numbers yourself.'] },
+    frames: ['When ultraviolet light hits a metal, …', 'If the wavelength is too long, …, no matter how … the light is.', 'This shows that light …'],
+    use: ['photon', 'electron', 'energy', 'wavelength', 'no matter how'],
+    sample: 'When ultraviolet light hits a metal, each photon gives its energy to one electron, and the electron can escape. If the wavelength is too long, no electrons come out, no matter how bright the light is. This shows that light can act like particles.'
+  }
+};
+(function () {
+'use strict';
+var K = window.COURSE, q = new URLSearchParams(location.search), N = +q.get('ch') || 1, R = window.READING[N] || window.READING[N = 1], CH = K.ch[N - 1], BOOK = 'https://spie.org/publications/fundamentals-of-photonics-modules';
+var store = { get: function (k, d) { try { var v = localStorage.getItem('eo.' + k); return v == null ? d : JSON.parse(v); } catch (e) { return d; } }, set: function (k, v) { try { localStorage.setItem('eo.' + k, JSON.stringify(v)); } catch (e) { /* private mode */ } } };
+var lang = q.get('lang') || store.get('lang', /^zh/i.test(navigator.language || 'zh') ? 'zh' : 'en'); if (lang !== 'en') lang = 'zh';
+var T = function (a, b) { return lang === 'zh' ? a : b; }, tx = function (p) { return p[lang === 'zh' ? 0 : 1]; }, D = Object.assign({ w: {}, g: -1, s: {}, o: {}, n: {}, t: '' }, store.get('rd' + N, {})), save = function () { store.set('rd' + N, D); };
+function el(t, a, kids) { var e = document.createElement(t); a = a || {}; Object.keys(a).forEach(function (k) { if (k === 'text') e.textContent = a[k]; else if (k === 'html') e.innerHTML = a[k]; else if (k.slice(0, 2) === 'on') e.addEventListener(k.slice(2), a[k]); else if (a[k] != null && a[k] !== false) e.setAttribute(k, a[k] === true ? '' : a[k]); }); (kids || []).forEach(function (k) { if (k) e.appendChild(typeof k === 'string' ? document.createTextNode(k) : k); }); return e; }
+var SY = window.speechSynthesis, voice = null;
+function pick() { if (!SY) return; var v = SY.getVoices().filter(function (x) { return /^en([-_]|$)/i.test(x.lang); }); voice = v.filter(function (x) { return /US/i.test(x.lang) && x.localService; })[0] || v.filter(function (x) { return /US/i.test(x.lang); })[0] || v[0] || null; document.documentElement.classList.toggle('mute', !voice); }
+pick(); if (SY && SY.addEventListener) SY.addEventListener('voiceschanged', pick);
+function say(t) { if (!SY || !voice) return; SY.cancel(); var u = new SpeechSynthesisUtterance(t); u.voice = voice; u.lang = voice.lang; u.rate = .9; SY.speak(u); }
+var SPK = '<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 9.5v5h3.5L12 18.5v-13L7.5 9.5z" fill="currentColor"/><path d="M15 9a4.2 4.2 0 0 1 0 6M17.6 6.5a8 8 0 0 1 0 11" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"/></svg>';
+var app = document.getElementById('app'), bar = el('header', { class: 'bar' }), main = el('main', { class: 'rp', id: 'main' }); app.append(bar, main);
+document.documentElement.style.setProperty('--acc', CH.c); document.documentElement.style.setProperty('--acck', CH.k);
+function setLang(l) { if (l === lang) return; lang = l; store.set('lang', l); var u = new URL(location.href); u.searchParams.set('lang', l); history.replaceState(null, '', u); draw(); }
+
+/* one question with choices; remembers the first answer */
+function ask(key, x, guess) {
+  var box = el('div', { class: 'mq' }); function paint() {
+    var v = guess ? D.g : D.s[key], has = v != null && v >= 0; box.replaceChildren.apply(box, [el('p', { class: 'q', text: tx(x.q) }), el('div', { class: 'op', role: 'group' }, x.o.map(function (o, i) { return el('button', { type: 'button', 'aria-pressed': String(v === i), class: has && !guess ? (i === x.a ? 'ok' : i === v ? 'no' : 'off') : '', disabled: has && !guess, text: tx(o), onclick: function () { if (guess) D.g = i; else D.s[key] = i; save(); paint(); } }); })), has && !guess ? el('p', { class: 'why', role: 'status' }, [el('b', { class: v === x.a ? 'good' : 'bad', text: v === x.a ? T('對。', 'Right. ') : T('再想想。', 'Not quite. ') }), tx(x.w)]) : null, has && guess ? el('p', { class: 'why', text: T('先記著，最後再回來看。', 'Keep it in mind. You will check it at the end.') }) : null].filter(Boolean));
+  } paint(); return box;
+}
+/* an answer that opens on request */
+function open(key, a, tip) { var d = el('details', { class: 'rv', open: !!D.o[key] }, [el('summary', { text: T('看答案', 'Show the answer') }), el('p', { text: a })]); d.addEventListener('toggle', function () { D.o[key] = d.open ? 1 : 0; save(); }); return el('div', {}, [tip ? el('p', { class: 'tip' }, [el('b', { text: T('讀法：', 'Reading tip: ') }), tip]) : null, d]); }
+function num(s) { s = String(s).replace(/[\uff01-\uff5e]/g, function (c) { return String.fromCharCode(c.charCodeAt(0) - 65248); }).replace(/,/g, '').trim(); return s === '' ? NaN : Number(s); }
+function calc(i, x) {
+  var out = el('p', { class: 'why', role: 'status' }), inp = el('input', { type: 'text', inputmode: 'decimal', id: 'n' + i, value: D.n[i] || '', autocomplete: 'off', onkeydown: function (e) { if (e.key === 'Enter') go(); } });
+  function go() { D.n[i] = inp.value; save(); var v = num(inp.value); if (isNaN(v)) { out.replaceChildren(T('請填一個數字。', 'Please type a number.')); return; } var ok = v >= x.lo && v <= x.hi; out.replaceChildren(el('b', { class: ok ? 'good' : 'bad', text: ok ? T('對。', 'Right. ') : T('不對，檢查單位再算一次。', 'Not yet. Check the units and try again.') }), ok ? tx(x.a) : ''); }
+  var b = el('div', { class: 'nq' }, [el('label', { for: 'n' + i, text: tx(x.q) }), el('div', { class: 'in' }, [inp, el('span', { text: x.u }), el('button', { type: 'button', class: 'sec', text: T('檢查', 'Check'), onclick: go })]), out]); if (D.n[i]) go(); return b;
+}
+function write() {
+  var use = el('p', { class: 'use' }), ta = el('textarea', { rows: 5, 'aria-label': T('用英文寫兩三句', 'Write two or three sentences in English'), lang: 'en', spellcheck: 'true', oninput: function () { D.t = ta.value; save(); paint(); } }); ta.value = D.t;
+  function paint() { var t = ta.value.toLowerCase(), n = (ta.value.match(/[A-Za-z]+/g) || []).length; use.replaceChildren.apply(use, [T('用到的字：', 'Words used: ')].concat(R.use.map(function (w) { var on = t.indexOf(w) >= 0; return el('span', { class: on ? 'on' : '', lang: 'en', text: (on ? '✓ ' : '') + w }); }), [el('span', { class: 'ct', text: n + T(' 個字', ' words') })])); }
+  paint(); return el('div', {}, [el('ul', { class: 'pat' }, R.frames.map(function (f) { return el('li', { lang: 'en', text: f }); })), ta, use]);
+}
+function part(n, t, m, kids) { return el('section', {}, [el('h2', {}, [el('b', { text: String(n) }), el('span', { text: t }), el('small', { text: m + T(' 分鐘', ' min') })])].concat(kids)); }
+
+function draw() {
+  document.title = tx(R.t) + ' | ' + tx(K.title); document.documentElement.lang = lang === 'zh' ? 'zh-Hant-TW' : 'en';
+  bar.replaceChildren(el('a', { class: 'home', href: '../?lang=' + lang, text: tx(K.title) }), el('a', { class: 'chn', style: 'display:flex;align-items:center;text-decoration:none', href: '../' + CH.d + '/?lang=' + lang, text: T('第 ' + N + ' 章', 'Chapter ' + N) }),
+    el('div', { class: 'tools' }, [el('div', { class: 'lang', role: 'group', 'aria-label': '語言 Language' }, [el('button', { 'aria-pressed': String(lang === 'zh'), lang: 'zh-Hant', text: '中文', onclick: function () { setLang('zh'); } }), el('button', { 'aria-pressed': String(lang === 'en'), lang: 'en', text: 'EN', onclick: function () { setLang('en'); } })])]));
+  var chk = el('div', { class: 'rc' });
+  function result() { if (D.g < 0) { chk.replaceChildren(el('p', {}, [T('你還沒猜。回到第 1 步選一個。', 'You have not guessed yet. Go back to step 1 and choose.')])); return; } chk.replaceChildren(el('p', {}, [el('b', { class: D.g === R.guess.a ? 'good' : 'bad', text: T('你一開始猜「', 'You guessed "') + tx(R.guess.o[D.g]) + T('」。', '". ') }), tx(R.guess.w)])); }
+  main.replaceChildren(
+    el('h1', { text: tx(R.t) }), el('p', { class: 'facts' }, [el('b', { text: tx(R.pg) }), T('。大約 ', '. About ') + R.min + T(' 分鐘。', ' minutes.')]), el('p', { class: 'lead', text: tx(R.lead) }),
+    el('p', { class: 'bk' }, [el('a', { class: 'pri', href: BOOK, target: '_blank', rel: 'noopener', text: T('打開課本（SPIE 免費下載）', 'Open the textbook (free from SPIE)') }), el('span', { text: 'Fundamentals of Photonics, Module 1.1' })]),
+    part(1, T('讀之前', 'Before you read'), 5, [
+      el('p', { text: T('先認識這 10 個字。看英文想中文，點一下對答案。', 'Meet these ten words. Think of the meaning, then tap to see the Chinese.') }),
+      el('ul', { class: 'wd' }, R.words.map(function (w, i) { var li = el('li', { class: D.w[i] ? 'open' : '' }); li.append(el('button', { type: 'button', class: 'w', onclick: function () { D.w[i] = D.w[i] ? 0 : 1; save(); li.classList.toggle('open', !!D.w[i]); } }, [el('b', { lang: 'en', text: w[0] }), el('span', { lang: 'zh-Hant', text: w[1] })]), el('button', { type: 'button', class: 'spk', title: T('聽發音', 'Listen'), 'aria-label': T('聽發音：', 'Listen: ') + w[0], html: SPK, onclick: function () { say(w[0]); } })); return li; })),
+      ask('g', R.guess, true)]),
+    part(2, T('第一次讀：抓大意', 'First reading: get the idea'), 10, [el('p', { text: tx(R.gist.how) })].concat(R.gist.qs.map(function (x, i) { return ask('a' + i, x); }))),
+    part(3, T('第二次讀：一段一段', 'Second reading: paragraph by paragraph'), 10, [el('p', { text: T('這次慢慢讀。每一段只找一件事，先自己回答，再看答案。', 'Now read slowly. Look for one thing in each paragraph. Answer first, then open the answer.') }), el('ol', { class: 'cl' }, R.close.map(function (x, i) { return el('li', {}, [el('h3', { text: tx(x.at) }), el('p', { class: 'q', text: tx(x.q) }), open('c' + i, tx(x.a), tx(x.tip))]); }))]),
+    part(4, T('算一次、找錯', 'Work it out, find the misprint'), 5, R.calc.map(function (x, i) { return calc(i, x); }).concat([el('div', { class: 'nq' }, [el('p', { class: 'q', text: tx(R.bug.q) }), open('b', tx(R.bug.a))])])),
+    part(5, T('用英文說出來', 'Say it in English'), 5, [el('p', { text: T('用英文寫兩三句話，說明光電效應。下面的句型可以直接用。寫的內容只存在這台裝置，不計分。', 'Explain the photoelectric effect in two or three sentences. You may use these patterns. What you write stays on this device and is not graded.') }), write(),
+      el('details', { class: 'rv' }, [el('summary', { text: T('看一個例子', 'See one example') }), el('p', { lang: 'en', text: R.sample })]),
+      el('h3', { class: 'bkg', text: T('回頭看你的猜測', 'Look back at your guess') }), chk, el('button', { type: 'button', class: 'sec', text: T('我猜對了嗎？', 'Was my guess right?'), onclick: result })]),
+    el('p', { class: 'nx2' }, [el('a', { class: 'pri', href: '../terms/?ch=' + N + '&lang=' + lang, text: T('考自己第 ' + N + ' 章的名詞', 'Test yourself on the terms of Chapter ' + N) }), el('a', { class: 'sec', href: '../' + CH.d + '/?lang=' + lang, text: T('回到第 ' + N + ' 章', 'Back to Chapter ' + N) })]));
+}
+draw(); window.EOREAD = { D: D };
+})();

@@ -72,7 +72,7 @@ function btn(icon, label, f, on, c, txt) { return el('button', { class: 'ib ' + 
 function buildCover() {
   var last = store.get('at' + L.n, null), li = last ? SL.findIndex(function (s) { return s.id === last; }) : -1, done = SL.filter(function (s) { return prog[s.id] && prog[s.id].s >= s.steps.length; }).length;
   var total = SL.reduce(function (a, s) { return a + s.m; }, 0), pv = K.ch[L.n - 2], nx = K.ch[L.n];
-  cover.replaceChildren(
+  cover.replaceChildren.apply(cover, [
     el('section', { class: 'head' }, [
       el('div', { class: 'ttl' }, [el('h1', { html: '<span>' + T('第 ' + L.n + ' 章', 'Chapter ' + L.n) + '</span>' + tx(CH.t) }), el('p', { class: 'lead', html: tx(L.lead) })]),
       el('div', { class: 'acts' }, [
@@ -89,6 +89,12 @@ function buildCover() {
         var p = prog[s.id], full = p && p.s >= s.steps.length;
         return el('li', {}, [el('button', { onclick: function () { open(i, 0); }, html: '<b>' + s.id + '</b><span class="nm">' + tx(s.t) + '</span><span class="mt">' + s.m + T(' 分', ' min') + '</span><span class="ck">' + (full ? (p.q === 1 ? T('看完，答對', 'done, correct') : T('看完', 'done')) : p ? T('看了一部分', 'started') : '') + '</span>' })]);
       }))]),
+    el('section', { class: 'kt' }, [
+      el('h2', { text: T('一定要記的名詞', 'Terms you must know') }),
+      el('p', { class: 'note', text: T('原文書和論文都用英文名詞，所以中文和英文要一起記。', 'Textbooks and papers use the English terms. Learn them together with the Chinese used in Taiwan.') }),
+      el('dl', {}, (window.TERMS || []).filter(function (x) { return x[5] && x[4].split('.')[0] === String(L.n); }).map(function (x) { return el('div', {}, [el('dt', { lang: 'en', text: x[0] }), el('dd', { lang: 'zh-Hant', text: x[1] })]); })),
+      el('a', { class: 'sec', href: '../terms/?ch=' + L.n + '&lang=' + lang, text: T('這一章全部的名詞：意思、發音、考自己', 'All terms of this chapter: meanings, sound and self-test') })]),
+    CH.read ? el('section', { class: 'kt' }, [el('h2', { text: tx(CH.read[0]) }), el('p', { class: 'note', text: tx(CH.read[1]) }), el('a', { class: 'sec', href: '../reading/?ch=' + L.n + '&lang=' + lang, text: T('開始讀原文', 'Start reading') })]) : null,
     el('section', { class: 'sum', id: 'sum' }, [
       el('h2', { text: T('這一章的公式', 'Formulas in this chapter') }),
       el('div', { class: 'fx' }, L.sum.map(function (f) { return el('div', {}, [el('div', { class: 'eq', html: tex(f[0]) }), el('p', { html: f[1] && lang === 'zh' ? f[1] : f[2] })]); })),
@@ -100,7 +106,7 @@ function buildCover() {
       el('a', { class: 'pri', href: '../homework/?hw=' + L.n + '&lang=' + lang, text: T('第 ' + L.n + ' 章作業', 'Chapter ' + L.n + ' homework') }),
       pv ? el('a', { class: 'sec', href: '../' + pv.d + '/?lang=' + lang, text: T('上一章：', 'Previous: ') + tx(pv.t) }) : null,
       nx ? el('a', { class: 'sec', href: '../' + nx.d + '/?lang=' + lang, text: T('下一章：', 'Next: ') + tx(nx.t) }) : null,
-      el('p', { class: 'note', html: T('鍵盤：← → 或簡報筆換步驟，空白鍵播放講解，M 聲音，C 字幕，L 語言，F 全螢幕，B 黑畫面。', 'Keys: ← → or a clicker to step, Space to play narration, M sound, C captions, L language, F full screen, B blank screen.') })]));
+      el('p', { class: 'note', html: T('鍵盤：← → 或簡報筆換步驟，空白鍵播放講解，M 聲音，C 字幕，L 語言，F 全螢幕，B 黑畫面。', 'Keys: ← → or a clicker to step, Space to play narration, M sound, C captions, L language, F full screen, B blank screen.') })])].filter(Boolean));
 }
 
 /* ---------- player ---------- */
@@ -144,7 +150,7 @@ function buildSide(fresh) {
   side.replaceChildren(
     el('h2', { class: 'st', html: '<b>' + s.id + '</b> ' + tx(s.t) }),
     el('ol', { class: 'steps', 'aria-live': 'polite' }, s.steps.map(function (x, j) { return el('li', {}, [el('button', { onclick: function () { if (j !== st) { st = j; aim(st); mark(); buildBar(); syncSteps(); buildNav(); talk(); } }, html: tx(x.x) + (x.eq ? '<span class="eq">' + tex(tx(x.eq)) + '</span>' : '') })]); })),
-    films(s.vid), ctl(s), ask(s));
+    films(s.vid), ctl(s), ask(s), words(s));
   syncSteps(); side.scrollTop = keep;
 }
 function syncSteps() {
@@ -153,6 +159,13 @@ function syncSteps() {
   cv.setAttribute('aria-label', tx(SL[si].t) + (ask ? '' : T('。', '. ') + say1(SL[si].steps[st].n)));
   if (ask) { var bx = side.querySelector('.ask'); if (bx) { if (side.scrollHeight > side.clientHeight + 4) side.scrollTo({ top: Math.max(0, bx.offsetTop - 12), behavior: reduce ? 'auto' : 'smooth' }); else bx.scrollIntoView({ block: 'nearest', behavior: reduce ? 'auto' : 'smooth' }); } return; }
   var now = side.querySelector('.now'); if (now && side.scrollHeight > side.clientHeight + 4) { var top = now.offsetTop - 60; if (now.offsetTop + now.offsetHeight > side.scrollTop + side.clientHeight || top < side.scrollTop) side.scrollTo({ top: Math.max(0, top), behavior: reduce ? 'auto' : 'smooth' }); }
+}
+
+/* ---------- key terms: English with the Chinese used in Taiwan ---------- */
+function words(s) {
+  var w = (window.TERMS || []).filter(function (x) { return x[4] === s.id; }), k = 'tm' + (cls ? 'c' : 's'); if (!w.length) return null;
+  var d = el('details', { class: 'tm', open: store.get(k, !cls) }, [el('summary', { text: T('本段名詞', 'Key terms') }), el('dl', {}, w.map(function (x) { return el('div', { class: x[5] ? 'core' : null }, [el('dt', { lang: 'en', text: x[0] }), el('dd', { lang: 'zh-Hant', text: x[1] }), el('dd', { class: 'mn', text: T(x[6], x[7]) })]); })), el('a', { href: '../terms/?ch=' + L.n + '&lang=' + lang, text: T('聽發音、考自己', 'Listen and test yourself') })]);
+  d.addEventListener('toggle', function () { store.set(k, d.open); }); return d;
 }
 
 /* ---------- videos: load only after a click, in a window over the page ---------- */
