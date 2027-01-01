@@ -1,0 +1,346 @@
+<!DOCTYPE html>
+<html lang="zh-Hant-TW" data-lang="zh">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<title>教學動畫 Teaching Animations | CYC Group</title>
+<meta name="description" content="CYC Group（國立臺灣海洋大學）的中英雙語互動教材：XRD θ–2θ、織構係數、In-Plane XRD、JASCO V-670 薄膜光譜、Sb₂(S,Se)₃ 光陰極產氫、貝葉斯最佳化。Bilingual interactive lessons on thin-film characterization.">
+<meta name="theme-color" content="#ffffff">
+<meta property="og:type" content="website">
+<meta property="og:site_name" content="CYC Group">
+<meta property="og:title" content="CYC Group 教學動畫 / Teaching Animations">
+<meta property="og:description" content="XRD、薄膜光譜、光電化學產氫、貝葉斯最佳化。中英雙語，手機、平板、電腦都能看。">
+<meta property="og:url" content="https://cychen0111.github.io/CYCGROUP/">
+<meta property="og:image" content="https://cychen0111.github.io/CYCGROUP/assets/cover.jpg">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<link rel="icon" href="assets/cyc-group.png">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=IBM+Plex+Sans:wght@400;500;600;700&family=Noto+Sans+TC:wght@400;500;700&display=swap">
+<script>
+/* Language: ?lang=zh or ?lang=en wins, then #zh / #en, then the browser's own language. */
+(function () {
+  var q = /[?&]lang=(zh|en)\b/.exec(location.search), h = /^#(zh|en)$/.exec(location.hash);
+  var l = q ? q[1] : h ? h[1] : /^zh/i.test(navigator.language || 'zh') ? 'zh' : 'en', d = document.documentElement;
+  d.dataset.lang = l; d.lang = l === 'zh' ? 'zh-Hant-TW' : 'en';
+})();
+</script>
+<style>
+:root{
+  --navy:#003874;--ink:#0d2746;--slate:#4d6178;--teal:#00757f;--rule:#dbe4ec;--line:#a9bac9;--stage:#0c2340;
+  --ui:"IBM Plex Sans","Noto Sans TC","PingFang TC","Microsoft JhengHei",system-ui,sans-serif;
+}
+*{box-sizing:border-box}
+html{scroll-behavior:smooth;-webkit-text-size-adjust:100%}
+body{margin:0;background:#fff;color:var(--ink);font:400 17px/1.7 var(--ui);overflow-wrap:break-word}
+h1,h2,h3,p,ul{margin:0;padding:0}
+img{display:block;max-width:100%;height:auto}
+a{color:var(--navy);text-underline-offset:.2em}
+:focus-visible{outline:3px solid #2b8cff;outline-offset:3px;border-radius:4px}
+[data-lang=zh] .en,[data-lang=en] .zh{display:none!important}
+.wrap{max-width:1216px;margin-inline:auto;padding-inline:max(20px,env(safe-area-inset-left)) max(20px,env(safe-area-inset-right))}
+.skip{position:absolute;left:12px;top:-60px;background:var(--navy);color:#fff;padding:10px 16px;z-index:5}
+.skip:focus{top:12px}
+
+/* top bar */
+.top{display:flex;align-items:center;justify-content:space-between;gap:16px;padding-block:16px}
+.brand{display:flex;align-items:center;gap:14px;color:var(--ink);text-decoration:none;font-size:15px;line-height:1.45;font-weight:500}
+.brand img{width:68px;height:68px;flex:none}
+.brand:hover span{text-decoration:underline}
+.dept{display:block}
+.lang{display:flex;flex:none;border:1px solid var(--line);border-radius:6px;overflow:hidden}
+.lang button{min-height:44px;padding:0 16px;border:0;background:#fff;color:var(--ink);font:500 15px/1 var(--ui);cursor:pointer}
+.lang button[aria-pressed=true]{background:var(--navy);color:#fff}
+.lang button:focus-visible{outline-offset:-4px;outline-color:#7cc4ff}
+
+/* opening: the page name, then the questions the lessons answer */
+.open{display:grid;gap:20px;padding-block:20px 52px}
+.open h1{font-size:clamp(40px,6vw,62px);line-height:1.14;font-weight:700;letter-spacing:-.01em;color:var(--navy)}
+.open .lead{max-width:32em;font-size:18px;text-wrap:pretty}
+.open .fine{margin-top:8px;max-width:36em;font-size:15px;color:var(--slate)}
+.ask{background:var(--stage);color:#fff;border-radius:6px;padding:24px 28px 14px;margin-top:12px}
+.ask h2{font-size:16px;line-height:1.5;font-weight:500;color:#a9c7e6}
+.ask ul{list-style:none;margin-top:8px}
+.ask li+li{border-top:1px solid rgba(255,255,255,.16)}
+.ask a{display:block;padding:13px 0;color:#fff;font-size:19px;line-height:1.5;font-weight:500;text-decoration:none}
+.ask a:hover{text-decoration:underline;text-decoration-thickness:2px}
+.ask a:focus-visible{outline-color:#7cc4ff}
+
+/* lessons, grouped by technique */
+.topic{border-top:1px solid var(--rule);padding-block:36px 52px}
+.topic>h2{font-size:22px;line-height:1.4;font-weight:700;color:var(--teal)}
+.set{display:grid;gap:60px;margin-top:22px}
+.lesson{display:grid;gap:20px;scroll-margin-top:28px}
+.still{display:block;border-radius:6px;overflow:hidden;box-shadow:0 0 0 1px var(--rule);align-self:start;aspect-ratio:8/5}
+.still img{width:100%;height:100%;object-fit:cover}
+.still:hover{box-shadow:0 0 0 3px var(--teal)}
+.lesson:target .still{box-shadow:0 0 0 4px var(--teal)}
+.lesson h3{font-size:clamp(21px,2.3vw,26px);line-height:1.42;font-weight:700}
+.lesson h3 .en{text-wrap:balance;display:block}
+.k{display:inline-block}
+.nb{white-space:nowrap}
+.lesson .what{margin-top:10px;max-width:37em;text-wrap:pretty}
+.lesson .has{margin-top:8px;font-size:15px;color:var(--slate)}
+.go{display:flex;flex-wrap:wrap;gap:10px;margin-top:18px}
+.go a{display:inline-flex;align-items:center;gap:9px;min-height:48px;padding:6px 18px;border:1px solid var(--line);border-radius:6px;background:#fff;color:var(--navy);font-weight:600;line-height:1.3;text-decoration:none}
+.go a small{font-size:14px;font-weight:400}
+.go a:hover{border-color:var(--navy);text-decoration:underline}
+.go svg{width:12px;height:13px;flex:none;fill:currentColor}
+[data-lang=zh] .go a[hreflang^=zh],[data-lang=en] .go a[hreflang=en]{background:var(--navy);border-color:var(--navy);color:#fff}
+
+footer>div{border-top:1px solid var(--rule);padding-block:28px 44px;font-size:15px;color:var(--slate)}
+footer p+p{margin-top:4px}
+
+@media (max-width:559px){
+  .go{display:grid;grid-template-columns:1fr 1fr}
+  .go a{display:grid;grid-template-columns:auto auto;justify-content:center;align-content:center;column-gap:9px;row-gap:1px;padding:9px 8px}
+  .go a small{grid-column:2}
+  .go a:not(:has(small)){grid-template-columns:auto}
+  .ask{margin-inline:-20px;border-radius:0;padding-inline:20px}
+  .ask a{font-size:18px}
+}
+@media (max-width:519px){.dept{display:none}}
+@media (max-width:399px){.brand{font-size:13px;gap:10px}.brand img{width:56px;height:56px}.lang button{padding:0 11px;font-size:14px}}
+@media (min-width:760px){
+  .wrap{padding-inline:32px}
+  .lesson{grid-template-columns:minmax(0,5fr) minmax(0,6fr);gap:32px}
+}
+@media (min-width:900px){
+  .open{grid-template-columns:minmax(0,1fr) minmax(0,1fr);column-gap:56px;row-gap:32px;align-items:end;padding-block:36px 64px}
+  .ask{grid-column:1/-1;margin-top:0;padding:28px 32px 18px}
+  .ask ul{display:grid;grid-auto-flow:column;grid-template-rows:repeat(4,auto);grid-template-columns:minmax(0,1fr) minmax(0,1fr);column-gap:56px}
+  .ask li{border-top:1px solid rgba(255,255,255,.16)}
+}
+@media (min-width:1100px){
+  .topic{display:grid;grid-template-columns:184px minmax(0,1fr);gap:40px;padding-block:44px 64px}
+  .topic>h2{position:sticky;top:28px;align-self:start}
+  .set{margin-top:0;gap:64px}
+  [data-lang=en] .open{grid-template-columns:max-content minmax(0,1fr)}
+}
+@media (prefers-reduced-motion:reduce){html{scroll-behavior:auto}}
+@media print{.lang,.skip{display:none}.ask{background:#fff;color:#000;border:1px solid #999}.ask a,.ask h2{color:#000}.lesson{break-inside:avoid}}
+</style>
+</head>
+<body>
+<a class="skip" href="#lessons"><span class="zh">跳到教材清單</span><span class="en">Skip to the lessons</span></a>
+
+<header class="top wrap">
+  <a class="brand" href="https://sites.google.com/view/cycgroup">
+    <img src="assets/cyc-group.png" width="220" height="220" alt="CYC Group">
+    <span class="zh">國立臺灣海洋大學<br>光電與材料科技學系</span>
+    <span class="en">National Taiwan Ocean University<span class="dept">Optoelectronics and Materials Technology</span></span>
+  </a>
+  <div class="lang" role="group" aria-label="語言 Language">
+    <button type="button" data-set="zh" lang="zh-Hant">中文</button>
+    <button type="button" data-set="en" lang="en">English</button>
+  </div>
+</header>
+
+<section class="open wrap">
+  <h1><span class="zh">教學動畫</span><span class="en">Teaching animations</span></h1>
+  <div class="intro">
+    <p class="lead zh">CYC Group 給學生的互動教材。每套都有中文版和英文版，用手機、平板或電腦的瀏覽器就能開。</p>
+    <p class="lead en">Interactive lessons from the CYC Group for students. Each one comes in Chinese and English and opens in the browser on a phone, tablet or computer.</p>
+    <p class="fine zh">有語音的教材，每套要下載約 5 到 12&nbsp;MB。用手機看，建議先連 <span class="nb">Wi-Fi</span>。</p>
+    <p class="fine en">Each narrated lesson downloads about 5 to 12&nbsp;MB, so <span class="nb">Wi-Fi</span> is best on a phone.</p>
+  </div>
+  <nav class="ask" aria-labelledby="ask">
+    <h2 id="ask"><span class="zh">從問題找教材</span><span class="en">Find a lesson by question</span></h2>
+    <ul>
+      <li><a href="#xrd-theta-2theta"><span class="zh">θ–2θ 掃描量得到哪些晶面？</span><span class="en">Which crystal planes does a θ–2θ scan detect?</span></a></li>
+      <li><a href="#xrd-tc"><span class="zh">怎麼從圖譜看出薄膜偏好哪個方向？</span><span class="en">How does a pattern show the orientation a film prefers?</span></a></li>
+      <li><a href="#in-plane-xrd"><span class="zh">薄膜只有一層，XRD 還量得到嗎？</span><span class="en">Can XRD still measure a film one layer thick?</span></a></li>
+      <li><a href="#jasco-v670"><span class="zh">薄膜反射、穿透、吸收了多少光？</span><span class="en">How much light does a film reflect, transmit and absorb?</span></a></li>
+      <li><a href="#sbsse-pec"><span class="zh">怎麼用 Sb₂(S,Se)₃ 薄膜和陽光產氫？</span><span class="en">How can Sb₂(S,Se)₃ and sunlight make hydrogen?</span></a></li>
+      <li><a href="#bayesian-optimization"><span class="zh">只能做 12 片，下一片該試哪個條件？</span><span class="en">With only 12 films, which condition comes next?</span></a></li>
+      <li><a href="#ws2"><span class="zh">一萬組條件，怎樣讓單層 WS₂ 更亮？</span><span class="en">How can we grow brighter WS₂?</span></a></li>
+    </ul>
+  </nav>
+</section>
+
+<!--
+  新增一套教材 / To add a lesson:
+  1. 把教材放進新資料夾，例如 my-lesson/index.html。
+  2. 放兩張 960×600 的預覽圖：assets/lessons/my-lesson-zh.jpg 和 my-lesson-en.jpg。
+  3. 複製下面任一個 <article class="lesson"> 區塊，改 id、標題、說明和連結。
+  4. 在上面「從問題找教材」加一行，href 用同一個 id。
+-->
+<main id="lessons" class="wrap">
+
+<section class="topic" aria-labelledby="t-xrd">
+  <h2 id="t-xrd"><span class="zh">X 光繞射</span><span class="en">X-ray diffraction</span></h2>
+  <div class="set">
+
+    <article class="lesson" id="xrd-theta-2theta">
+      <a class="still zh" href="xrd-theta-2theta/#intro"><img loading="lazy" width="960" height="600" src="assets/lessons/xrd-theta-2theta-zh.jpg" alt="動畫畫面：X 光管和偵測器同步轉動，各與樣品表面夾 θ 角"></a>
+      <a class="still en" href="xrd-theta-2theta/#en-intro"><img loading="lazy" width="960" height="600" src="assets/lessons/xrd-theta-2theta-en.jpg" alt="Frame from the lesson: the X-ray tube and detector turn together, each at angle θ to the sample surface"></a>
+      <div>
+        <h3><span class="zh">XRD θ–2θ 掃描互動動畫</span><span class="en">The XRD θ–2θ Scan: Interactive Animation</span></h3>
+        <p class="what zh">從布拉格定律和繞射儀的幾何講起，說明為什麼 θ–2θ 只量得到平行於表面的晶面，再比較 ZnO 粉末、多晶薄膜和磊晶薄膜的圖譜。</p>
+        <p class="what en">Starts from Bragg’s law and the diffractometer geometry, explains why a θ–2θ scan only detects planes parallel to the surface, then compares the patterns of ZnO powder, a polycrystalline film and an epitaxial film.</p>
+        <p class="has zh">共 13 段，附互動實驗室、小測驗和使用手冊。</p>
+        <p class="has en">13 parts, with an interactive lab, a quiz and a user manual.</p>
+        <p class="go">
+          <a hreflang="zh-Hant" lang="zh-Hant" href="xrd-theta-2theta/#intro"><svg viewBox="0 0 12 13" aria-hidden="true"><path d="M0 0l12 6.5L0 13z"/></svg>中文<small>約 8 分鐘</small></a>
+          <a hreflang="en" lang="en" href="xrd-theta-2theta/#en-intro"><svg viewBox="0 0 12 13" aria-hidden="true"><path d="M0 0l12 6.5L0 13z"/></svg>English<small>about 7 min</small></a>
+        </p>
+      </div>
+    </article>
+
+    <article class="lesson" id="xrd-tc">
+      <a class="still zh" href="xrd-tc/#zh-intro"><img loading="lazy" width="960" height="600" src="assets/lessons/xrd-tc-zh.jpg" alt="動畫畫面：同一種材料的三種薄膜，以及各自的織構係數長條圖"></a>
+      <a class="still en" href="xrd-tc/"><img loading="lazy" width="960" height="600" src="assets/lessons/xrd-tc-en.jpg" alt="Frame from the lesson: three films of the same material and a bar chart of their texture coefficients"></a>
+      <div>
+        <h3><span class="zh">從圖譜算出織構係數 TC</span><span class="en">From an XRD Pattern to the Texture Coefficient (TC)</span></h3>
+        <p class="what zh">以 Sb₂Se₃ 薄膜為例：扣背景、取淨峰面積、除以參考強度，算出 TC。也比較三種算法，並說明薄膜的強度修正和常見錯誤。</p>
+        <p class="what en">Uses Sb₂Se₃ films as the example: subtract the background, take the net peak areas, divide by the reference intensities and calculate the TC. Also compares three ways to do it and covers the thin-film intensity correction and common mistakes.</p>
+        <p class="has zh">共 15 段，附互動實驗室、小測驗和使用手冊。</p>
+        <p class="has en">15 parts, with an interactive lab, a quiz and a user manual.</p>
+        <p class="go">
+          <a hreflang="zh-Hant" lang="zh-Hant" href="xrd-tc/#zh-intro"><svg viewBox="0 0 12 13" aria-hidden="true"><path d="M0 0l12 6.5L0 13z"/></svg>中文<small>約 10 分鐘</small></a>
+          <a hreflang="en" lang="en" href="xrd-tc/"><svg viewBox="0 0 12 13" aria-hidden="true"><path d="M0 0l12 6.5L0 13z"/></svg>English<small>about 9 min</small></a>
+        </p>
+      </div>
+    </article>
+
+    <article class="lesson" id="in-plane-xrd">
+      <a class="still zh" href="in-plane-xrd/#intro"><img loading="lazy" width="960" height="600" src="assets/lessons/in-plane-xrd-zh.jpg" alt="動畫畫面：俯視圖，入射光與繞射光都貼著樣品表面，偵測器在面內轉動"></a>
+      <a class="still en" href="in-plane-xrd/#en-intro"><img loading="lazy" width="960" height="600" src="assets/lessons/in-plane-xrd-en.jpg" alt="Frame from the lesson: top view with both beams skimming the sample surface and the detector moving in the plane"></a>
+      <div>
+        <h3><span class="zh"><span class="k">In-Plane XRD 互動動畫：</span><span class="k">二維材料與超薄膜</span></span><span class="en">In-Plane XRD Interactive Animation: 2D Materials and Ultrathin Films</span></h3>
+        <p class="what zh">單層 MoS₂ 用 θ–2θ 掃描，幾乎只看得到基板。這套動畫說明掠角入射、穿透深度和倒晶格棒，以及怎麼從 In-Plane 圖譜讀出面內的晶格常數、應變和晶域大小。</p>
+        <p class="what en">A θ–2θ scan of monolayer MoS₂ shows almost nothing but the substrate. This lesson explains grazing incidence, penetration depth and reciprocal-space rods, and how to read the <span class="nb">in-plane</span> lattice constant, strain and domain size from an <span class="nb">in-plane</span> pattern.</p>
+        <p class="has zh">共 13 段，附互動實驗室、小測驗和使用手冊。</p>
+        <p class="has en">13 parts, with an interactive lab, a quiz and a user manual.</p>
+        <p class="go">
+          <a hreflang="zh-Hant" lang="zh-Hant" href="in-plane-xrd/#intro"><svg viewBox="0 0 12 13" aria-hidden="true"><path d="M0 0l12 6.5L0 13z"/></svg>中文<small>約 8 分鐘</small></a>
+          <a hreflang="en" lang="en" href="in-plane-xrd/#en-intro"><svg viewBox="0 0 12 13" aria-hidden="true"><path d="M0 0l12 6.5L0 13z"/></svg>English<small>about 7 min</small></a>
+        </p>
+      </div>
+    </article>
+
+  </div>
+</section>
+
+<section class="topic" aria-labelledby="t-opt">
+  <h2 id="t-opt"><span class="zh">薄膜光譜</span><span class="en">Thin-film spectroscopy</span></h2>
+  <div class="set">
+
+    <article class="lesson" id="jasco-v670">
+      <a class="still zh" href="jasco-v670/#intro"><img loading="lazy" width="960" height="600" src="assets/lessons/jasco-v670-zh.jpg" alt="動畫畫面：積分球剖面，光從穿透口進入，在白色球壁上多次反射"></a>
+      <a class="still en" href="jasco-v670/#en-intro"><img loading="lazy" width="960" height="600" src="assets/lessons/jasco-v670-en.jpg" alt="Frame from the lesson: cutaway of the integrating sphere, with light entering the transmittance port and scattering off the white wall"></a>
+      <div>
+        <h3><span class="zh"><span class="k">JASCO V-670</span> <span class="k">薄膜光譜量測</span><span class="k">互動教學：</span><span class="k">穿透、反射、</span><span class="k">吸收與積分球</span></span><span class="en">JASCO V-670 Thin-Film Spectroscopy: An Interactive Guide to Transmittance, Reflectance, Absorptance and the Integrating Sphere</span></h3>
+        <p class="what zh">照實驗室 SOP 走一遍：開機暖機、做基線、直接量穿透，再換上積分球量全穿透、霧度和全反射，最後算吸收率與能隙。</p>
+        <p class="what en">Follows the lab SOP: warm up, record the baseline and measure direct transmittance, then fit the integrating sphere for total transmittance, haze and total reflectance, and finish with absorptance and the band gap.</p>
+        <p class="has zh">共 16 段，附互動實驗室、小測驗、使用手冊和原廠資源連結。</p>
+        <p class="has en">16 parts, with an interactive lab, a quiz, a user manual and links to the manufacturer’s resources.</p>
+        <p class="go">
+          <a hreflang="zh-Hant" lang="zh-Hant" href="jasco-v670/#intro"><svg viewBox="0 0 12 13" aria-hidden="true"><path d="M0 0l12 6.5L0 13z"/></svg>中文<small>約 13 分鐘</small></a>
+          <a hreflang="en" lang="en" href="jasco-v670/#en-intro"><svg viewBox="0 0 12 13" aria-hidden="true"><path d="M0 0l12 6.5L0 13z"/></svg>English<small>about 12 min</small></a>
+        </p>
+      </div>
+    </article>
+
+  </div>
+</section>
+
+<section class="topic" aria-labelledby="t-pec">
+  <h2 id="t-pec"><span class="zh">光電化學產氫</span><span class="en">Solar hydrogen</span></h2>
+  <div class="set">
+
+    <article class="lesson" id="sbsse-pec">
+      <a class="still zh" href="sbsse-pec/#intro"><img loading="lazy" width="960" height="600" src="assets/lessons/sbsse-pec-zh.jpg" alt="動畫畫面：陽光照在水中的光陰極上產生氫氣，對電極產生氧氣"></a>
+      <a class="still en" href="sbsse-pec/#en-intro"><img loading="lazy" width="960" height="600" src="assets/lessons/sbsse-pec-en.jpg" alt="Frame from the lesson: sunlight on a photocathode in water makes hydrogen while the counter electrode makes oxygen"></a>
+      <div>
+        <h3><span class="zh"><span class="k">Sb₂(S,Se)₃ 光陰極產氫</span><span class="k">互動教學：</span><span class="k">薄膜製程與</span><span class="k">光電化學量測</span></span><span class="en">Solar Hydrogen with Sb₂(S,Se)₃ Photocathodes: An Interactive Guide to Film Growth and PEC Measurement</span></h3>
+        <p class="what zh">從能帶和材料講到水熱沉積、CdS／TiO₂／Pt 各層製程，再到三電極裝置、電位換算、LSV、IPCE 和法拉第效率。</p>
+        <p class="what en">Goes from energy bands and the material to hydrothermal growth and the CdS/TiO₂/Pt layers, then to the three-electrode cell, potential conversion, LSV, IPCE and Faradaic efficiency.</p>
+        <p class="has zh">共 20 段，附互動實驗室、小測驗、使用手冊和參考文獻連結。</p>
+        <p class="has en">20 parts, with an interactive lab, a quiz, a user manual and links to the references.</p>
+        <p class="go">
+          <a hreflang="zh-Hant" lang="zh-Hant" href="sbsse-pec/#intro"><svg viewBox="0 0 12 13" aria-hidden="true"><path d="M0 0l12 6.5L0 13z"/></svg>中文<small>約 21 分鐘</small></a>
+          <a hreflang="en" lang="en" href="sbsse-pec/#en-intro"><svg viewBox="0 0 12 13" aria-hidden="true"><path d="M0 0l12 6.5L0 13z"/></svg>English<small>about 21 min</small></a>
+        </p>
+      </div>
+    </article>
+
+  </div>
+</section>
+
+<section class="topic" aria-labelledby="t-bo">
+  <h2 id="t-bo"><span class="zh">貝葉斯最佳化</span><span class="en">Bayesian optimization</span></h2>
+  <div class="set">
+
+    <article class="lesson" id="bayesian-optimization">
+      <a class="still zh" href="bayesian-optimization/#start"><img loading="lazy" width="960" height="600" src="assets/lessons/bayesian-optimization-zh.jpg" alt="網站畫面：高斯過程的預測曲線與色帶，下方是 EI 和 UCB 兩種選點指標"></a>
+      <a class="still en" href="bayesian-optimization/#en-start"><img loading="lazy" width="960" height="600" src="assets/lessons/bayesian-optimization-en.jpg" alt="Screenshot: a Gaussian process prediction with its uncertainty band, and the EI and UCB scores below it"></a>
+      <div>
+        <h3><span class="zh">CYC Group BO 教學網站</span><span class="en">CYC Group Bayesian Optimization (BO) Site</span></h3>
+        <p class="what zh">用短片和互動實驗認識 BO：每量一片，高斯過程怎麼更新？EI 和 UCB 怎麼決定下一片？案例有 Sb₂Se₃ 的水熱成長與退火，以及 Co–Cu₂O 還原硝酸鹽產氨。</p>
+        <p class="what en">Short videos and interactive labs on BO: how the Gaussian process updates after each film, and how EI and UCB choose the next one. The cases are Sb₂Se₃ growth and annealing, and nitrate reduction to ammonia on Co–Cu₂O.</p>
+        <p class="has zh">附入門講義 PDF 和學習檢核。影片是國語旁白，可開英文字幕。</p>
+        <p class="has en">Includes a PDF handout and a quiz. The videos are in Mandarin with English captions.</p>
+        <p class="go">
+          <a hreflang="zh-Hant" lang="zh-Hant" href="bayesian-optimization/#start">中文版</a>
+          <a hreflang="en" lang="en" href="bayesian-optimization/#en-start">English version</a>
+        </p>
+      </div>
+    </article>
+
+    <article class="lesson" id="ws2">
+      <a class="still zh" href="bayesian-optimization/#lab-ws2"><img loading="lazy" width="960" height="600" src="assets/lessons/ws2-zh.jpg" alt="網站畫面：不同氬氣流量和鎢源濃度下，模型預測的 PL 強度色塊圖"></a>
+      <a class="still en" href="bayesian-optimization/#en-lab-ws2"><img loading="lazy" width="960" height="600" src="assets/lessons/ws2-en.jpg" alt="Screenshot: a colour map of the predicted PL intensity against argon flow and tungsten concentration"></a>
+      <div>
+        <h3><span class="zh"><span class="k">一萬組條件，</span><span class="k">怎樣讓單層 WS₂ 更亮？</span></span><span class="en">How can we grow brighter WS₂?</span></h3>
+        <p class="what zh">先讀一篇用 BO 尋找 CVD 成長條件的論文，再自己選 10 片樣品，看五點平均的光致發光（PL）能衝到多高。</p>
+        <p class="what en">First read how a published study used BO to find CVD growth conditions. Then choose ten samples yourself and see how high the five-point mean photoluminescence (PL) can go.</p>
+        <p class="has zh">屬於 BO 教學網站的 WS₂ 單元，附三篇論文導讀。</p>
+        <p class="has en">This is the WS₂ unit of the BO site, with a guide to three papers.</p>
+        <p class="go">
+          <a hreflang="zh-Hant" lang="zh-Hant" href="bayesian-optimization/#lab-ws2">中文版</a>
+          <a hreflang="en" lang="en" href="bayesian-optimization/#en-lab-ws2">English version</a>
+        </p>
+      </div>
+    </article>
+
+  </div>
+</section>
+
+</main>
+
+<footer class="wrap"><div>
+  <p class="zh"><a href="https://sites.google.com/view/cycgroup">CYC Group 網站</a>　<a href="https://github.com/cychen0111/CYCGROUP">GitHub 原始檔</a></p>
+  <p class="en"><a href="https://sites.google.com/view/cycgroup">CYC Group website</a>　<a href="https://github.com/cychen0111/CYCGROUP">Source files on GitHub</a></p>
+  <p class="zh">教材旁白是合成語音。本頁更新於 2027 年 1 月 1 日。</p>
+  <p class="en">The lesson voices are synthetic. This page was updated on 1 January 2027.</p>
+</div></footer>
+
+<script>
+(function () {
+  var root = document.documentElement, buttons = document.querySelectorAll('.lang button');
+  var titles = { zh: '教學動畫 | CYC Group', en: 'Teaching Animations | CYC Group' };
+  function paint() {
+    var l = root.dataset.lang;
+    root.lang = l === 'zh' ? 'zh-Hant-TW' : 'en'; document.title = titles[l];
+    buttons.forEach(function (b) { b.setAttribute('aria-pressed', String(b.dataset.set === l)); });
+  }
+  buttons.forEach(function (b) {
+    b.addEventListener('click', function () {
+      if (b.dataset.set === root.dataset.lang) return;
+      /* keep the lesson being read in place when the text length changes */
+      var at = [].find.call(document.querySelectorAll('.lesson'), function (e) { return e.getBoundingClientRect().bottom > 80; });
+      var y = at && window.scrollY > 300 ? at.getBoundingClientRect().top : null;
+      root.dataset.lang = b.dataset.set; paint();
+      if (y !== null) window.scrollBy({ top: at.getBoundingClientRect().top - y, behavior: 'instant' });
+      try { history.replaceState(null, '', '?lang=' + b.dataset.set + (/^#(zh|en)?$/.test(location.hash) ? '' : location.hash)); } catch (e) { }
+    });
+  });
+  /* when this page is embedded in another site, open lessons in a full tab */
+  if (window.self !== window.top) document.querySelectorAll('.still, .go a, .brand, footer a').forEach(function (a) { a.target = '_blank'; a.rel = 'noopener'; });
+  paint();
+})();
+</script>
+</body>
+</html>
