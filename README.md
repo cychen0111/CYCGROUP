@@ -20,3 +20,10 @@ Research and teaching resources of the CYC Group at National Taiwan Ocean Univer
 | 講義 Handout | 中文 | English |
 | --- | --- | --- |
 | Sb₂Se₃ 薄膜 TC 計算教學：從 XRD 峰高到膜厚修正<br>Calculating the texture coefficient of Sb₂Se₃ thin films | [PDF](https://cychen0111.github.io/CYCGROUP/handouts/Sb2Se3-TC-zh.pdf) | [PDF](https://cychen0111.github.io/CYCGROUP/handouts/Sb2Se3-TC-en.pdf) |
+
+## 其他老師的教學網頁 Teaching pages by other professors
+
+| 老師 Professor | 學校與實驗室 University and lab | 網頁 Pages |
+| --- | --- | --- |
+| 楊仲準<br>Chun-Chuen Yang | 國立中央大學物理學系，磁性與能源材料實驗室<br>Department of Physics, National Central University | [教學動畫](https://sites.google.com/view/magneticenergylab/%E6%95%99%E5%AD%B8%E5%8B%95%E7%95%AB)<br>[公用程式](https://sites.google.com/view/magneticenergylab/%E5%85%AC%E7%94%A8%E7%A8%8B%E5%BC%8F) |
+| 黃浚瑋<br>Chun-Wei Huang | 逢甲大學材料科學與工程學系，低維度材料實驗室<br>Low-Dimensional Materials Lab, Feng Chia University | [課程互動網頁](https://chunwei1220.github.io/LDM-Laboratory-website/courses.html) |

@@ -97,6 +97,18 @@ a{color:var(--navy);text-underline-offset:.2em}
 .get svg{width:14px;height:15px;flex:none;fill:none;stroke:currentColor;stroke-width:2;stroke-linecap:round;stroke-linejoin:round}
 [data-lang=zh] .go a[hreflang^=zh],[data-lang=en] .go a[hreflang=en]{background:var(--navy);border-color:var(--navy);color:#fff}
 
+/* teaching pages made by professors at other universities */
+#others .set{gap:36px}
+.peer{display:grid;gap:16px;border-top:1px solid var(--rule);padding-top:30px}
+.peer h3{font-size:clamp(21px,2.3vw,26px);line-height:1.42;font-weight:700}
+.peer h3+p,.peer h3+p+p{margin-top:6px}
+.peer ul{list-style:none;display:grid;gap:20px}
+.peer li a{display:inline-flex;align-items:center;gap:10px;min-height:44px;font-size:18px;font-weight:600}
+.peer li p{max-width:37em;text-wrap:pretty}
+.peer svg{width:14px;height:14px;flex:none;fill:none;stroke:currentColor;stroke-width:1.8;stroke-linecap:round;stroke-linejoin:round}
+.ask .more{border-top:1px solid rgba(255,255,255,.16)}
+.ask .more a{font-size:16px;color:#a9c7e6;text-decoration:underline}
+
 footer>div{border-top:1px solid var(--rule);padding-block:28px 44px;font-size:15px;color:var(--slate)}
 footer p+p{margin-top:4px}
 
@@ -112,7 +124,8 @@ footer p+p{margin-top:4px}
 @media (max-width:399px){.brand{font-size:13px;gap:10px}.brand img{width:56px;height:56px}.lang button{padding:0 11px;font-size:14px}}
 @media (min-width:760px){
   .wrap{padding-inline:32px}
-  .lesson{grid-template-columns:minmax(0,5fr) minmax(0,6fr);gap:32px}
+  .lesson,.peer{grid-template-columns:minmax(0,5fr) minmax(0,6fr);gap:32px}
+  .peer ul{margin-top:-5px}
 }
 @media (min-width:900px){
   .open{grid-template-columns:minmax(0,1fr) minmax(0,1fr);column-gap:56px;row-gap:32px;align-items:end;padding-block:36px 64px}
@@ -165,6 +178,7 @@ footer p+p{margin-top:4px}
       <li><a href="#bayesian-optimization"><span class="zh">只能做 12 片，下一片該試哪個條件？</span><span class="en">With only 12 films, which condition comes next?</span></a></li>
       <li><a href="#ws2"><span class="zh">一萬組條件，怎樣讓單層 WS₂ 更亮？</span><span class="en">How can we grow brighter WS₂?</span></a></li>
     </ul>
+    <p class="more"><a href="#others"><span class="zh">其他老師的教學網頁</span><span class="en">Teaching pages by other professors</span></a></p>
   </nav>
 </section>
 
@@ -175,6 +189,7 @@ footer p+p{margin-top:4px}
   3. 複製下面任一個 <article class="lesson"> 區塊，改 id、標題、說明和連結。
   4. 在上面「從問題找教材」加一行，href 用同一個 id。
   新增一份講義 / To add a handout: 把 PDF 放進 handouts/，再複製下面的 <section class="pdf"> 區塊，改標題、說明和連結。
+  新增其他老師的網頁 / To add a colleague: 複製 <article class="peer"> 區塊，改老師姓名、學校、實驗室和連結。
 -->
 <main id="lessons" class="wrap">
 
@@ -327,6 +342,43 @@ footer p+p{margin-top:4px}
   </div>
 </section>
 
+<section class="topic" id="others" aria-labelledby="t-others">
+  <h2 id="t-others"><span class="zh"><span class="k">其他老師的</span><span class="k">教學網頁</span></span><span class="en">Teaching pages by other professors</span></h2>
+  <div class="set">
+    <p class="zh">以下網頁由各位老師製作和維護，連結會開在新分頁。</p>
+    <p class="en">Made and maintained by the professors below. Links open in a new tab.</p>
+
+    <article class="peer">
+      <div>
+        <h3><span class="zh">楊仲準老師</span><span class="en">Prof. Chun-Chuen Yang</span></h3>
+        <p class="zh">國立中央大學物理學系<br>磁性與能源材料實驗室</p>
+        <p class="en">Department of Physics, National Central University<br>Magnetic and Energy Materials Laboratory</p>
+      </div>
+      <ul>
+        <li><a target="_blank" rel="noopener" href="https://sites.google.com/view/magneticenergylab/%E6%95%99%E5%AD%B8%E5%8B%95%E7%95%AB"><svg viewBox="0 0 14 14" aria-hidden="true"><path d="M5 2H1.5v10.5H12V9M8 1.5h4.5V6M12.5 1.5L6 8"/></svg><span class="zh">教學動畫</span><span class="en">Teaching animations</span></a>
+          <p class="zh">中子散射、磁性量測、拉曼光譜、X 光吸收光譜、電化學阻抗譜、熱電、超導等主題。大多可切換中英文，建議用電腦看。</p>
+          <p class="en">Topics include neutron scattering, magnetometry, Raman spectroscopy, X-ray absorption, electrochemical impedance, thermoelectrics and superconductors. Most can be switched to English. Best on a computer.</p></li>
+        <li><a target="_blank" rel="noopener" href="https://sites.google.com/view/magneticenergylab/%E5%85%AC%E7%94%A8%E7%A8%8B%E5%BC%8F"><svg viewBox="0 0 14 14" aria-hidden="true"><path d="M5 2H1.5v10.5H12V9M8 1.5h4.5V6M12.5 1.5L6 8"/></svg><span class="zh">公用程式</span><span class="en">Analysis tools</span></a>
+          <p class="zh">直接在瀏覽器使用的分析工具，例如結構精算、配對分佈函數（PDF）、小角度繞射、SAED、Raman、EIS 和科學繪圖。</p>
+          <p class="en">Tools that run in the browser, such as structure refinement, pair distribution function (PDF), small-angle scattering, SAED, Raman, EIS and scientific plotting.</p></li>
+      </ul>
+    </article>
+
+    <article class="peer">
+      <div>
+        <h3><span class="zh">黃浚瑋老師</span><span class="en">Prof. Chun-Wei Huang</span></h3>
+        <p class="zh">逢甲大學材料科學與工程學系<br>低維度材料實驗室</p>
+        <p class="en">Department of Materials Science and Engineering, Feng Chia University<br>Low-Dimensional Materials Lab</p>
+      </div>
+      <ul>
+        <li><a target="_blank" rel="noopener" href="https://chunwei1220.github.io/LDM-Laboratory-website/courses.html"><svg viewBox="0 0 14 14" aria-hidden="true"><path d="M5 2H1.5v10.5H12V9M8 1.5h4.5V6M12.5 1.5L6 8"/></svg><span class="zh">課程互動網頁</span><span class="en">Interactive courses</span></a>
+          <p class="zh">物理冶金、電子陶瓷、半導體製程、失效分析、掃描式與穿透式電子顯微鏡等課程的互動教材，手機和電腦都能操作。</p>
+          <p class="en">Interactive material for courses on physical metallurgy, electroceramics, semiconductor manufacturing, failure analysis, SEM and TEM. In Chinese, for phones and computers.</p></li>
+      </ul>
+    </article>
+  </div>
+</section>
+
 </main>
 
 <footer class="wrap"><div>
@@ -349,7 +401,7 @@ footer p+p{margin-top:4px}
     b.addEventListener('click', function () {
       if (b.dataset.set === root.dataset.lang) return;
       /* keep the lesson being read in place when the text length changes */
-      var at = [].find.call(document.querySelectorAll('.lesson'), function (e) { return e.getBoundingClientRect().bottom > 80; });
+      var at = [].find.call(document.querySelectorAll('.lesson, .peer'), function (e) { return e.getBoundingClientRect().bottom > 80; });
       var y = at && window.scrollY > 300 ? at.getBoundingClientRect().top : null;
       root.dataset.lang = b.dataset.set; paint();
       if (y !== null) window.scrollBy({ top: at.getBoundingClientRect().top - y, behavior: 'instant' });
