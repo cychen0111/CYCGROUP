@@ -43,8 +43,8 @@ function d53(g, S, t) {
 var LS = [
   { n: ['氦氖雷射', 'HeNe laser'], l: .6328, c: 633, m: ['氣體（氦和氖）', 'Gas (helium and neon)'], p: ['放電', 'Electric discharge'], b: '≈ 1.5 GHz', u: ['對準、干涉量測', 'Alignment, interferometry'] },
   { n: ['二氧化碳雷射', 'CO₂ laser'], l: 10.6, c: 800, m: ['氣體（分子振動）', 'Gas (molecular vibration)'], p: ['放電', 'Electric discharge'], b: ['隨氣壓改變', 'depends on pressure'], u: ['切割、刻字、手術', 'Cutting, engraving, surgery'] },
-  { n: ['釹雅鉻雷射 Nd:YAG', 'Nd:YAG laser'], l: 1.064, c: 800, m: ['摻釹的石榴石晶體', 'Garnet crystal doped with Nd'], p: ['閃光燈或二極體雷射', 'Flash lamp or diode laser'], b: '≈ 120 GHz', u: ['焊接、切割、測距', 'Welding, cutting, ranging'] },
-  { n: ['鈦藍寶石雷射', 'Ti:sapphire laser'], l: .8, c: 720, m: ['摻鈦的藍寶石', 'Sapphire doped with Ti'], p: ['另一台綠光雷射', 'Another green laser'], b: '≈ 100 THz', u: ['飛秒脈衝、研究', 'Femtosecond pulses, research'] },
+  { n: ['釹雅鉻雷射 Nd:YAG', 'Nd:YAG laser'], l: 1.064, c: 800, m: ['摻釹的石榴石晶體', 'Nd-doped garnet crystal'], p: ['閃光燈或二極體雷射', 'Flash lamp or diode laser'], b: '≈ 120 GHz', u: ['焊接、切割、測距', 'Welding, cutting, ranging'] },
+  { n: ['鈦藍寶石雷射', 'Ti:sapphire laser'], l: .8, c: 720, m: ['摻鈦的藍寶石', 'Sapphire doped with Ti'], p: ['另一台綠光雷射', 'Another green laser'], b: '≈ 100 THz', u: ['飛秒脈衝、研究', 'Femtosecond pulses'] },
   { n: ['半導體雷射', 'Laser diode'], l: .98, c: 690, m: ['pn 接面（GaAs、InP…）', 'pn junction (GaAs, InP…)'], p: ['直接通電流', 'Direct current'], b: '≈ 10 THz', u: ['光纖通訊、光碟、滑鼠', 'Fiber links, discs, mice'] }];
 function d54(g, S, t) {
   var W = g.W, H = g.H, q = LS[S.K], cx = g.sm ? W * .5 : W * .29, cy = H * (g.sm ? .2 : .3), w = g.sm ? W * .62 : W * .36, c = wl(q.c), i, fl = .85 + .15 * Math.sin(t * 9); 

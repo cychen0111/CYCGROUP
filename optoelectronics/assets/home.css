@@ -59,3 +59,4 @@
 .ft{background:var(--wash);color:var(--slate);line-height:1.7}.ft div{max-width:76rem;margin:0 auto;padding:1.8rem 1.25rem 2.4rem}
 @media (prefers-reduced-motion:reduce){.ln i,.wk summary svg{transition:none}}
 @media print{.hero,.bar,.ft{display:none}.wk details:not([open]) summary svg{display:none}}
+@media (min-width:480px){.bar .home{max-width:none;white-space:nowrap;font-size:1rem}}
