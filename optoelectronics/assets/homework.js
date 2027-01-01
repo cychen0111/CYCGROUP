@@ -1,5 +1,5 @@
 /* Homework and self-study: list, questions, email check, hand-in, results.
-   The service address is COURSE.api (a Google Apps Script web app). While it is empty the page shows the questions only. */
+   The service address is COURSE.api (a Google Apps Script web app). Questions come from the service once an assignment opens; bank.js holds only titles and knowledge points. */
 (function () {
 'use strict';
 var K = window.COURSE, BANK = window.BANK, API = K.api, q = new URLSearchParams(location.search), HW = q.get('hw');
@@ -61,7 +61,7 @@ function offline() { return el('div', { class: 'msg' }, [el('p', { text: T('線�
 function who() { return el('div', { class: 'who' }, [el('span', {}, [T('已驗證：', 'Verified: '), el('b', { text: me.name + '　' + me.sid }), '　' + me.email]), el('button', { class: 'lk', text: T('不是我，登出', 'Not me, sign out'), onclick: function () { var t = tok; store.del('tok'); tok = null; me = null; if (quiz) quiz.subs = []; view = -1; api({ a: 'logout', token: t }); load(); } })]); }
 
 /* ---------- one homework ---------- */
-function shown() { return quiz && quiz.q ? quiz.q : BANK[HW].q.map(function (x) { var d = Object.assign({}, x); if (x.v) d.q = x.q.map(function (s) { return s.replace(/\{(\w+)\}/g, function (m, k) { return x.v[k] ? x.v[k][0] : m; }); }); return d; }); }
+function shown() { return (quiz && quiz.q) || []; }
 function subs() { return (quiz && quiz.subs) || []; }
 function canSend() { return API && me && quiz && (quiz.task.st === 'open' || quiz.task.st === 'late') && subs().length < quiz.task.max; }
 function drawTask() {
@@ -74,6 +74,7 @@ function drawTask() {
   if (API && quiz) kids.push(me ? who() : idForm());
   if (S.length) kids.push.apply(kids, result(cur || S[S.length - 1], S));
   if (X) kids.push(el('p', { class: 'lead', text: tx(X.how) }), el('div', { class: 'vids' }, [screen(X), el('div', { class: 'alt' }, [el('a', { href: 'https://www.youtube.com/watch?v=' + X.yt, target: '_blank', rel: 'noopener', text: T('在 YouTube 開啟（' + X.len + '）', 'Open on YouTube (' + X.len + ')') })].concat(X.a.map(function (v) { return el('a', { href: v[0], target: '_blank', rel: 'noopener', text: T(v[1], v[2]) }); })))]));
+  if (!QS.length) { put(kids); window.scrollTo(0, sc); return; }
   var num = 0, draw = function (x) { num++; return question(x, num, cur); };
   if (B.k) B.k.forEach(function (k, i) {
     var g = QS.filter(function (x) { return x.id.slice(0, -1) === 'k' + (i + 1); }), f = function (s) { return Math.floor(s / 60) + ':' + ('0' + s % 60).slice(-2); };
