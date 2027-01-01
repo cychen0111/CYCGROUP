@@ -5,7 +5,7 @@ Research and teaching resources of the CYC Group at National Taiwan Ocean Univer
 
 | 課程 Course | 中文 | English |
 | --- | --- | --- |
-| 光電科技導論：十章互動教材、線上作業與自主學習（大一，115 學年度第 2 學期）<br>Fundamentals of Electro-optics: ten interactive chapters, homework and self-study (Spring 2027) | [中文](https://cychen0111.github.io/CYCGROUP/optoelectronics/?lang=zh) | [English](https://cychen0111.github.io/CYCGROUP/optoelectronics/?lang=en) |
+| 光電科技導論：十一章互動教材、線上作業與自主學習（大一，115 學年度第 2 學期）<br>Fundamentals of Electro-optics: eleven interactive chapters, homework and self-study (Spring 2027) | [中文](https://cychen0111.github.io/CYCGROUP/optoelectronics/?lang=zh) | [English](https://cychen0111.github.io/CYCGROUP/optoelectronics/?lang=en) |
 
 ## 教學動畫 Teaching animations
 

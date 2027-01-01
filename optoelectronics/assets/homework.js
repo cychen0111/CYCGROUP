@@ -48,12 +48,15 @@ function color(id) { var n = /^hw(\d+)$/.exec(id); return n ? K.ch[n[1] - 1].c :
 function keyc(id) { var n = /^hw(\d+)$/.exec(id); return n ? K.ch[n[1] - 1].k : '#47596e'; }
 function label(s) { return { soon: T('還沒開放', 'Not open yet'), open: T('開放中', 'Open'), late: T('可以遲交', 'Late hand-in'), closed: T('已截止', 'Closed') }[s] || ''; }
 function plan(id) { var p = K.tasks[id]; return { id: id, t: BANK[id].t, open: +new Date(p[0]), due: +new Date(p[1]), max: 3 }; }
+/* planned here, but not yet in the teacher's sheet */
+function soon(id) { return Object.assign(plan(id), { st: 'soon' }); }
+function missing(id) { return BANK[id] && K.tasks[id] && info && !info.list.some(function (t) { return t.id === id; }); }
 
 /* ---------- list ---------- */
 function drawList() {
-  var L = info ? info.list.filter(function (t) { return BANK[t.id] || true; }) : Object.keys(K.tasks).map(plan), best = (info && info.best) || {};
+  var L = info ? info.list.concat(Object.keys(K.tasks).filter(missing).map(soon)) : Object.keys(K.tasks).map(plan), best = (info && info.best) || {};
   put([el('h1', { text: T('作業與自主學習', 'Homework and self-study') }),
-    el('p', { class: 'lead', text: T('十章作業加兩個自主學習單元，佔學期成績 40%。用海大信箱驗證一次，這台裝置就能繳交整學期的作業。截止前每份可以交三次，採計最高分。', 'Ten chapter homeworks and two self-study units make up 40% of the grade. Verify your NTOU email once and you can hand in from this device all semester. Before the deadline you have three attempts, and the best one counts.') }),
+    el('p', { class: 'lead', text: T('十一章作業加兩個自主學習單元，佔學期成績 40%。用海大信箱驗證一次，這台裝置就能繳交整學期的作業。截止前每份可以交三次，採計最高分。', 'Eleven chapter homeworks and two self-study units make up 40% of the grade. Verify your NTOU email once and you can hand in from this device all semester. Before the deadline you have three attempts, and the best one counts.') }),
     !API ? offline() : null, note, me ? who() : null,
     el('ul', { class: 'tl' }, L.map(function (t) {
       var b = best[t.id], st = t.st;
@@ -172,7 +175,7 @@ function load() {
   if (!API) { render(); return; } render();
   if (!HW) { api(tok ? { a: 'mine', token: tok } : { a: 'info' }).then(function (r) { if (!r.ok && r.err === 'login') return api({ a: 'info' }); return r; }).then(function (r) { if (r.ok) { info = r; me = r.me || null; note = null; } else note = bad(r); render(); }); return; }
   Promise.all([info ? null : api({ a: 'info' }), api({ a: 'quiz', hw: HW, token: tok })]).then(function (a) { if (a[0] && a[0].ok) info = a[0]; var r = a[1]; if (!r.ok && r.err === 'login') return api({ a: 'quiz', hw: HW }).then(use); use(r); });
-  function use(r) { if (!r.ok) note = bad(r); else { quiz = r; me = r.me || null; if (r.subs && r.subs.length) { view = r.subs.length - 1; var w = r.subs[view]; if (w.st === '待批改') { busy = 'grade'; render(); gradeNow(w.id); return; } } } render(); }
+  function use(r) { if (!r.ok && r.err === 'nohw' && missing(HW)) { quiz = { task: soon(HW), q: [], subs: [] }; render(); return; } if (!r.ok) note = bad(r); else { quiz = r; me = r.me || null; if (r.subs && r.subs.length) { view = r.subs.length - 1; var w = r.subs[view]; if (w.st === '待批改') { busy = 'grade'; render(); gradeNow(w.id); return; } } } render(); }
 }
 function render() { buildBar(); if (HW) drawTask(); else drawList(); }
 load(); window.EOHW = { api: api, state: function () { return { quiz: quiz, me: me, info: info, view: view, D: D }; } };
