@@ -87,6 +87,14 @@ a{color:var(--navy);text-underline-offset:.2em}
 .go a small{font-size:14px;font-weight:400}
 .go a:hover{border-color:var(--navy);text-decoration:underline}
 .go svg{width:12px;height:13px;flex:none;fill:currentColor}
+.pdf{margin-top:26px;padding-top:18px;border-top:1px solid var(--rule);scroll-margin-top:28px}
+.pdf h4{margin:0;font-size:18px;line-height:1.5;font-weight:700}
+.pdf p{margin-top:4px;max-width:37em;text-wrap:pretty}
+.pdf:target h4{text-decoration:underline;text-decoration-color:var(--teal);text-decoration-thickness:3px}
+.get{display:flex;flex-wrap:wrap;gap:2px 28px}
+.get a{display:inline-flex;align-items:center;gap:9px;min-height:44px;font-weight:600}
+.get small{font-size:14px;font-weight:400}
+.get svg{width:14px;height:15px;flex:none;fill:none;stroke:currentColor;stroke-width:2;stroke-linecap:round;stroke-linejoin:round}
 [data-lang=zh] .go a[hreflang^=zh],[data-lang=en] .go a[hreflang=en]{background:var(--navy);border-color:var(--navy);color:#fff}
 
 footer>div{border-top:1px solid var(--rule);padding-block:28px 44px;font-size:15px;color:var(--slate)}
@@ -150,6 +158,7 @@ footer p+p{margin-top:4px}
     <ul>
       <li><a href="#xrd-theta-2theta"><span class="zh">θ–2θ 掃描量得到哪些晶面？</span><span class="en">Which crystal planes does a θ–2θ scan detect?</span></a></li>
       <li><a href="#xrd-tc"><span class="zh">怎麼從圖譜看出薄膜偏好哪個方向？</span><span class="en">How does a pattern show the orientation a film prefers?</span></a></li>
+      <li><a href="#tc-handout"><span class="zh">論文裡的 TC，怎麼自己驗算？</span><span class="en">How do you check a paper’s TC values yourself?</span></a></li>
       <li><a href="#in-plane-xrd"><span class="zh">薄膜只有一層，XRD 還量得到嗎？</span><span class="en">Can XRD still measure a film one layer thick?</span></a></li>
       <li><a href="#jasco-v670"><span class="zh">薄膜反射、穿透、吸收了多少光？</span><span class="en">How much light does a film reflect, transmit and absorb?</span></a></li>
       <li><a href="#sbsse-pec"><span class="zh">怎麼用 Sb₂(S,Se)₃ 薄膜和陽光產氫？</span><span class="en">How can Sb₂(S,Se)₃ and sunlight make hydrogen?</span></a></li>
@@ -165,6 +174,7 @@ footer p+p{margin-top:4px}
   2. 放兩張 960×600 的預覽圖：assets/lessons/my-lesson-zh.jpg 和 my-lesson-en.jpg。
   3. 複製下面任一個 <article class="lesson"> 區塊，改 id、標題、說明和連結。
   4. 在上面「從問題找教材」加一行，href 用同一個 id。
+  新增一份講義 / To add a handout: 把 PDF 放進 handouts/，再複製下面的 <section class="pdf"> 區塊，改標題、說明和連結。
 -->
 <main id="lessons" class="wrap">
 
@@ -201,6 +211,15 @@ footer p+p{margin-top:4px}
           <a hreflang="zh-Hant" lang="zh-Hant" href="xrd-tc/#zh-intro"><svg viewBox="0 0 12 13" aria-hidden="true"><path d="M0 0l12 6.5L0 13z"/></svg>中文<small>約 10 分鐘</small></a>
           <a hreflang="en" lang="en" href="xrd-tc/"><svg viewBox="0 0 12 13" aria-hidden="true"><path d="M0 0l12 6.5L0 13z"/></svg>English<small>about 9 min</small></a>
         </p>
+        <section class="pdf" id="tc-handout">
+          <h4><span class="zh">講義：驗算論文裡的 TC</span><span class="en">Handout: checking a paper’s TC values</span></h4>
+          <p class="zh">用 <a target="_blank" rel="noopener" href="https://doi.org/10.1002/adfm.202524173">Zhang 等人的論文</a>示範：從圖譜讀峰高，一步步算出四片 Sb₂Se₃ 薄膜的 TC，做膜厚修正，再和作者的數值比較。</p>
+          <p class="en">Works through <a target="_blank" rel="noopener" href="https://doi.org/10.1002/adfm.202524173">a paper by Zhang et al.</a>: read the peak heights, calculate the TC of four Sb₂Se₃ films step by step, correct for film thickness, then compare with the authors’ values.</p>
+          <p class="get">
+            <a target="_blank" rel="noopener" hreflang="zh-Hant" lang="zh-Hant" href="handouts/Sb2Se3-TC-zh.pdf"><svg viewBox="0 0 14 15" aria-hidden="true"><path d="M7 1v8M3.4 5.8L7 9.4l3.6-3.6M1 13.5h12"/></svg>中文 PDF<small>12 頁，1 MB</small></a>
+            <a target="_blank" rel="noopener" hreflang="en" lang="en" href="handouts/Sb2Se3-TC-en.pdf"><svg viewBox="0 0 14 15" aria-hidden="true"><path d="M7 1v8M3.4 5.8L7 9.4l3.6-3.6M1 13.5h12"/></svg>English PDF<small>12 pages, 0.9 MB</small></a>
+          </p>
+        </section>
       </div>
     </article>
 

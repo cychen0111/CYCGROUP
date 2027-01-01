@@ -14,3 +14,9 @@ Research and teaching resources of the CYC Group at National Taiwan Ocean Univer
 | Sb₂(S,Se)₃ 光陰極產氫互動教學：薄膜製程與光電化學量測<br>Solar Hydrogen with Sb₂(S,Se)₃ Photocathodes | [中文](https://cychen0111.github.io/CYCGROUP/sbsse-pec/#intro) | [English](https://cychen0111.github.io/CYCGROUP/sbsse-pec/#en-intro) |
 | CYC Group BO 教學網站<br>Bayesian Optimization (BO) Site | [中文](https://cychen0111.github.io/CYCGROUP/bayesian-optimization/#start) | [English](https://cychen0111.github.io/CYCGROUP/bayesian-optimization/#en-start) |
 | 一萬組條件，怎樣讓單層 WS₂ 更亮？<br>How can we grow brighter WS₂? | [中文](https://cychen0111.github.io/CYCGROUP/bayesian-optimization/#lab-ws2) | [English](https://cychen0111.github.io/CYCGROUP/bayesian-optimization/#en-lab-ws2) |
+
+## 講義 Handouts
+
+| 講義 Handout | 中文 | English |
+| --- | --- | --- |
+| Sb₂Se₃ 薄膜 TC 計算教學：從 XRD 峰高到膜厚修正<br>Calculating the texture coefficient of Sb₂Se₃ thin films | [PDF](https://cychen0111.github.io/CYCGROUP/handouts/Sb2Se3-TC-zh.pdf) | [PDF](https://cychen0111.github.io/CYCGROUP/handouts/Sb2Se3-TC-en.pdf) |
