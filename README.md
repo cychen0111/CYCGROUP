@@ -3,7 +3,10 @@ Research and teaching resources of the CYC Group at National Taiwan Ocean Univer
 
 ## 教學動畫 Teaching animations
 
-總目錄 All lessons: https://cychen0111.github.io/CYCGROUP/
+陳政營老師實驗室（CYC Group）整理。Compiled by Prof. Cheng-Ying Chen’s lab.
+
+- 總目錄 All lessons: https://cychen0111.github.io/CYCGROUP/
+- 實驗室主頁 Lab home page: https://sites.google.com/view/cycgroup
 
 | 教材 Lesson | 中文 | English |
 | --- | --- | --- |

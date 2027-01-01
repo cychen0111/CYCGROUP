@@ -3,12 +3,12 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
-<title>教學動畫 Teaching Animations | CYC Group</title>
-<meta name="description" content="CYC Group（國立臺灣海洋大學）的中英雙語互動教材：XRD θ–2θ、織構係數、In-Plane XRD、JASCO V-670 薄膜光譜、Sb₂(S,Se)₃ 光陰極產氫、貝葉斯最佳化。Bilingual interactive lessons on thin-film characterization.">
+<title>教學動畫 Teaching Animations | 陳政營老師實驗室 CYC Group</title>
+<meta name="description" content="國立臺灣海洋大學陳政營老師實驗室（CYC Group）整理的中英雙語互動教材：XRD θ–2θ、織構係數、In-Plane XRD、JASCO V-670 薄膜光譜、Sb₂(S,Se)₃ 光陰極產氫、貝葉斯最佳化。Bilingual interactive lessons on thin-film characterization.">
 <meta name="theme-color" content="#ffffff">
 <meta property="og:type" content="website">
-<meta property="og:site_name" content="CYC Group">
-<meta property="og:title" content="CYC Group 教學動畫 / Teaching Animations">
+<meta property="og:site_name" content="陳政營老師實驗室 CYC Group">
+<meta property="og:title" content="教學動畫 Teaching Animations | 陳政營老師實驗室 CYC Group">
 <meta property="og:description" content="XRD、薄膜光譜、光電化學產氫、貝葉斯最佳化。中英雙語，手機、平板、電腦都能看。">
 <meta property="og:url" content="https://cychen0111.github.io/CYCGROUP/">
 <meta property="og:image" content="https://cychen0111.github.io/CYCGROUP/assets/cover.jpg">
@@ -44,11 +44,16 @@ a{color:var(--navy);text-underline-offset:.2em}
 .skip:focus{top:12px}
 
 /* top bar */
-.top{display:flex;align-items:center;justify-content:space-between;gap:16px;padding-block:16px}
-.brand{display:flex;align-items:center;gap:14px;color:var(--ink);text-decoration:none;font-size:15px;line-height:1.45;font-weight:500}
+.top{display:flex;flex-wrap:wrap;align-items:center;gap:12px 16px;padding-block:16px}
+.brand{display:flex;align-items:center;gap:14px;margin-right:auto;color:var(--ink);text-decoration:none;font-size:15px;line-height:1.45;font-weight:500}
 .brand img{width:68px;height:68px;flex:none}
 .brand:hover span{text-decoration:underline}
+.brand b{display:block;font-size:18px;font-weight:700;color:var(--navy)}
 .dept{display:block}
+.tools{display:flex;align-items:center;justify-content:space-between;gap:12px}
+.home{display:inline-flex;align-items:center;gap:8px;min-height:46px;padding:0 14px;border:1px solid var(--line);border-radius:6px;font-size:15px;line-height:1.3;font-weight:600;text-decoration:none}
+.home:hover{border-color:var(--navy);text-decoration:underline}
+.home svg{width:16px;height:16px;flex:none;fill:none;stroke:currentColor;stroke-width:1.6;stroke-linecap:round;stroke-linejoin:round}
 .lang{display:flex;flex:none;border:1px solid var(--line);border-radius:6px;overflow:hidden}
 .lang button{min-height:44px;padding:0 16px;border:0;background:#fff;color:var(--ink);font:500 15px/1 var(--ui);cursor:pointer}
 .lang button[aria-pressed=true]{background:var(--navy);color:#fff}
@@ -123,8 +128,9 @@ footer p+p{margin-top:4px}
   .ask{margin-inline:-20px;border-radius:0;padding-inline:20px}
   .ask a{font-size:18px}
 }
+@media (max-width:559px){.tools{flex:1 0 100%}}
 @media (max-width:519px){.dept{display:none}}
-@media (max-width:399px){.brand{font-size:13px;gap:10px}.brand img{width:56px;height:56px}.lang button{padding:0 11px;font-size:14px}}
+@media (max-width:399px){.brand{font-size:13px;gap:10px}.brand b{font-size:16px}.brand img{width:56px;height:56px}.home{padding:0 11px;font-size:14px}.lang button{padding:0 11px;font-size:14px}}
 @media (min-width:760px){
   .wrap{padding-inline:32px}
   .lesson,.peer{grid-template-columns:minmax(0,5fr) minmax(0,6fr);gap:32px}
@@ -152,20 +158,23 @@ footer p+p{margin-top:4px}
 <header class="top wrap">
   <a class="brand" href="https://sites.google.com/view/cycgroup">
     <img src="assets/cyc-group.png" width="220" height="220" alt="CYC Group">
-    <span class="zh">國立臺灣海洋大學<br>光電與材料科技學系</span>
-    <span class="en">National Taiwan Ocean University<span class="dept">Optoelectronics and Materials Technology</span></span>
+    <span class="zh"><b>陳政營老師實驗室</b><span class="nb">國立臺灣海洋大學</span> <span class="nb">光電與材料科技學系</span></span>
+    <span class="en"><b>Prof. Cheng-Ying Chen’s lab</b>National Taiwan Ocean University<span class="dept">Optoelectronics and Materials Technology</span></span>
   </a>
-  <div class="lang" role="group" aria-label="語言 Language">
-    <button type="button" data-set="zh" lang="zh-Hant">中文</button>
-    <button type="button" data-set="en" lang="en">English</button>
+  <div class="tools">
+    <a class="home" href="https://sites.google.com/view/cycgroup"><svg viewBox="0 0 16 16" aria-hidden="true"><path d="M1.5 7.6L8 2l6.5 5.6M3.4 6.2V14h3.2v-4h2.8v4h3.2V6.2"/></svg><span class="zh">回實驗室主頁</span><span class="en">Lab home page</span></a>
+    <div class="lang" role="group" aria-label="語言 Language">
+      <button type="button" data-set="zh" lang="zh-Hant">中文</button>
+      <button type="button" data-set="en" lang="en">English</button>
+    </div>
   </div>
 </header>
 
 <section class="open wrap">
   <h1><span class="zh">教學動畫</span><span class="en">Teaching animations</span></h1>
   <div class="intro">
-    <p class="lead zh">CYC Group 給學生的互動教材。每套都有中文版和英文版，用手機、平板或電腦的瀏覽器就能開。</p>
-    <p class="lead en">Interactive lessons from the CYC Group for students. Each one comes in Chinese and English and opens in the browser on a phone, tablet or computer.</p>
+    <p class="lead zh">這裡是陳政營老師實驗室<span class="nb">（CYC Group）</span>整理的教學網頁。每套互動教材都有中文版和英文版，用手機、平板或電腦的瀏覽器就能開。</p>
+    <p class="lead en">Teaching pages compiled by Prof. Cheng-Ying Chen’s lab, the <span class="nb">CYC Group</span>. Each interactive lesson comes in Chinese and English and opens in the browser on a phone, tablet or computer.</p>
     <p class="fine zh">有語音的教材，每套要下載約 5 到 12&nbsp;MB。用手機看，建議先連 <span class="nb">Wi-Fi</span>。</p>
     <p class="fine en">Each narrated lesson downloads about 5 to 12&nbsp;MB, so <span class="nb">Wi-Fi</span> is best on a phone.</p>
   </div>
@@ -421,8 +430,10 @@ footer p+p{margin-top:4px}
 </main>
 
 <footer class="wrap"><div>
-  <p class="zh"><a href="https://sites.google.com/view/cycgroup">CYC Group 網站</a>　<a href="https://github.com/cychen0111/CYCGROUP">GitHub 原始檔</a></p>
-  <p class="en"><a href="https://sites.google.com/view/cycgroup">CYC Group website</a>　<a href="https://github.com/cychen0111/CYCGROUP">Source files on GitHub</a></p>
+  <p class="zh">本頁由國立臺灣海洋大學光電與材料科技學系陳政營老師實驗室（CYC Group）整理。</p>
+  <p class="en">Compiled by Prof. Cheng-Ying Chen’s lab (CYC Group), Department of Optoelectronics and Materials Technology, National Taiwan Ocean University.</p>
+  <p class="zh"><a href="https://sites.google.com/view/cycgroup">回實驗室主頁</a>　<a href="https://github.com/cychen0111/CYCGROUP">GitHub 原始檔</a></p>
+  <p class="en"><a href="https://sites.google.com/view/cycgroup">Lab home page</a>　<a href="https://github.com/cychen0111/CYCGROUP">Source files on GitHub</a></p>
   <p class="zh">教材旁白是合成語音。本頁更新於 2027 年 1 月 1 日。</p>
   <p class="en">The lesson voices are synthetic. This page was updated on 1 January 2027.</p>
 </div></footer>
@@ -430,7 +441,7 @@ footer p+p{margin-top:4px}
 <script>
 (function () {
   var root = document.documentElement, buttons = document.querySelectorAll('.lang button');
-  var titles = { zh: '教學動畫 | CYC Group', en: 'Teaching Animations | CYC Group' };
+  var titles = { zh: '教學動畫 | 陳政營老師實驗室 CYC Group', en: 'Teaching Animations | Prof. Cheng-Ying Chen’s Lab, CYC Group' };
   function paint() {
     var l = root.dataset.lang;
     root.lang = l === 'zh' ? 'zh-Hant-TW' : 'en'; document.title = titles[l];
@@ -448,7 +459,7 @@ footer p+p{margin-top:4px}
     });
   });
   /* when this page is embedded in another site, open lessons in a full tab */
-  if (window.self !== window.top) document.querySelectorAll('.still, .go a, .brand, footer a').forEach(function (a) { a.target = '_blank'; a.rel = 'noopener'; });
+  if (window.self !== window.top) document.querySelectorAll('.still, .go a, .brand, .home, footer a').forEach(function (a) { a.target = '_blank'; a.rel = 'noopener'; });
   paint();
 })();
 </script>
