@@ -1010,7 +1010,8 @@ const Narrator = (() => {
       let n=0;
       if(lang==='zh'){
         if(!/^(zh|cmn)(-|$)/.test(tag)||/-(hk|mo|yue)(-|$)/.test(tag)||/cantonese|廣東|广东|粵|粤|hokkien|閩南|闽南/i.test(name))return -1;
-        n=/-tw\b/.test(tag)?110:/-hant\b/.test(tag)?78:8;
+        n=/-tw\b/.test(tag)?110:/-hant\b/.test(tag)?78:-1;
+        if(n<0)return -1; // Chinese is only read in a Taiwan voice
       }else{
         if(!/^en(-|$)/.test(tag))return -1;
         n=/-us\b/.test(tag)?38:15;
@@ -1033,12 +1034,12 @@ const Narrator = (() => {
   function options(lang){
     const voices=inventory(lang),chosen=preferred(lang),pref=preference(lang);
     const pick=(a,b)=>lang==='zh'?a:b;
-    return '<option value="">'+(chosen?pick('自動選擇','Automatic')+' · '+escaped(voices[0].name):pick('此裝置尚未提供中文語音','No English voice available'))+'</option>'+
+    return '<option value="">'+(chosen?pick('自動選擇','Automatic')+' · '+escaped(voices[0].name):pick('此裝置尚未提供臺灣華語語音','No English voice available'))+'</option>'+
       voices.map(v=>'<option value="'+escaped(key(v))+'" '+(key(v)===pref?'selected':'')+'>'+escaped(v.name)+' · '+escaped(v.lang)+(v.localService?'':pick(' · 線上',' · online'))+'</option>').join('')
   }
   function selector(lang){
     const pick=(a,b)=>lang==='zh'?a:b;
-    return '<div class="voicechoice"><label>'+pick('選擇音色','Choose a voice')+'<select id="voiceChoice" data-locale="'+lang+'">'+options(lang)+'</select></label><p class="note">'+pick('優先選用臺灣華語自然音色。可在下方試聽，動畫與導覽共用音色。可用選項依瀏覽器而異，線上音色需連網。','Preview a voice below. Narration and films share this choice. Browser voices vary. Online voices require a connection.')+'</p></div>'
+    return '<div class="voicechoice"><label>'+pick('選擇音色','Choose a voice')+'<select id="voiceChoice" data-locale="'+lang+'">'+options(lang)+'</select></label><p class="note">'+pick('中文只使用臺灣華語音色。可在下方試聽，動畫與導覽共用音色。可用選項依瀏覽器而異，線上音色需連網。','Preview a voice below. Narration and films share this choice. Browser voices vary. Online voices require a connection.')+'</p></div>'
   }
   function refresh(){const sel=host.document?.getElementById('voiceChoice');if(sel)sel.innerHTML=options(sel.dataset.locale)}
   function split(text,lang){
