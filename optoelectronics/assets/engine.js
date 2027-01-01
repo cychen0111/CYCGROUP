@@ -11,7 +11,7 @@ var lang = q.get('lang') || store.get('lang', /^zh/i.test(navigator.language || 
 if (lang !== 'en') lang = 'zh';
 var T = window.T = function (a, b) { return lang === 'zh' ? a : b; };
 var tx = function (p) { return p == null ? '' : typeof p === 'string' ? p : p[lang === 'zh' ? 0 : 1]; };
-var say1 = function (p) { return tx(p).replace(/\{([^|{}]+)\|[^{}]*\}/g, '$1'); };
+var say1 = function (p) { return tx(p).replace(/\{([^|{}]+)\|[^{}]*\}/g, '$1'); }, say2 = function (p) { return tx(p).replace(/\{[^|{}]+\|([^{}]*)\}/g, '$1'); }; /* {shown|spoken} */
 var $ = function (s, r) { return (r || document).querySelector(s); };
 function el(t, a, kids) {
   var e = document.createElement(t); a = a || {};
@@ -78,7 +78,7 @@ function buildCover() {
       el('div', { class: 'acts' }, [
         el('button', { class: 'pri', html: ic('play') + '<span>' + (li > 0 ? T('繼續 ', 'Continue ') + last + ' ' + tx(SL[li].t) : T('開始自主學習', 'Start learning')) + '</span>', onclick: function () { setClass(false, 1); open(Math.max(0, li), 0, true); } }),
         el('button', { class: 'sec', html: ic('board') + '<span>' + T('上課模式', 'Class mode') + '</span>', onclick: function () { setClass(true, 1); open(Math.max(0, li), 0); } }),
-        el('p', { class: 'note', html: T('自主學習：播放語音講解，每步自動往下。上課模式：字放大、不自動播放，用方向鍵或簡報筆一步一步走。', 'Start learning plays the narration and moves on by itself. Class mode enlarges the text and waits for you: use the arrow keys or a presentation clicker.') })])]),
+        el('p', { class: 'note', html: T('自主學習：播放語音講解，每步自動往下。上課模式：字放大、不自動播放，用方向鍵或簡報筆一步一步走。', 'Start learning plays the narration and moves on by itself. Class mode enlarges the text and waits for you: use the arrow keys or a presentation clicker.') }), voiceNote()])]),
     el('section', { class: 'two' }, [
       el('div', {}, [el('h2', { text: T('帶著問題找答案', 'Questions to answer') }), el('ul', { class: 'qs' }, L.ask.map(function (a) { return el('li', {}, [el('a', { href: '#' + a[2], text: tx(a) })]); }))]),
       el('div', {}, [el('h2', { text: T('先備知識', 'What you already know') }), el('p', { html: tx(L.pre) })])]),
@@ -137,7 +137,7 @@ function buildNav() {
     el('div', { class: 'dots', role: 'group', 'aria-label': T('步驟', 'Steps') }, s.steps.concat(s.q ? [0] : []).map(function (x, j) { var isq = j === s.steps.length; return el('button', { 'aria-label': isq ? T('想一想', 'Check yourself') : T('第 ' + (j + 1) + ' 步', 'Step ' + (j + 1)), 'aria-current': j === st ? 'step' : null, text: isq ? '?' : String(j + 1), onclick: function () { st = j; if (!asking()) aim(st); mark(); buildBar(); syncSteps(); buildNav(); talk(); } }); })),
     el('button', { class: 'nx', html: '<span>' + (last ? (nx ? T('下一段：', 'Next: ') + tx(nx.t) : T('本章重點', 'Summary')) : toq ? T('想一想', 'Check yourself') : T('下一步', 'Next step')) + '</span>' + ic('next'), onclick: function () { step(1); } }),
     el('button', { class: 'pl', 'aria-pressed': String(playing), html: ic(playing ? 'pause' : 'play') + '<span>' + (playing ? T('暫停講解', 'Pause') : T('播放講解', 'Narrate')) + '</span>', onclick: toggle }),
-    el('button', { class: 'rt', title: T('語速', 'Narration speed'), text: rate + '×', onclick: function () { rate = rate === 1 ? 1.25 : rate === 1.25 ? .8 : 1; store.set('rate', rate); au.playbackRate = rate; buildNav(); } }));
+    el('button', { class: 'rt', title: T('語速', 'Narration speed'), text: rate + '×', onclick: function () { rate = rate === 1 ? 1.25 : rate === 1.25 ? .8 : 1; store.set('rate', rate); au.playbackRate = rate; buildNav(); if (playing && useVoice()) talk(); } }));
 }
 function buildSide(fresh) {
   var s = SL[si], keep = fresh ? 0 : side.scrollTop;
@@ -215,10 +215,47 @@ function ask(s) {
 
 /* ---------- narration ---------- */
 var au = new Audio(), timer = 0; au.preload = 'auto';
-function stop() { playing = false; clearTimeout(timer); au.pause(); au.onended = au.onerror = null; }
+/* Chinese is spoken by the device's own Taiwan Mandarin voice when it has one (COURSE.voice 'device'); the recorded file is the fallback. */
+var SY = K.voice === 'device' && window.SpeechSynthesisUtterance ? window.speechSynthesis : null, voice = null, vbad = false, rec = store.get('rec', false), run = 0, utt = null, dog = 0, cut = 0, waits = 0;
+var VR = [/hsiao-?chen.*(online|natural)/i, /hsiao-?yu.*(online|natural)/i, /online|natural/i, /google/i, /(mei-?jia|美佳).*(premium|enhanced|高品質|優質|增強)/i, /mei-?jia|美佳/i, /hanhan|yating|zhiwei/i];
+function pickVoice() {
+  if (!SY) return; var r = function (v) { for (var i = 0; i < VR.length; i++) if (VR[i].test(v.name)) return i; return VR.length; }, was = voice && voice.name;
+  voice = SY.getVoices().filter(function (v) { return /^(zh|cmn)[-_](hant[-_])?tw/i.test(v.lang) && !/eddy|flo\b|grandma|grandpa|reed|rocko|sandy|shelley/i.test(v.name); }).sort(function (a, b) { return r(a) - r(b); })[0] || null;
+  if ((voice && voice.name) !== was && view === 'cover' && cover.firstChild) buildCover();
+}
+function canSpeak() { return !!(SY && voice && !vbad); }
+function useVoice() { return lang === 'zh' && !rec && !muted && canSpeak(); }
+function hush() { run++; clearTimeout(dog); if (SY && utt) { utt = null; cut = Date.now(); SY.cancel(); } }
+/* one sentence at a time: some browser voices stop by themselves after about 15 seconds */
+function pieces(s) {
+  var a = []; (s.replace(/1\/f/g, 'F 分之一').replace(/dBm/g, 'D B M').replace(/pn/g, 'P N').match(/[^。！？；]+[。！？；]?/g) || [s]).forEach(function (x) {
+    while (x.length > 46) { var k = x.lastIndexOf('，', 46); if (k < 10) k = x.indexOf('，', 10); if (k < 0 || k > x.length - 4) break; a.push(x.slice(0, k + 1)); x = x.slice(k + 1); } if (x.trim()) a.push(x); });
+  return a;
+}
+function speak(text, done, fail) {
+  var id = ++run, L0 = pieces(text), i = 0;
+  function bad() { if (id !== run) return; hush(); fail(); }
+  function next() {
+    if (id !== run) return; if (i >= L0.length) { utt = null; done(); return; }
+    var u = utt = new SpeechSynthesisUtterance(L0[i]), t0 = Date.now(), on = false; u.voice = voice; u.lang = voice.lang.replace('_', '-'); u.rate = rate;
+    u.onstart = function () { if (id !== run) return; on = true; clearTimeout(dog); dog = setTimeout(function () { if (id === run) { i++; utt = null; SY.cancel(); setTimeout(next, 80); } }, L0[i].length / 2.2 / rate * 1000 + 5000); }; /* never told that it ended */
+    u.onend = function () { if (id !== run || u !== utt) return; clearTimeout(dog); if (!on && Date.now() - t0 < 200) { bad(); return; } i++; next(); };
+    u.onerror = function (e) { if (id !== run || u !== utt || /interrupted|canceled/.test(e.error)) return; clearTimeout(dog); if (e.error === 'not-allowed') { hush(); playing = false; buildNav(); } else bad(); };
+    clearTimeout(dog); dog = setTimeout(function () { if (!on) bad(); }, 7000); SY.speak(u);
+  }
+  if (SY.speaking || SY.pending || Date.now() - cut < 150) { SY.cancel(); setTimeout(next, 80); } else next(); /* a voice may ignore a sentence sent right after a cancel */
+}
+function setRec(v) { rec = v; store.set('rec', v); vbad = false; buildCover(); }
+function voiceNote() {
+  if (lang !== 'zh' || K.voice !== 'device') return null; var b = function (t, v) { return el('button', { class: 'lk', text: t, onclick: function () { setRec(v); } }); };
+  if (!canSpeak()) return el('p', { class: 'note', text: '講解聲音：' + (voice ? '這台裝置的台灣國語語音沒有反應' : '這裡沒有台灣國語語音') + '，所以播放錄音檔（不是台灣口音）。用 Edge、Chrome 或 Safari 開啟，通常就有台灣口音。' });
+  return el('p', { class: 'note' }, rec ? ['講解聲音：錄音檔（不是台灣口音）。', b('改用台灣口音', false)] : ['講解聲音：台灣國語，用這台裝置內建的語音（' + voice.name.replace(/ - .*$/, '') + '）。', b('改用錄音檔', true)]);
+}
+if (SY) { if (SY.addEventListener) SY.addEventListener('voiceschanged', pickVoice); else SY.onvoiceschanged = pickVoice; addEventListener('pagehide', hush); pickVoice(); }
+function stop() { playing = false; clearTimeout(timer); hush(); au.pause(); au.onended = au.onerror = null; }
 function est(s) { return lang === 'zh' ? s.length / 4.6 : s.split(/\s+/).length / 2.5; }
 function talk() {
-  clearTimeout(timer); au.onended = au.onerror = null; au.pause(); if (!playing) return; if (asking()) { playing = false; buildNav(); return; }
+  clearTimeout(timer); hush(); au.onended = au.onerror = null; au.pause(); if (!playing) return; if (asking()) { playing = false; buildNav(); return; }
   var s = SL[si], key = s.id + '-' + (st + 1), d = (DUR[lang] || {})[key], say = say1(s.steps[st].n);
   function done() {
     if (!playing) return;
@@ -227,6 +264,8 @@ function talk() {
     }, 700);
   }
   function silent() { timer = setTimeout(done, est(say) * 1000 / rate); }
+  if (SY && lang === 'zh' && !rec && !muted && !voice) { pickVoice(); if (!voice && waits < 6 && !SY.getVoices().length) { waits++; timer = setTimeout(talk, 200); return; } } /* browsers load their voice list late */
+  if (useVoice()) { speak(say2(s.steps[st].n), done, function () { vbad = true; talk(); }); return; }
   if (!d) { silent(); return; }
   au.src = 'audio/' + lang + '/' + key + '.mp3?v=' + d[1]; au.muted = muted; au.playbackRate = rate; au.defaultPlaybackRate = rate;
   au.onended = done; au.onerror = silent;
@@ -234,8 +273,8 @@ function talk() {
   var nk = st < s.steps.length - 1 ? s.id + '-' + (st + 2) : SL[si + 1] ? SL[si + 1].id + '-1' : null, nd = nk && DUR[lang][nk];
   if (nd) { var pre = new Audio(); pre.preload = 'auto'; pre.src = 'audio/' + lang + '/' + nk + '.mp3?v=' + nd[1]; }
 }
-function toggle() { if (!playing && asking()) { playing = true; step(1); return; } if (playing) { playing = false; clearTimeout(timer); au.pause(); buildNav(); return; } playing = true; buildNav(); talk(); }
-function toggleMute() { muted = !muted; store.set('mute', muted); au.muted = muted; buildBar(); }
+function toggle() { if (!playing && asking()) { playing = true; step(1); return; } if (playing) { playing = false; clearTimeout(timer); hush(); au.pause(); buildNav(); return; } playing = true; buildNav(); talk(); }
+function toggleMute() { muted = !muted; store.set('mute', muted); au.muted = muted; buildBar(); if (playing && lang === 'zh' && !rec && canSpeak()) talk(); }
 function setLang(l) { if (l === lang) return; lang = l; store.set('lang', l); var u = new URL(location.href); if (u.searchParams.has('lang')) { u.searchParams.set('lang', l); history.replaceState(null, '', u); } buildBar(); if (view === 'cover') buildCover(); else { buildSide(false); buildNav(); talk(); } }
 function setClass(v, quiet) { cls = v; store.set('class', v); html.classList.toggle('cls', v); if (v && playing) { stop(); } if (!quiet) { buildBar(); if (view === 'play') { buildSide(false); buildNav(); } resize(); } }
 function full() { if (document.fullscreenElement) document.exitFullscreen(); else if (html.requestFullscreen) html.requestFullscreen(); }

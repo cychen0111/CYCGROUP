@@ -3,6 +3,7 @@ window.COURSE = {
   title: ['光電科技導論', 'Fundamentals of Electro-optics'],
   term: ['115 學年度第 2 學期', 'Spring 2027'],
   /* 作業後台網址（Google Apps Script 網路應用程式）。還沒部署時留空。 */
+  voice: 'device', /* Chinese narration: 'device' = the visitor's own Taiwan Mandarin voice, 'file' = the recordings in audio/zh */
   api: '',
   /* 十六週進度。k: class 上課、self 自主學習、exam 考試。p: 第 6、7、8 節，s 是片段，x 是其他活動 */
   weeks: [
