@@ -1,0 +1,204 @@
+# 自訂讀音：詞 拼音（1–5 為聲調，5 是輕聲）。字典念錯的詞加在這裡。
+矽 xi4
+鈷 gu1
+銻 ti4
+硒 xi1
+硒化銻 xi1 hua4 ti4
+硫硒化銻 liu2 xi1 hua4 ti4
+硫化銻 liu2 hua4 ti4
+鎘 ge2
+硫化鎘 liu2 hua4 ge2
+鉬 mu4
+鉑 bo2
+二硫化鉬 er4 liu2 hua4 mu4
+二氧化鉬 er4 yang3 hua4 mu4
+二氧化鈦 er4 yang3 hua4 tai4
+二氧化矽 er4 yang3 hua4 xi4
+氧化鋅 yang3 hua4 xin1
+碘化亞銅 dian3 hua4 ya3 tong2
+氧化亞銅 yang3 hua4 ya3 tong2
+繞射 rao4 she4
+繞射峰 rao4 she4 feng1
+散射 san4 she4
+漫射 man4 she4
+磊晶 lei3 jing1
+單晶 dan1 jing1
+多晶 duo1 jing1
+非晶 fei1 jing1
+晶粒 jing1 li4
+晶面 jing1 mian4
+晶相 jing1 xiang4
+晶格 jing1 ge2
+晶域 jing1 yu4
+晶體 jing1 ti3
+薄膜 bo2 mo2
+膜厚 mo2 hou4
+膜面 mo2 mian4
+厚膜 hou4 mo2
+圖譜 tu2 pu3
+光譜 guang1 pu3
+基板 ji1 ban3
+訊號 xun4 hao4
+量測 liang2 ce4
+測量 ce4 liang2
+量到 liang2 dao4
+量得到 liang2 de5 dao4
+量不到 liang2 bu2 dao4
+只量得到 zhi3 liang2 de5 dao4
+能量 neng2 liang4
+向量 xiang4 liang4
+重疊 chong2 die2
+重複 chong2 fu4
+重做 chong2 zuo4
+重新 chong2 xin1
+載子 zai4 zi3
+電子 dian4 zi3
+電洞 dian4 dong4
+原子 yuan2 zi3
+離子 li2 zi3
+分子 fen1 zi3
+分子鏈 fen1 zi3 lian4
+光子 guang1 zi3
+粒子 li4 zi3
+電流 dian4 liu2
+鹵素燈 lu3 su4 deng1
+氘燈 dao1 deng1
+螺絲 luo2 si1
+暖機 nuan3 ji1
+開機 kai1 ji1
+關機 guan1 ji1
+機台 ji1 tai2
+模組 mo2 zu3
+水熱法 shui3 re4 fa3
+法拉第 fa3 la1 di4
+凡得瓦力 fan2 de2 wa3 li4
+垂直 chui2 zhi2
+平行 ping2 xing2
+曲線 qu1 xian4
+基線 ji1 xian4
+織構 zhi1 gou4
+埃 ai1
+倍 bei4
+峰 feng1
+掃 sao3
+掃描 sao3 miao2
+掃到 sao3 dao4
+扣 kou4
+差 cha1
+相差 xiang1 cha1
+路程差 lu4 cheng2 cha1
+相 xiang1
+相符 xiang1 fu2
+和 han4
+樣品 yang4 pin3
+同樣 tong2 yang4
+常數 chang2 shu4
+平行於 ping2 xing2 yu2
+垂直於 chui2 zhi2 yu2
+一兩個 yi1 liang3 ge5
+各位 ge4 wei4
+這 zhe4
+這個 zhe4 ge5
+這些 zhe4 xie1
+這樣 zhe4 yang4
+這種 zhe4 zhong3
+這裡 zhe4 li3
+這時 zhe4 shi2
+這時候 zhe4 shi2 hou4
+這就是 zhe4 jiu4 shi4
+量 liang2
+得 de5
+呢 ne5
+嗎 ma5
+曲 qu1
+埋 mai2
+脲 niao4
+硫脲 liu2 niao4
+硒脲 xi1 niao4
+奈米 nai4 mi3
+長薄膜 zhang3 bo2 mo2
+長在 zhang3 zai4
+長得 zhang3 de5
+長成 zhang3 cheng2
+剛長好 gang1 zhang3 hao3
+長出 zhang3 chu1
+長出好的 zhang3 chu1 hao3 de5
+昇華長的 sheng1 hua2 zhang3 de5
+總長 zong3 chang2
+純相 chun2 xiang4
+二次相 er4 ci4 xiang4
+氣相 qi4 xiang4
+氣相傳輸沉積 qi4 xiang4 chuan2 shu1 chen2 ji1
+同相 tong2 xiang4
+同相疊加 tong2 xiang4 die2 jia1
+反相 fan3 xiang4
+相位 xiang4 wei4
+曝露量 pu4 lu4 liang4
+居量反轉 ju1 liang4 fan3 zhuan3
+居量 ju1 liang4
+就得讓 jiu4 dei3 rang4
+散得 san4 de5
+散粒雜訊 san3 li4 za2 xun4
+散光 san3 guang1
+色散 se4 san4
+空著 kong4 zhe5
+空位 kong4 wei4
+空白 kong4 bai2
+空乏區 kong1 fa2 qu1
+式子 shi4 zi5
+因子 yin1 zi3
+激子 ji1 zi3
+管子 guan3 zi5
+格子 ge2 zi5
+重摻雜 zhong4 chan1 za2
+摻雜 chan1 za2
+倒空間 dao4 kong1 jian1
+倒晶格 dao4 jing1 ge2
+倒入 dao4 ru4
+倒數 dao4 shu4
+同調 tong2 diao4
+同調光 tong2 diao4 guang1
+同調長度 tong2 diao4 chang2 du4
+每轉一圈 mei3 zhuan4 yi4 quan1
+轉得 zhuan4 de5
+直接數 zhi2 jie1 shu3
+快速地 kuai4 su4 de5
+斜斜地 xie2 xie2 de5
+原地 yuan2 di4
+縱軸 zong4 zhou2
+縱模 zong4 mo2
+橫模 heng2 mo2
+負載 fu4 zai4
+水分解 shui3 fen1 jie3
+當作 dang4 zuo4
+當成 dang4 cheng2
+覺得 jue2 de5
+看得到 kan4 de5 dao4
+看得出來 kan4 de5 chu1 lai2
+看得 kan4 de5
+做得 zuo4 de5
+分得出 fen1 de5 chu1
+分得出來 fen1 de5 chu1 lai2
+錄得下來 lu4 de5 xia4 lai2
+光譜儀 guang1 pu3 yi2
+釩酸鉍 fan2 suan1 bi4
+鈣鈦礦 gai4 tai4 kuang4
+楊氏 yang2 shi4
+臂 bi4
+茲 zi1
+糊 hu2
+更新 geng1 xin1
+剖面 pou3 mian4
+刻度 ke4 du4
+蝕刻 shi2 ke4
+改善量 gai3 shan4 liang4
+移動的量 yi2 dong4 de5 liang4
+相機會 xiang4 ji1 hui4
+鋪光纖 pu1 guang1 xian1
+馬赫曾德 ma3 he4 zeng1 de2
+夫朗和斐 fu1 lang3 he2 fei3
+我們 wo3 men5
+你們 ni3 men5
+他們 ta1 men5
+它們 ta1 men5
+人們 ren2 men5

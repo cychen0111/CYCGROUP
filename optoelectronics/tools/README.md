@@ -7,14 +7,15 @@
 | 章節內容、公式、檢查題、講解文字 | `chNN/lesson.js`，`x` 是畫面上的字，`n` 是講解（中文、英文） |
 | 十六週進度、預定截止日、影片與補充連結 | `assets/course.js` |
 | 接上線上作業的網址 | `assets/course.js` 的 `api` |
-| 中文講解的聲音 | `assets/course.js` 的 `voice`。`'device'`：用學生裝置內建的台灣國語語音，沒有時才播錄音檔。`'file'`：一律播錄音檔 |
+| 中文講解的聲音 | `assets/course.js` 的 `voice`。`'file'`：播放錄音檔，台灣口音，每台裝置都一樣。`'device'`：用學生裝置內建的台灣國語語音，沒有時才播錄音檔 |
+| 中文講解念錯的字 | `tools/tw_voice/words.txt`，一行一個詞加拼音，再執行下面第 1 步 |
 | 專有名詞對照（英文、台灣說法、大陸譯名、解釋、必背） | `assets/terms.js`，一行一個詞 |
 | 讀原文的導讀 | `assets/reading.js`，只寫頁碼和問題，不放課本原文 |
 | 作業開放與截止時間、題目答案、分數 | 老師的 Google 試算表，不在這裡 |
 
 改完之後：
 
-1. 講解文字有改時，執行 `python3 tools/narrate.py ch05`，只會重做改過的句子。英文講解和中文備用的錄音檔都靠它。
+1. 講解文字有改時，執行 `python3 tools/narrate.py ch05`，只會重做改過的句子。需要的語音模型寫在 `narrate.py` 開頭。中文是合成的台灣口音女聲（ZipVoice），英文是 Kokoro。
 2. 執行 `python3 tools/build.py`，更新每一頁和版本號，學生才會看到新版本。
 3. 推送到 GitHub，約一分鐘後上線。
 

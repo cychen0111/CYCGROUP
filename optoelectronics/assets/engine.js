@@ -122,10 +122,10 @@ function aim(j, now) {
 function open(i, j, auto, quiet) {
   var ch = i !== si || view !== 'play'; si = i; st = j || 0; view = 'play'; cover.hidden = true; play.hidden = false;
   if (ch) { S = { _: {} }; t = 0; aim(st, true); window.scrollTo(0, 0); } else aim(st);
+  if (auto) playing = true;
   mark(); buildBar(); buildSide(ch); buildNav(); resize();
   store.set('at' + L.n, SL[si].id); store.set('last', [L.n, SL[si].id]);
   if (!quiet) history.replaceState(null, '', '#' + SL[si].id + (st ? '-' + (st + 1) : ''));
-  if (auto) playing = true;
   talk();
 }
 function go(v, hash) { stop(); view = 'cover'; play.hidden = true; cover.hidden = false; buildBar(); buildCover(); history.replaceState(null, '', hash ? '#' + hash : location.pathname + location.search); if (hash) { var e = document.getElementById(hash); if (e) { e.scrollIntoView(); return; } } window.scrollTo(0, 0); }
@@ -228,7 +228,7 @@ function ask(s) {
 
 /* ---------- narration ---------- */
 var au = new Audio(), timer = 0; au.preload = 'auto';
-/* Chinese is spoken by the device's own Taiwan Mandarin voice when it has one (COURSE.voice 'device'); the recorded file is the fallback. */
+/* Chinese plays the recordings (COURSE.voice 'file'). With 'device' it is spoken by the device's own Taiwan Mandarin voice when it has one, and the recordings are the fallback. */
 var SY = K.voice === 'device' && window.SpeechSynthesisUtterance ? window.speechSynthesis : null, voice = null, vbad = false, rec = store.get('rec', false), run = 0, utt = null, dog = 0, cut = 0, waits = 0;
 var VR = [/hsiao-?chen.*(online|natural)/i, /hsiao-?yu.*(online|natural)/i, /online|natural/i, /google/i, /(mei-?jia|美佳).*(premium|enhanced|高品質|優質|增強)/i, /mei-?jia|美佳/i, /hanhan|yating|zhiwei/i];
 function pickVoice() {
@@ -263,9 +263,9 @@ function voiceNote() {
   if (lang !== 'zh' || K.voice !== 'device') return null; var b = function (t, v) { return el('button', { class: 'lk', text: t, onclick: function () { setRec(v); } }); };
   if (!canSpeak()) {
     var inLine = /\bLine\//.test(navigator.userAgent), u = new URL(location.href); u.searchParams.set('openExternalBrowser', '1'); u.hash = ''; /* LINE opens such a link in the phone's own browser */
-    return el('p', { class: 'note' }, ['講解聲音：' + (voice ? '這台裝置的台灣國語語音沒有反應' : inLine ? 'LINE 裡面沒有台灣國語語音' : '這裡沒有台灣國語語音') + '，所以播放錄音檔（不是台灣口音）。', inLine ? el('a', { href: u.href, text: '改用手機的瀏覽器開啟' }) : '用 Edge、Chrome 或 Safari 開啟，通常就有台灣口音。']);
+    return el('p', { class: 'note' }, ['講解聲音：' + (voice ? '這台裝置的台灣國語語音沒有反應' : inLine ? 'LINE 裡面沒有台灣國語語音' : '這裡沒有台灣國語語音') + '，所以播放錄音檔。', inLine ? el('a', { href: u.href, text: '改用手機的瀏覽器開啟' }) : '']);
   }
-  return el('p', { class: 'note' }, rec ? ['講解聲音：錄音檔（不是台灣口音）。', b('改用台灣口音', false)] : ['講解聲音：台灣國語，用這台裝置內建的語音（' + voice.name.replace(/ - .*$/, '') + '）。', b('改用錄音檔', true)]);
+  return el('p', { class: 'note' }, rec ? ['講解聲音：錄音檔。', b('改用這台裝置的語音', false)] : ['講解聲音：台灣國語，用這台裝置內建的語音（' + voice.name.replace(/ - .*$/, '') + '）。', b('改用錄音檔', true)]);
 }
 if (SY) { if (SY.addEventListener) SY.addEventListener('voiceschanged', pickVoice); else SY.onvoiceschanged = pickVoice; addEventListener('pagehide', hush); pickVoice(); }
 function stop() { playing = false; clearTimeout(timer); hush(); au.pause(); au.onended = au.onerror = null; }
