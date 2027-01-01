@@ -108,7 +108,7 @@ function feedback(x, s) {
 function result(s, S) {
   var wait = s.st === '待批改', i = S.indexOf(s), best = S.reduce(function (a, x) { return x.total != null && (a == null || x.total > a) ? x.total : a; }, null);
   return [el('div', { class: 'score', role: 'status' }, [el('div', { class: 'big', html: (s.total == null ? s.obj : s.total) + ' <small>/ ' + s.full + '</small>' }), el('p', {}, [el('b', { text: T('第 ' + s.nth + ' 次繳交', 'Attempt ' + s.nth) + (s.late ? T('（遲交）', ' (late)') : '') }), ' ' + day(s.at)]),
-    el('p', wait ? { html: busy === 'grade' ? '<span class="spin"></span>' : '' } : {}, [wait ? (busy === 'grade' ? T('選擇和計算已經批改。簡答由 AI 批改中，大約需要 30 秒。', 'Objective questions are graded. AI is grading your written answers, which takes about 30 seconds.') : T('作答已經存好。簡答還在等批改，晚一點再回來看。', 'Your work is saved. Written answers are waiting to be graded, so please check again later.')) : T('目前最高 ' + best + ' 分。', 'Best so far: ' + best + '.')])]),
+    el('p', wait ? { html: busy === 'grade' ? '<span class="spin"></span>' : '' } : {}, [wait ? (busy === 'grade' ? T('選擇和計算已經批改。簡答由 AI 批改中，大約需要 30 秒。', 'Objective questions are graded. AI is grading your written answers, which takes about 30 seconds.') : T('作答已經存好。簡答在排隊等批改，批好後這一頁會自動更新，也可以晚一點再回來看。', 'Your work is saved. Your written answers are in the queue. This page updates when they are graded, or you can check again later.')) : T('目前最高 ' + best + ' 分。', 'Best so far: ' + best + '.')])]),
     el('div', { class: 'tabs', role: 'group', 'aria-label': T('繳交紀錄', 'Attempts') }, S.map(function (x, j) { return el('button', { 'aria-pressed': String(view >= 0 && i === j), text: T('看第 ' + x.nth + ' 次', 'See attempt ' + x.nth), onclick: function () { view = j; drawTask(); } }); }).concat(canSend() ? [el('button', { 'aria-pressed': String(view < 0), text: T('再作答一次', 'Try again'), onclick: function () { view = -1; if (!Object.keys(D.a).length) D.a = Object.assign({}, S[S.length - 1].ans); drawTask(); } })] : []))];
 }
 var left;
@@ -123,7 +123,13 @@ function sendBar(t, QS, S) {
   return el('div', { class: 'send' }, [b, left, !API ? el('p', { class: 'note', text: T('線上繳交還沒開放。', 'Online hand-in is not open yet.') }) : !me && quiz ? el('p', { class: 'note' }, [el('a', { href: '#id', text: T('先驗證信箱才能繳交', 'Verify your email before handing in') })]) : S.length >= t.max ? el('p', { class: 'note', text: T(t.max + ' 次機會已經用完。', 'You have used all ' + t.max + ' attempts.') }) : t.st === 'closed' ? el('p', { class: 'note', text: T('已經截止。', 'The deadline has passed.') }) : null, e]);
 }
 function tick() { if (!left) return; var Q = shown(), n = Q.filter(function (x) { return String(D.a[x.id] || '').trim(); }).length; left.textContent = T('已作答 ' + n + ' / ' + Q.length + ' 題，自動存在這台裝置。', n + ' of ' + Q.length + ' answered. Saved on this device.'); }
-function gradeNow(id) { busy = 'grade'; api({ a: 'grade', token: tok, id: id }, 150000).then(function () { busy = ''; return refresh(view); }); }
+function gradeNow(id) { busy = 'grade'; api({ a: 'grade', token: tok, id: id }, 150000).then(function () { busy = ''; return refresh(view); }).then(function () { again(id, 0); }); }
+/* still waiting (the AI is busy or out of quota): look again every minute or so while this page is open */
+function again(id, n) {
+  var here = function () { return view >= 0 && quiz && quiz.subs && quiz.subs[view] && quiz.subs[view].id === id && quiz.subs[view].st === '待批改'; };
+  if (!here() || n > 12) return;
+  setTimeout(function () { if (!here() || busy) return; api({ a: 'grade', token: tok, id: id }, 150000).then(function (r) { if (!here() || busy) return; if (r.ok && r.sub && r.sub.st !== '待批改') refresh(view); else again(id, n + 1); }); }, 50000 + Math.random() * 30000);
+}
 function bad(r) { return el('div', { class: 'msg bad', role: 'alert' }, [el('p', { text: tx(r.msg) })]); }
 
 /* ---------- email check ---------- */
