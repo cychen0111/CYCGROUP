@@ -1,6 +1,12 @@
 # CYCGROUP
 Research and teaching resources of the CYC Group at National Taiwan Ocean University (NTOU), focusing on semiconductor materials, thin-film technologies, optoelectronic devices, photoelectrochemical energy conversion, and AI-assisted materials research.
 
+## 課程 Course
+
+| 課程 Course | 中文 | English |
+| --- | --- | --- |
+| 光電科技導論：十章互動教材、線上作業與自主學習（大一，115 學年度第 2 學期）<br>Fundamentals of Electro-optics: ten interactive chapters, homework and self-study (Spring 2027) | [中文](https://cychen0111.github.io/CYCGROUP/optoelectronics/?lang=zh) | [English](https://cychen0111.github.io/CYCGROUP/optoelectronics/?lang=en) |
+
 ## 教學動畫 Teaching animations
 
 陳政營老師實驗室（CYC Group）整理。Compiled by Prof. Cheng-Ying Chen’s lab.

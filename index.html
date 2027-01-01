@@ -4,12 +4,12 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
 <title>教學動畫 Teaching Animations | 陳政營老師實驗室 CYC Group</title>
-<meta name="description" content="國立臺灣海洋大學陳政營老師實驗室（CYC Group）整理的中英雙語互動教材：XRD θ–2θ、織構係數、In-Plane XRD、JASCO V-670 薄膜光譜、Sb₂(S,Se)₃ 光陰極產氫、貝葉斯最佳化。Bilingual interactive lessons on thin-film characterization.">
+<meta name="description" content="國立臺灣海洋大學陳政營老師實驗室（CYC Group）整理的中英雙語互動教材：光電科技導論、XRD θ–2θ、織構係數、In-Plane XRD、JASCO V-670 薄膜光譜、Sb₂(S,Se)₃ 光陰極產氫、貝葉斯最佳化。Bilingual interactive lessons on thin-film characterization.">
 <meta name="theme-color" content="#ffffff">
 <meta property="og:type" content="website">
 <meta property="og:site_name" content="陳政營老師實驗室 CYC Group">
 <meta property="og:title" content="教學動畫 Teaching Animations | 陳政營老師實驗室 CYC Group">
-<meta property="og:description" content="XRD、薄膜光譜、光電化學產氫、貝葉斯最佳化。中英雙語，手機、平板、電腦都能看。">
+<meta property="og:description" content="光電科技導論、XRD、薄膜光譜、光電化學產氫、貝葉斯最佳化。中英雙語，手機、平板、電腦都能看。">
 <meta property="og:url" content="https://cychen0111.github.io/CYCGROUP/">
 <meta property="og:image" content="https://cychen0111.github.io/CYCGROUP/assets/cover.jpg">
 <meta property="og:image:width" content="1200">
@@ -139,7 +139,7 @@ footer p+p{margin-top:4px}
 @media (min-width:900px){
   .open{grid-template-columns:minmax(0,1fr) minmax(0,1fr);column-gap:56px;row-gap:32px;align-items:end;padding-block:36px 64px}
   .ask{grid-column:1/-1;margin-top:0;padding:28px 32px 18px}
-  .ask ul{display:grid;grid-auto-flow:column;grid-template-rows:repeat(4,auto);grid-template-columns:minmax(0,1fr) minmax(0,1fr);column-gap:56px}
+  .ask ul{display:grid;grid-auto-flow:column;grid-template-rows:repeat(5,auto);grid-template-columns:minmax(0,1fr) minmax(0,1fr);column-gap:56px}
   .ask li{border-top:1px solid rgba(255,255,255,.16)}
 }
 @media (min-width:1100px){
@@ -181,6 +181,7 @@ footer p+p{margin-top:4px}
   <nav class="ask" aria-labelledby="ask">
     <h2 id="ask"><span class="zh">從問題找教材</span><span class="en">Find a lesson by question</span></h2>
     <ul>
+      <li><a href="#optoelectronics"><span class="zh">雷射、LED 和光纖是怎麼運作的？</span><span class="en">How do lasers, LEDs and optical fibers work?</span></a></li>
       <li><a href="#xrd-theta-2theta"><span class="zh">θ–2θ 掃描量得到哪些晶面？</span><span class="en">Which crystal planes does a θ–2θ scan detect?</span></a></li>
       <li><a href="#xrd-tc"><span class="zh">怎麼從圖譜看出薄膜偏好哪個方向？</span><span class="en">How does a pattern show the orientation a film prefers?</span></a></li>
       <li><a href="#tc-handout"><span class="zh">論文裡的 TC，怎麼自己驗算？</span><span class="en">How do you check a paper’s TC values yourself?</span></a></li>
@@ -204,6 +205,29 @@ footer p+p{margin-top:4px}
   新增其他老師的網頁 / To add a colleague: 複製 <article class="peer"> 區塊，改老師姓名、學校、實驗室和連結。
 -->
 <main id="lessons" class="wrap">
+
+<section class="topic" aria-labelledby="t-course">
+  <h2 id="t-course"><span class="zh">大學部課程</span><span class="en">Undergraduate course</span></h2>
+  <div class="set">
+
+    <article class="lesson" id="optoelectronics">
+      <a class="still zh" href="optoelectronics/?lang=zh"><img loading="lazy" width="960" height="600" src="assets/lessons/optoelectronics-zh.jpg" alt="課程首頁：十個章節畫成十條不同顏色的光譜線"></a>
+      <a class="still en" href="optoelectronics/?lang=en"><img loading="lazy" width="960" height="600" src="assets/lessons/optoelectronics-en.jpg" alt="Course home page: ten chapters drawn as ten spectral lines in different colors"></a>
+      <div>
+        <h3><span class="zh"><span class="k">光電科技導論：</span><span class="k">十章互動教材</span></span><span class="en">Fundamentals of <span class="nb">Electro-optics:</span> Ten Interactive Chapters</span></h3>
+        <p class="what zh">海大光電與材料科技學系一年級的課。從光的特性、光源與雷射安全、幾何與物理光學，講到雷射、光偵測器、光纖通訊、成像與顯示，最後是全像術。</p>
+        <p class="what en">A first-year course at NTOU. It starts with the properties of light, light sources, laser safety, and geometrical and physical optics. Then come lasers, detectors, fiber communication, imaging and displays, and holography.</p>
+        <p class="has zh">共 93 個概念片段，都有語音講解、動手試和檢查題，上課和自學都能用。另有十六週進度、線上作業和兩個自主學習單元。</p>
+        <p class="has en">93 concept slices, each with narration, something to try and a check question, for class or self-study. Also a 16-week plan, online homework and two self-study units.</p>
+        <p class="go">
+          <a hreflang="zh-Hant" lang="zh-Hant" href="optoelectronics/?lang=zh">中文版</a>
+          <a hreflang="en" lang="en" href="optoelectronics/?lang=en">English version</a>
+        </p>
+      </div>
+    </article>
+
+  </div>
+</section>
 
 <section class="topic" aria-labelledby="t-xrd">
   <h2 id="t-xrd"><span class="zh">X 光繞射</span><span class="en">X-ray diffraction</span></h2>

@@ -1,0 +1,283 @@
+/* Lesson player: slices -> steps, language switch, narration, class mode, sliders, questions, progress. */
+(function () {
+'use strict';
+var L = window.LESSON, K = window.COURSE, CH = K.ch[L.n - 1], DUR = window.DUR || { zh: {}, en: {} };
+var html = document.documentElement, q = new URLSearchParams(location.search);
+var store = {
+  get: function (k, d) { try { var v = localStorage.getItem('eo.' + k); return v == null ? d : JSON.parse(v); } catch (e) { return d; } },
+  set: function (k, v) { try { localStorage.setItem('eo.' + k, JSON.stringify(v)); } catch (e) { /* private mode: keep going without storage */ } }
+};
+var lang = q.get('lang') || store.get('lang', /^zh/i.test(navigator.language || 'zh') ? 'zh' : 'en');
+if (lang !== 'en') lang = 'zh';
+var T = window.T = function (a, b) { return lang === 'zh' ? a : b; };
+var tx = function (p) { return p == null ? '' : typeof p === 'string' ? p : p[lang === 'zh' ? 0 : 1]; };
+var say1 = function (p) { return tx(p).replace(/\{([^|{}]+)\|[^{}]*\}/g, '$1'); };
+var $ = function (s, r) { return (r || document).querySelector(s); };
+function el(t, a, kids) {
+  var e = document.createElement(t); a = a || {};
+  Object.keys(a).forEach(function (k) { if (k === 'html') e.innerHTML = a[k]; else if (k === 'text') e.textContent = a[k]; else if (k.slice(0, 2) === 'on') e.addEventListener(k.slice(2), a[k]); else if (k.slice(0, 5) === 'aria-') { if (a[k] != null) e.setAttribute(k, String(a[k])); } else if (a[k] != null && a[k] !== false) e.setAttribute(k, a[k] === true ? '' : a[k]); });
+  (kids || []).forEach(function (k) { if (k) e.appendChild(typeof k === 'string' ? document.createTextNode(k) : k); }); return e;
+}
+var IC = {
+  sound: '<path d="M4 9v6h4l5 4V5L8 9z"/><path class="on" d="M16 8.5a5 5 0 0 1 0 7M18.5 6a8.5 8.5 0 0 1 0 12"/><path class="off" d="M16.5 9.5l5 5M21.5 9.5l-5 5"/>',
+  cc: '<rect x="3" y="5" width="18" height="14" rx="2"/><path d="M10.5 10.5a2 2 0 1 0 0 3M17 10.5a2 2 0 1 0 0 3"/>',
+  full: '<path d="M4 9V4h5M15 4h5v5M20 15v5h-5M9 20H4v-5"/>',
+  list: '<path d="M8 6h12M8 12h12M8 18h12M4 6h.01M4 12h.01M4 18h.01"/>',
+  board: '<rect x="3" y="4" width="18" height="12" rx="1"/><path d="M12 16v4M8 20h8"/>',
+  play: '<path d="M7 4.5v15l12-7.5z" fill="currentColor"/>', pause: '<path d="M8 5v14M16 5v14" stroke-width="3.4"/>',
+  film: '<rect x="3" y="5" width="18" height="14" rx="2"/><path d="M10 9v6l5-3z" fill="currentColor"/>', close: '<path d="M6 6l12 12M18 6L6 18"/>',
+  prev: '<path d="M15 5l-7 7 7 7"/>', next: '<path d="M9 5l7 7-7 7"/>'
+};
+function ic(n) { return '<svg viewBox="0 0 24 24" aria-hidden="true">' + IC[n] + '</svg>'; }
+function tex(s) { try { return window.katex.renderToString(s, { displayMode: true, throwOnError: false }); } catch (e) { return '<code>' + s + '</code>'; } }
+
+/* ---------- state ---------- */
+var si = 0, st = 0, view = 'cover', playing = false, rate = store.get('rate', 1), muted = store.get('mute', false), cc = store.get('cc', true), cls = q.get('mode') === 'class' || (q.get('mode') !== 'self' && store.get('class', false));
+var prog = store.get('p' + L.n, {}), S = {}, P = {}, from = {}, tw = 1, t = 0, hold = {};
+var SL = L.slices, reduce = window.matchMedia && matchMedia('(prefers-reduced-motion: reduce)').matches;
+html.style.setProperty('--acc', CH.c); html.style.setProperty('--acck', CH.k);
+
+/* ---------- page skeleton ---------- */
+var app = $('#app');
+var bar = el('header', { class: 'bar' }), strip = el('nav', { class: 'strip' }), cover = el('main', { class: 'cover', id: 'cover' }), play = el('main', { class: 'play', id: 'play', hidden: true });
+app.append(bar, strip, cover, play);
+var cv = el('canvas', { role: 'img' }), stage = el('div', { class: 'stage' }, [cv]), cap = el('p', { class: 'cap' }), nav = el('div', { class: 'nav' }), side = el('div', { class: 'side' });
+play.append(el('div', { class: 'left' }, [stage, cap, nav]), side);
+var g = new window.G(cv);
+
+function buildBar() {
+  document.title = T('第 ' + L.n + ' 章 ' + CH.t[0], 'Chapter ' + L.n + ' ' + CH.t[1]) + ' | ' + tx(K.title);
+  html.lang = lang === 'zh' ? 'zh-Hant-TW' : 'en'; html.dataset.lang = lang; html.classList.toggle('cls', cls); html.classList.toggle('mute', muted); html.classList.toggle('nocc', !cc);
+  bar.replaceChildren(
+    el('a', { class: 'home', href: '../?lang=' + lang, text: tx(K.title) }),
+    el('button', { class: 'chn', onclick: function () { go('cover'); }, html: '<b>' + T('第 ' + L.n + ' 章', 'Ch. ' + L.n) + '</b> <span>' + tx(CH.t) + '</span>' }),
+    el('div', { class: 'tools' }, [
+      btn('list', T('片段清單', 'All slices'), function () { go('cover'); }, null, 'tlist'),
+      btn('sound', muted ? T('開啟講解聲音', 'Turn narration sound on') : T('關閉講解聲音', 'Turn narration sound off'), toggleMute, !muted),
+      btn('cc', T('字幕', 'Captions'), function () { cc = !cc; store.set('cc', cc); buildBar(); }, cc),
+      btn('board', T('上課模式', 'Class mode'), function () { setClass(!cls); }, cls, 'tcls', T('上課模式', 'Class mode')),
+      btn('full', T('全螢幕', 'Full screen'), full, null, 'tfull'),
+      el('div', { class: 'lang', role: 'group', 'aria-label': '語言 Language' }, [
+        el('button', { 'aria-pressed': lang === 'zh', lang: 'zh-Hant', text: '中文', onclick: function () { setLang('zh'); } }),
+        el('button', { 'aria-pressed': lang === 'en', lang: 'en', text: 'EN', onclick: function () { setLang('en'); } })])
+    ]));
+  strip.setAttribute('aria-label', T('片段', 'Slices'));
+  strip.replaceChildren.apply(strip, SL.map(function (s, i) {
+    return el('button', { class: (prog[s.id] && prog[s.id].s >= s.steps.length ? 'lit' : prog[s.id] ? 'half' : '') + (view === 'play' && i === si ? ' now' : ''), title: s.id + ' ' + tx(s.t), 'aria-label': s.id + ' ' + tx(s.t), onclick: function () { open(i, 0); } });
+  }));
+}
+function btn(icon, label, f, on, c, txt) { return el('button', { class: 'ib ' + (c || ''), title: label, 'aria-label': label, 'aria-pressed': on == null ? null : String(!!on), html: ic(icon) + (txt ? '<span>' + txt + '</span>' : ''), onclick: f }); }
+
+/* ---------- cover: questions, slices, summary ---------- */
+function buildCover() {
+  var last = store.get('at' + L.n, null), li = last ? SL.findIndex(function (s) { return s.id === last; }) : -1, done = SL.filter(function (s) { return prog[s.id] && prog[s.id].s >= s.steps.length; }).length;
+  var total = SL.reduce(function (a, s) { return a + s.m; }, 0), pv = K.ch[L.n - 2], nx = K.ch[L.n];
+  cover.replaceChildren(
+    el('section', { class: 'head' }, [
+      el('div', { class: 'ttl' }, [el('h1', { html: '<span>' + T('第 ' + L.n + ' 章', 'Chapter ' + L.n) + '</span>' + tx(CH.t) }), el('p', { class: 'lead', html: tx(L.lead) })]),
+      el('div', { class: 'acts' }, [
+        el('button', { class: 'pri', html: ic('play') + '<span>' + (li > 0 ? T('繼續 ', 'Continue ') + last + ' ' + tx(SL[li].t) : T('開始自主學習', 'Start learning')) + '</span>', onclick: function () { setClass(false, 1); open(Math.max(0, li), 0, true); } }),
+        el('button', { class: 'sec', html: ic('board') + '<span>' + T('上課模式', 'Class mode') + '</span>', onclick: function () { setClass(true, 1); open(Math.max(0, li), 0); } }),
+        el('p', { class: 'note', html: T('自主學習：播放語音講解，每步自動往下。上課模式：字放大、不自動播放，用方向鍵或簡報筆一步一步走。', 'Start learning plays the narration and moves on by itself. Class mode enlarges the text and waits for you: use the arrow keys or a presentation clicker.') })])]),
+    el('section', { class: 'two' }, [
+      el('div', {}, [el('h2', { text: T('帶著問題找答案', 'Questions to answer') }), el('ul', { class: 'qs' }, L.ask.map(function (a) { return el('li', {}, [el('a', { href: '#' + a[2], text: tx(a) })]); }))]),
+      el('div', {}, [el('h2', { text: T('先備知識', 'What you already know') }), el('p', { html: tx(L.pre) })])]),
+    el('section', { class: 'sl' }, [
+      el('h2', { text: T('概念片段', 'Concept slices') }),
+      el('p', { class: 'note', text: T('共 ' + SL.length + ' 段，上課約 ' + total + ' 分鐘。已看完 ' + done + ' 段。', SL.length + ' slices, about ' + total + ' minutes in class. ' + done + ' finished.') }),
+      el('ol', {}, SL.map(function (s, i) {
+        var p = prog[s.id], full = p && p.s >= s.steps.length;
+        return el('li', {}, [el('button', { onclick: function () { open(i, 0); }, html: '<b>' + s.id + '</b><span class="nm">' + tx(s.t) + '</span><span class="mt">' + s.m + T(' 分', ' min') + '</span><span class="ck">' + (full ? (p.q === 1 ? T('看完，答對', 'done, correct') : T('看完', 'done')) : p ? T('看了一部分', 'started') : '') + '</span>' })]);
+      }))]),
+    el('section', { class: 'sum', id: 'sum' }, [
+      el('h2', { text: T('這一章的公式', 'Formulas in this chapter') }),
+      el('div', { class: 'fx' }, L.sum.map(function (f) { return el('div', {}, [el('div', { class: 'eq', html: tex(f[0]) }), el('p', { html: f[1] && lang === 'zh' ? f[1] : f[2] })]); })),
+      L.spec ? el('div', { class: 'spec' }, [el('h2', { text: T('推測設計提問', 'Speculative design question') }), el('p', { html: tx(L.spec) })]) : null]),
+    CH.vid || CH.deep ? el('section', { class: 'two more' }, [
+      CH.vid ? el('div', {}, [el('h2', { text: T('補強影片', 'Review videos (in Chinese)') }), el('p', { class: 'note', html: T('義守大學電子工程學系陳柏勳老師團隊製作。哪裡不熟，就看哪一集。', 'Made by Prof. Chen Po-Hsun and his team, Department of Electronic Engineering, I-Shou University.') + ' <a href="' + K.ishou + '" target="_blank" rel="noopener">' + T('全部播放清單', 'All playlists') + '</a>' }), films(CH.vid.map(function (v) { return { yt: v[0], t: [v[1], v[2]], m: v[3] }; }))]) : null,
+      el('div', {}, [el('h2', { text: T('延伸學習', 'Go further') }), el('ul', { class: 'dp' }, (CH.deep || []).map(function (v) { return el('li', {}, [el('a', { href: v[0], target: '_blank', rel: 'noopener', text: T(v[1], v[2]) })]); }).concat([el('li', {}, [el('a', { href: K.links, target: '_blank', rel: 'noopener', text: T('CYC Group 學習連結（更多線上課程）', 'CYC Group links (more online courses)') })])]))])]) : null,
+    el('section', { class: 'end' }, [
+      el('a', { class: 'pri', href: '../homework/?hw=' + L.n + '&lang=' + lang, text: T('第 ' + L.n + ' 章作業', 'Chapter ' + L.n + ' homework') }),
+      pv ? el('a', { class: 'sec', href: '../' + pv.d + '/?lang=' + lang, text: T('上一章：', 'Previous: ') + tx(pv.t) }) : null,
+      nx ? el('a', { class: 'sec', href: '../' + nx.d + '/?lang=' + lang, text: T('下一章：', 'Next: ') + tx(nx.t) }) : null,
+      el('p', { class: 'note', html: T('鍵盤：← → 或簡報筆換步驟，空白鍵播放講解，M 聲音，C 字幕，L 語言，F 全螢幕，B 黑畫面。', 'Keys: ← → or a clicker to step, Space to play narration, M sound, C captions, L language, F full screen, B blank screen.') })]));
+}
+
+/* ---------- player ---------- */
+function asking() { return st >= SL[si].steps.length; }
+function stops(s) { return s.steps.length + (s.q ? 1 : 0); }
+function cum(j) { var s = SL[si], o = Object.assign({}, s.p || {}), i; for (i = 0; i <= Math.min(j, s.steps.length - 1); i++) Object.assign(o, s.steps[i].s || {}); return o; }
+function disc(k) { return /^[A-Z]/.test(k); }
+function aim(j, now) {
+  P = cum(j); from = {};
+  Object.keys(P).forEach(function (k) { if (typeof P[k] !== 'number' || disc(k) || now || S[k] == null || reduce) S[k] = P[k]; else from[k] = S[k]; });
+  tw = 0;
+}
+function open(i, j, auto, quiet) {
+  var ch = i !== si || view !== 'play'; si = i; st = j || 0; view = 'play'; cover.hidden = true; play.hidden = false;
+  if (ch) { S = { _: {} }; t = 0; aim(st, true); window.scrollTo(0, 0); } else aim(st);
+  mark(); buildBar(); buildSide(ch); buildNav(); resize();
+  store.set('at' + L.n, SL[si].id); store.set('last', [L.n, SL[si].id]);
+  if (!quiet) history.replaceState(null, '', '#' + SL[si].id + (st ? '-' + (st + 1) : ''));
+  if (auto) playing = true;
+  talk();
+}
+function go(v, hash) { stop(); view = 'cover'; play.hidden = true; cover.hidden = false; buildBar(); buildCover(); history.replaceState(null, '', hash ? '#' + hash : location.pathname + location.search); if (hash) { var e = document.getElementById(hash); if (e) { e.scrollIntoView(); return; } } window.scrollTo(0, 0); }
+function mark() { var s = SL[si], p = prog[s.id] || { s: 0 }; p.s = Math.max(p.s, Math.min(st + 1, s.steps.length)); prog[s.id] = p; store.set('p' + L.n, prog); }
+function step(d) {
+  var s = SL[si], n = st + d;
+  if (n < 0) { if (si > 0) open(si - 1, SL[si - 1].steps.length - 1); return; }
+  if (n >= stops(s)) { if (si < SL.length - 1) open(si + 1, 0); else go('cover', 'sum'); return; }
+  st = n; if (!asking()) aim(st); mark(); buildBar(); syncSteps(); buildNav(); history.replaceState(null, '', '#' + s.id + (st ? '-' + (st + 1) : '')); talk();
+}
+function buildNav() {
+  var s = SL[si], last = st === stops(s) - 1, nx = SL[si + 1], toq = s.q && st === s.steps.length - 1;
+  nav.replaceChildren(
+    el('button', { class: 'nb', title: T('上一步', 'Previous step'), 'aria-label': T('上一步', 'Previous step'), disabled: si === 0 && st === 0, html: ic('prev'), onclick: function () { step(-1); } }),
+    el('div', { class: 'dots', role: 'group', 'aria-label': T('步驟', 'Steps') }, s.steps.concat(s.q ? [0] : []).map(function (x, j) { var isq = j === s.steps.length; return el('button', { 'aria-label': isq ? T('想一想', 'Check yourself') : T('第 ' + (j + 1) + ' 步', 'Step ' + (j + 1)), 'aria-current': j === st ? 'step' : null, text: isq ? '?' : String(j + 1), onclick: function () { st = j; if (!asking()) aim(st); mark(); buildBar(); syncSteps(); buildNav(); talk(); } }); })),
+    el('button', { class: 'nx', html: '<span>' + (last ? (nx ? T('下一段：', 'Next: ') + tx(nx.t) : T('本章重點', 'Summary')) : toq ? T('想一想', 'Check yourself') : T('下一步', 'Next step')) + '</span>' + ic('next'), onclick: function () { step(1); } }),
+    el('button', { class: 'pl', 'aria-pressed': String(playing), html: ic(playing ? 'pause' : 'play') + '<span>' + (playing ? T('暫停講解', 'Pause') : T('播放講解', 'Narrate')) + '</span>', onclick: toggle }),
+    el('button', { class: 'rt', title: T('語速', 'Narration speed'), text: rate + '×', onclick: function () { rate = rate === 1 ? 1.25 : rate === 1.25 ? .8 : 1; store.set('rate', rate); au.playbackRate = rate; buildNav(); } }));
+}
+function buildSide(fresh) {
+  var s = SL[si], keep = fresh ? 0 : side.scrollTop;
+  side.replaceChildren(
+    el('h2', { class: 'st', html: '<b>' + s.id + '</b> ' + tx(s.t) }),
+    el('ol', { class: 'steps', 'aria-live': 'polite' }, s.steps.map(function (x, j) { return el('li', {}, [el('button', { onclick: function () { if (j !== st) { st = j; aim(st); mark(); buildBar(); syncSteps(); buildNav(); talk(); } }, html: tx(x.x) + (x.eq ? '<span class="eq">' + tex(tx(x.eq)) + '</span>' : '') })]); })),
+    films(s.vid), ctl(s), ask(s));
+  syncSteps(); side.scrollTop = keep;
+}
+function syncSteps() {
+  [].forEach.call(side.querySelectorAll('.steps li'), function (li, j) { li.className = j < st ? 'past' : j === st ? 'now' : 'todo'; if (j === st) li.firstChild.setAttribute('aria-current', 'step'); else li.firstChild.removeAttribute('aria-current'); });
+  var ask = asking(); side.classList.toggle('asking', ask); cap.textContent = ask ? '' : say1(SL[si].steps[st].n);
+  cv.setAttribute('aria-label', tx(SL[si].t) + (ask ? '' : T('。', '. ') + say1(SL[si].steps[st].n)));
+  if (ask) { var bx = side.querySelector('.ask'); if (bx) { if (side.scrollHeight > side.clientHeight + 4) side.scrollTo({ top: Math.max(0, bx.offsetTop - 12), behavior: reduce ? 'auto' : 'smooth' }); else bx.scrollIntoView({ block: 'nearest', behavior: reduce ? 'auto' : 'smooth' }); } return; }
+  var now = side.querySelector('.now'); if (now && side.scrollHeight > side.clientHeight + 4) { var top = now.offsetTop - 60; if (now.offsetTop + now.offsetHeight > side.scrollTop + side.clientHeight || top < side.scrollTop) side.scrollTo({ top: Math.max(0, top), behavior: reduce ? 'auto' : 'smooth' }); }
+}
+
+/* ---------- videos: load only after a click, in a window over the page ---------- */
+function films(v) {
+  if (!v || !v.length) return null;
+  return el('section', { class: 'vd' }, v.map(function (f) { return el('button', { html: ic('film') + '<span>' + tx(f.t) + (f.m ? ' <small>' + f.m + '</small>' : '') + '</span>', onclick: function () { watch(f); } }); }));
+}
+function watch(f) {
+  if (playing) toggle();
+  var page = f.yt ? 'https://www.youtube.com/watch?v=' + f.yt + (f.s ? '&t=' + f.s + 's' : '') : 'https://www.bilibili.com/video/' + f.bv + '/';
+  var src = f.yt ? 'https://www.youtube-nocookie.com/embed/' + f.yt + '?autoplay=1&rel=0&cc_load_policy=1&cc_lang_pref=' + T('zh-TW', 'en') + '&hl=' + T('zh-TW', 'en') + (f.s ? '&start=' + f.s : '') + (f.e ? '&end=' + f.e : '') : 'https://player.bilibili.com/player.html?bvid=' + f.bv + '&autoplay=0&poster=1';
+  var d = el('dialog', { class: 'film', 'aria-label': tx(f.t) }, [
+    el('div', { class: 'fh' }, [el('p', { text: tx(f.t) }), el('a', { href: page, target: '_blank', rel: 'noopener', text: f.yt ? T('在 YouTube 開啟', 'Open on YouTube') : T('在 Bilibili 開啟', 'Open on Bilibili') }), el('button', { title: T('關閉影片', 'Close the video'), 'aria-label': T('關閉影片', 'Close the video'), html: ic('close'), onclick: function () { d.close(); } })]),
+    el('div', { class: 'fr' }, [el('iframe', { src: src, title: tx(f.t), allow: 'autoplay; encrypted-media; fullscreen; picture-in-picture', referrerpolicy: 'strict-origin-when-cross-origin', allowfullscreen: true })])]);
+  d.addEventListener('close', function () { d.remove(); }); d.addEventListener('click', function (e) { if (e.target === d) d.close(); });
+  document.body.append(d); d.showModal();
+}
+
+/* ---------- sliders, buttons, read-outs ---------- */
+var live = [], outs = [];
+function fmt(v, stp) { var d = stp >= 1 ? 0 : Math.min(4, Math.ceil(-Math.log10(stp) - 1e-9)); return (+v).toFixed(d); }
+function ctl(s) {
+  live = []; outs = []; if (!s.c && !s.r) return null;
+  var box = el('section', { class: 'ctl' });
+  if (s.c) box.append(el('h3', { text: T('動手試', 'Try it') }));
+  if (s.try) box.append(el('p', { class: 'try', html: tx(s.try) }));
+  (s.c || []).forEach(function (c, i) {
+    var k = c[0], lab = T(c[1], c[2]);
+    if (Array.isArray(c[3])) {
+      var bs = c[3].map(function (o, v) { return el('button', { text: tx(o), onclick: function () { S[k] = P[k] = v; delete from[k]; if (s.on) s.on(S, k); } }); });
+      box.append(el('div', { class: 'seg', role: 'group', 'aria-label': lab }, [el('span', { class: 'sl', text: lab }), el('div', {}, bs)]));
+      live.push(function () { bs.forEach(function (b, v) { var on = S[k] === v; if (b.getAttribute('aria-pressed') !== String(on)) b.setAttribute('aria-pressed', String(on)); }); }); return;
+    }
+    var id = 'c' + i, unit = c[6] || '', f = c[7], out = el('output', { for: id }), inp = el('input', { type: 'range', id: id, min: c[3], max: c[4], step: c[5], oninput: function () { S[k] = P[k] = +inp.value; delete from[k]; if (s.on) s.on(S, k); show(); } });
+    function show() { var v = f ? f(S[k]) : fmt(S[k], c[5]) + (unit ? ' ' + tx(unit) : ''); if (out.textContent !== v) out.textContent = v; var u = (S[k] - c[3]) / (c[4] - c[3]) * 100; inp.style.setProperty('--u', clamp(u, 0, 100) + '%'); }
+    box.append(el('div', { class: 'rg' }, [el('label', { for: id, text: lab }), out, inp]));
+    live.push(function () { if (Math.abs(+inp.value - S[k]) > c[5] / 2) inp.value = S[k]; show(); });
+  });
+  if (s.r) { var dl = el('dl', { class: 'rd' }); box.append(dl); live.push(function () { var r = s.r(S); while (outs.length < r.length) { var a = el('dt'), b = el('dd'); dl.append(el('div', {}, [a, b])); outs.push([a, b]); } r.forEach(function (x, i) { var a = T(x[0], x[1]); if (outs[i][0].textContent !== a) outs[i][0].textContent = a; if (outs[i][1].textContent !== x[2]) outs[i][1].textContent = x[2]; }); }); }
+  return box;
+}
+/* Worded answers: spread the right one over A to D, the same way on every device. Numbers stay in order. */
+function places(s) {
+  var o = s.q.o, n = o.length, all = o.map(function (x, i) { return i; }), plain = o.map(function (x) { return x[0].replace(/<[^>]+>/g, ''); });
+  if (plain.filter(function (x) { return /^[約第−+\-]*\s*[\d.]/.test(x); }).length > 1 || /^(以上|都不)/.test(plain[n - 1])) return all;
+  var h = 17; s.id.split('').forEach(function (c) { h = (h * 31 + c.charCodeAt(0)) % 9973; });
+  all.splice(s.q.a, 1); all.splice(n === 4 ? [0, 3, 1, 0, 3, 2][h % 6] : h % n, 0, s.q.a); return all;
+}
+function ask(s) {
+  if (!s.q) return null; var Q = s.q, p = prog[s.id], box = el('section', { class: 'ask' }), why = el('p', { class: 'why', hidden: true, role: 'status' });
+  var at = places(s), os = at.map(function (i, k) { return el('button', { html: '<b>' + 'ABCD'[k] + '</b> ' + tx(Q.o[i]), onclick: function () { pick(i, true); } }); }), key = 'ABCD'[at.indexOf(Q.a)];
+  function pick(i, save) {
+    os.forEach(function (b, k) { var j = at[k]; b.className = j === Q.a ? 'good' : j === i ? 'miss' : ''; b.setAttribute('aria-pressed', String(j === i)); });
+    why.hidden = false; why.innerHTML = '<b>' + (i === Q.a ? T('答對了。', 'Correct.') : T('正確答案是 ' + key + '。', 'The answer is ' + key + '.')) + '</b> ' + tx(Q.w);
+    if (save) { p = prog[s.id] = prog[s.id] || { s: 1 }; p.a = i; p.q = i === Q.a ? 1 : 0; store.set('p' + L.n, prog); }
+  }
+  box.append(el('h3', { text: T('想一想', 'Check yourself') }), el('p', { html: tx(Q.q) }), el('div', { class: 'op' }, os), why);
+  if (p && p.a != null && !cls) pick(p.a, false); return box;
+}
+
+/* ---------- narration ---------- */
+var au = new Audio(), timer = 0; au.preload = 'auto';
+function stop() { playing = false; clearTimeout(timer); au.pause(); au.onended = au.onerror = null; }
+function est(s) { return lang === 'zh' ? s.length / 4.6 : s.split(/\s+/).length / 2.5; }
+function talk() {
+  clearTimeout(timer); au.onended = au.onerror = null; au.pause(); if (!playing) return; if (asking()) { playing = false; buildNav(); return; }
+  var s = SL[si], key = s.id + '-' + (st + 1), d = (DUR[lang] || {})[key], say = say1(s.steps[st].n);
+  function done() {
+    if (!playing) return;
+    timer = setTimeout(function () {
+      if (st < stops(s) - 1) step(1); else { playing = false; buildNav(); }
+    }, 700);
+  }
+  function silent() { timer = setTimeout(done, est(say) * 1000 / rate); }
+  if (!d) { silent(); return; }
+  au.src = 'audio/' + lang + '/' + key + '.mp3?v=' + d[1]; au.muted = muted; au.playbackRate = rate; au.defaultPlaybackRate = rate;
+  au.onended = done; au.onerror = silent;
+  var p = au.play(); if (p && p.catch) p.catch(function (e) { if (e && e.name === 'NotAllowedError') { playing = false; buildNav(); } });
+  var nk = st < s.steps.length - 1 ? s.id + '-' + (st + 2) : SL[si + 1] ? SL[si + 1].id + '-1' : null, nd = nk && DUR[lang][nk];
+  if (nd) { var pre = new Audio(); pre.preload = 'auto'; pre.src = 'audio/' + lang + '/' + nk + '.mp3?v=' + nd[1]; }
+}
+function toggle() { if (!playing && asking()) { playing = true; step(1); return; } if (playing) { playing = false; clearTimeout(timer); au.pause(); buildNav(); return; } playing = true; buildNav(); talk(); }
+function toggleMute() { muted = !muted; store.set('mute', muted); au.muted = muted; buildBar(); }
+function setLang(l) { if (l === lang) return; lang = l; store.set('lang', l); var u = new URL(location.href); if (u.searchParams.has('lang')) { u.searchParams.set('lang', l); history.replaceState(null, '', u); } buildBar(); if (view === 'cover') buildCover(); else { buildSide(false); buildNav(); talk(); } }
+function setClass(v, quiet) { cls = v; store.set('class', v); html.classList.toggle('cls', v); if (v && playing) { stop(); } if (!quiet) { buildBar(); if (view === 'play') { buildSide(false); buildNav(); } resize(); } }
+function full() { if (document.fullscreenElement) document.exitFullscreen(); else if (html.requestFullscreen) html.requestFullscreen(); }
+
+/* ---------- keyboard and presentation clicker ---------- */
+document.addEventListener('keydown', function (e) {
+  if (e.ctrlKey || e.metaKey || e.altKey || document.querySelector('dialog[open]')) return; var k = e.key, f = document.activeElement, r = f && f.type === 'range';
+  if (html.classList.contains('black')) { html.classList.remove('black'); e.preventDefault(); return; }
+  if (k === 'b' || k === 'B' || k === '.') { if (view === 'play') html.classList.add('black'); }
+  else if (k === 'l' || k === 'L') setLang(lang === 'zh' ? 'en' : 'zh');
+  else if (k === 'f' || k === 'F') full();
+  else if (k === 'm' || k === 'M') toggleMute();
+  else if (k === 'c' || k === 'C') { cc = !cc; store.set('cc', cc); buildBar(); }
+  else if (view !== 'play') return;
+  else if (k === 'PageDown' || (k === 'ArrowRight' && !r)) { e.preventDefault(); step(1); }
+  else if (k === 'PageUp' || (k === 'ArrowLeft' && !r)) { e.preventDefault(); step(-1); }
+  else if (k === ' ' && !(f && /^(BUTTON|A|INPUT)$/.test(f.tagName) && f !== document.body)) { e.preventDefault(); toggle(); }
+  else if (k === 'Escape' && !document.fullscreenElement) go('cover');
+});
+
+/* ---------- drawing loop ---------- */
+var dpr = 1, cw = 0, chh = 0, lastT = 0, seen = true;
+function resize() { var r = stage.getBoundingClientRect(); if (!r.width) return; dpr = Math.min(2.5, window.devicePixelRatio || 1); cw = r.width; chh = r.height; cv.width = Math.round(cw * dpr); cv.height = Math.round(chh * dpr); }
+if (window.ResizeObserver) new ResizeObserver(resize).observe(stage); else addEventListener('resize', resize);
+if (window.IntersectionObserver) new IntersectionObserver(function (e) { seen = e[e.length - 1].isIntersecting; }).observe(stage);
+var tick = 0;
+function frame(now) {
+  requestAnimationFrame(frame); var dt = Math.min(.05, (now - lastT) / 1000 || 0); lastT = now; if (view !== 'play' || !cw || !seen) return;
+  if (tw < 1) { tw = Math.min(1, tw + dt / .9); var u = ease(tw); Object.keys(from).forEach(function (k) { S[k] = tw >= 1 ? P[k] : from[k] + (P[k] - from[k]) * u; }); }
+  if (!reduce) t += dt;
+  g.begin(cw, chh, dpr);
+  try { SL[si].d(g, S, t, reduce ? 0 : dt); } catch (e) { if (!SL[si].err) { SL[si].err = 1; console.error(SL[si].id, e); } }
+  if (++tick % 4 === 0 || tw < 1) live.forEach(function (f) { f(); });
+}
+requestAnimationFrame(frame);
+
+/* ---------- start ---------- */
+function route() {
+  var h = decodeURIComponent(location.hash.slice(1)), m = /^(\d+\.\d+)(?:-(\d+))?$/.exec(h), i = m ? SL.findIndex(function (s) { return s.id === m[1]; }) : -1;
+  if (i >= 0) { open(i, clamp((+m[2] || 1) - 1, 0, stops(SL[i]) - 1), false, true); return; }
+  buildBar(); buildCover(); if (h === 'sum') go('cover', 'sum'); else { view = 'cover'; play.hidden = true; cover.hidden = false; }
+}
+addEventListener('hashchange', route); route();
+window.EO = { open: open, step: step, go: go, set: function (o) { Object.assign(S, o); Object.assign(P, o); from = {}; tw = 1; }, state: function () { return { S: S, si: si, st: st, view: view, playing: playing, lang: lang, t: t }; }, seek: function (v) { t = v; }, draw: function (w, h, r) { cw = w; chh = h; } };
+})();
