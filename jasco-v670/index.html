@@ -221,6 +221,10 @@ select.sel{width:100%;min-height:40px;padding:6px 10px;border-radius:10px;border
  .ib.lang{padding:0 9px}
 }
 @media (prefers-reduced-motion:reduce){.notes li{transition:none}}
+/* top bar: the buttons always stay clear; the title and then the icon give way where there is no room for them */
+.brand{min-width:0}
+@media (min-aspect-ratio:5/4) and (max-width:1365px),(max-aspect-ratio:5/4) and (max-width:430px){.brand div{position:absolute;width:1px;height:1px;overflow:hidden;clip-path:inset(50%)}}
+@media (min-aspect-ratio:5/4) and (max-width:1139px),(max-aspect-ratio:5/4) and (max-width:340px){.brand svg{display:none}}
 </style>
 </head>
 <body>
