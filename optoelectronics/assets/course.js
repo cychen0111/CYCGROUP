@@ -21,7 +21,7 @@ window.COURSE = {
     { w: 12, d: '2027-05-11', k: 'class', t: ['光波導與光纖、光纖通訊', 'Optical waveguides and fibers, fiber telecommunication'], p: [{ s: ['7.4', '7.5', '7.6'] }, { s: ['7.7', '7.8', '7.9'] }, { s: ['8.1', '8.2', '8.3'] }], a: ['7.10'] },
     { w: 13, d: '2027-05-18', k: 'class', t: ['光纖通訊系統、影像與能帶', 'Fiber optic telecommunication, images and energy bands'], p: [{ s: ['8.4', '8.5', '8.6'] }, { s: ['8.7', '8.8', '8.9'] }, { s: ['9.1', '9.2', '9.3'], x: ['課堂影片：能階、能帶與發光', 'Class video: levels, bands and light'] }] },
     { w: 14, d: '2027-05-25', k: 'class', t: ['pn 接面與太陽能電池', 'pn junctions and solar cells'], p: [{ s: ['9.4', '11.1', '11.2'] }, { s: ['11.3', '11.4', '11.5'], x: ['課堂影片：How do solar panels work?', 'Class video: How do solar panels work?'] }, { s: ['9.6', '11.6', '11.7'] }], a: ['11.8'] },
-    { w: 15, d: '2027-06-01', k: 'class', t: ['LED、相機、螢幕與全像術', 'LEDs, cameras, displays and holography'], p: [{ s: ['9.5', '9.7', '9.8'], x: ['課堂影片：藍光 LED 的故事', 'Class video: the story of the blue LED'] }, { s: ['10.1', '10.2', '10.3'] }, { s: ['10.4', '10.5', '10.6'], x: ['期末複習重點', 'What to review for the final'] }], a: ['9.9', '10.7'] },
+    { w: 15, d: '2027-06-01', k: 'class', t: ['LED、相機、螢幕與全像術', 'LEDs, cameras, displays and holography'], p: [{ s: ['9.5', '9.7', '9.8'], x: ['課前在家看：藍光 LED 的故事，34 分鐘（9.5 的影片）', 'Watch at home before class: the story of the blue LED, 34 min (the video in 9.5)'] }, { s: ['10.1', '10.2', '10.3'] }, { s: ['10.4', '10.5', '10.6'], x: ['期末複習重點', 'What to review for the final'] }], a: ['9.9', '10.7'] },
     { w: 16, d: '2027-06-08', k: 'exam', t: ['期末考：第 5–11 章', 'Final exam: Chapters 5–11'], p: [] }
   ],
   /* 預定的開放與截止時間（台灣時間）。作業後台開放後，以老師試算表裡的時間為準。 */
