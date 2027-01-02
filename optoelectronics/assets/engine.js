@@ -147,10 +147,10 @@ function buildNav() {
 }
 function buildSide(fresh) {
   var s = SL[si], keep = fresh ? 0 : side.scrollTop;
-  side.replaceChildren(
+  side.replaceChildren.apply(side, [
     el('h2', { class: 'st', html: '<b>' + s.id + '</b> ' + tx(s.t) }),
     el('ol', { class: 'steps', 'aria-live': 'polite' }, s.steps.map(function (x, j) { return el('li', {}, [el('button', { onclick: function () { if (j !== st) { st = j; aim(st); mark(); buildBar(); syncSteps(); buildNav(); talk(); } }, html: tx(x.x) + (x.eq ? '<span class="eq">' + tex(tx(x.eq)) + '</span>' : '') })]); })),
-    films(s.vid), ctl(s), ask(s), words(s));
+    films(s.vid), ctl(s), ask(s), words(s)].filter(Boolean)); /* replaceChildren would print an empty part as the word null */
   syncSteps(); side.scrollTop = keep;
 }
 function syncSteps() {
