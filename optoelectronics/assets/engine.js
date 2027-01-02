@@ -125,8 +125,8 @@ function extra(CH) {
       el('p', { class: 'note', text: T('JEKray 在瀏覽器裡模擬真的光學桌，光怎麼走、光點多大，馬上算給你看。點零件，在 Setup 改數字、按 Enter，再看 Readout。介面是英文，免費，不用註冊；跳出登入或訂閱視窗，按 Not now 或 X 關掉。用電腦比較好操作。', 'JEKray simulates a real optical bench in your browser and works out at once where the light goes. Click a part, change a number under Setup, press Enter, then look at Readout. It is free and needs no account. Close any sign-in or subscription box with Not now or the X. A computer works better than a phone.') }),
       el('ul', { class: 'dp ex' }, LB.map(function (v) { return row(K.jek + v[2], v[0] + ' ' + tx(v[3]), tx(v[4])); }))]) : null,
     RL.length ? el('div', { class: 'ig' }, [el('h2', { text: T('一分鐘短影片', 'One-minute videos') }),
-      el('p', { class: 'note', text: T('在 Instagram 看，文字是英文。跳出註冊視窗時，先試著按 X 關掉。', 'On Instagram, in English. If a sign-up window appears, try closing it with the X.') }),
-      el('ul', { class: 'dp ex' }, RL.map(function (v) { var g = K.ig[v[1]]; return row(g[0] + v[2] + '/', v[0] + ' ' + T(v[3], v[4]), T(g[1] + '，' + v[5] + ' 秒' + (v[6] ? '，標示 AI 內容' : ''), g[1] + ', ' + v[5] + ' s' + (v[6] ? ', labeled AI content' : ''))); }))]) : null].filter(Boolean));
+      el('p', { class: 'note', text: T('在 Instagram 看，沒有註明中文的都是英文。跳出註冊視窗時，先試著按 X 關掉。', 'On Instagram, in English unless marked. If a sign-up window appears, try closing it with the X.') }),
+      el('ul', { class: 'dp ex' }, RL.map(function (v) { var g = K.ig[v[1]]; return row(g[0] + v[2] + '/', v[0] + ' ' + T(v[3], v[4]), T(g[1] + '，' + (g[2] ? '中文，' : '') + v[5] + ' 秒' + (v[6] ? '，標示 AI 內容' : ''), g[1] + ', ' + (g[2] ? 'in Chinese, ' : '') + v[5] + ' s' + (v[6] ? ', labeled AI content' : ''))); }))]) : null].filter(Boolean));
 }
 
 /* ---------- player ---------- */
@@ -170,7 +170,7 @@ function buildSide(fresh) {
   side.replaceChildren.apply(side, [
     el('h2', { class: 'st', html: '<b>' + s.id + '</b> ' + tx(s.t) }),
     el('ol', { class: 'steps', 'aria-live': 'polite' }, s.steps.map(function (x, j) { return el('li', {}, [el('button', { onclick: function () { if (j !== st) { st = j; aim(st); mark(); buildBar(); syncSteps(); buildNav(); talk(); } }, html: tx(x.x) + (x.eq ? '<span class="eq">' + tex(tx(x.eq)) + '</span>' : '') })]); })),
-    films(s.vid), see(s.see, T('接著看', 'See also')), see(s.look, T('查真實的數據', 'Look up real data')), ctl(s), ask(s), words(s)].filter(Boolean)); /* replaceChildren would print an empty part as the word null */
+    films(s.vid), see(s.see, T('接著看', 'See also')), see(s.look, T('查真實的數據', 'Look up real data')), ctl(s), ask(s), real(s), words(s)].filter(Boolean)); /* replaceChildren would print an empty part as the word null */
   syncSteps(); side.scrollTop = keep;
 }
 function setCap(s) {
@@ -205,6 +205,12 @@ function see(v, h) {
   return v && el('p', { class: 'see' }, [el('b', { text: h })].concat(v.map(function (x) {
     if (/^https?:/.test(x[0])) return el('a', { href: x[0], target: '_blank', rel: 'noopener', text: T(x[1], x[2]) });
     var n = +x[0].split('.')[0], c = K.ch[n - 1]; return el('a', { href: (n === L.n ? '' : '../' + c.d + '/?lang=' + lang) + '#' + x[0], html: '<i>' + x[0] + '</i> ' + T(x[1], x[2]) }); })));
+}
+/* real: a true story that uses this slice: title, paragraphs, a question with a folded answer, links */
+function real(s) {
+  var r = s.real; if (!r) return null;
+  return el('details', { class: 'tm rl' }, [el('summary', { text: T('真實案例：', 'A real case: ') + tx(r.t) })].concat(r.x.map(function (p) { return el('p', { html: tx(p) }); }), [
+    el('details', {}, [el('summary', { text: tx(r.q) }), el('p', { html: tx(r.a) })]), see(r.l, T('看影片和原文', 'Watch and read'))]));
 }
 function films(v) {
   if (!v || !v.length) return null;
