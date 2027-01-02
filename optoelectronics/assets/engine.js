@@ -106,12 +106,27 @@ function buildCover() {
       L.spec ? el('div', { class: 'spec' }, [el('h2', { text: T('推測設計提問', 'Speculative design question') }), el('p', { html: tx(L.spec) })]) : null]),
     CH.vid || CH.deep ? el('section', { class: 'two more' }, [
       CH.vid ? el('div', {}, [el('h2', { text: T('補強影片', 'Review videos (in Chinese)') }), el('p', { class: 'note', html: T('義守大學電子工程學系陳柏勳老師團隊製作。哪裡不熟，就看哪一集。', 'Made by Prof. Chen Po-Hsun and his team, Department of Electronic Engineering, I-Shou University.') + ' <a href="' + K.ishou + '" target="_blank" rel="noopener">' + T('全部播放清單', 'All playlists') + '</a>' }), films(CH.vid.map(function (v) { return { yt: v[0], t: [v[1], v[2]], m: v[3] }; }))]) : null,
-      el('div', {}, [el('h2', { text: T('延伸學習', 'Go further') }), el('ul', { class: 'dp' }, (CH.deep || []).map(function (v) { return el('li', {}, [el('a', { href: v[0], target: '_blank', rel: 'noopener', text: T(v[1], v[2]) })]); }).concat((CH.reel || []).map(function (v) { return el('li', {}, [el('a', { href: K.reels + 'reel/' + v[1] + '/', target: '_blank', rel: 'noopener' }, [v[0] + ' ' + T(v[2], v[3]), el('small', { text: T('Instagram，' + v[4] + ' 秒' + (v[5] ? '，標示 AI 內容' : ''), 'Instagram, ' + v[4] + ' s' + (v[5] ? ', labeled AI content' : '')) })])]); }), [el('li', {}, [el('a', { href: K.links, target: '_blank', rel: 'noopener', text: T('CYC Group 學習連結（更多線上課程）', 'CYC Group links (more online courses)') })])])), CH.reel ? el('p', { class: 'note', text: T('Instagram 短影片由 The Device Physics 製作，文字是英文。跳出註冊視窗時，先試著按 X 關掉。', 'The Instagram videos are by The Device Physics. If a sign-up window appears, try closing it with the X.') }) : null, el('p', { class: 'rfl' }, [el('a', { class: 'sec', href: '../refs/?ch=' + L.n + '&lang=' + lang, text: T('這一章的參考資料', 'Books and links for this chapter') })]), el('p', { class: 'note', text: T('書、免費課本、YouTube 和動手玩，從大一用到研究所。', 'Books, free textbooks, YouTube and simulations, for your first year and for later years.') })])]) : null,
+      el('div', {}, [el('h2', { text: T('延伸學習', 'Go further') }), el('ul', { class: 'dp' }, (CH.deep || []).map(function (v) { return el('li', {}, [el('a', { href: v[0], target: '_blank', rel: 'noopener', text: T(v[1], v[2]) })]); }).concat([el('li', {}, [el('a', { href: K.links, target: '_blank', rel: 'noopener', text: T('CYC Group 學習連結（更多線上課程）', 'CYC Group links (more online courses)') })])])), el('p', { class: 'rfl' }, [el('a', { class: 'sec', href: '../refs/?ch=' + L.n + '&lang=' + lang, text: T('這一章的參考資料', 'Books and links for this chapter') })]), el('p', { class: 'note', text: T('書、免費課本、YouTube 和動手玩，從大一用到研究所。', 'Books, free textbooks, YouTube and simulations, for your first year and for later years.') })])]) : null,
+    extra(CH),
     el('section', { class: 'end' }, [
       el('a', { class: 'pri', href: '../homework/?hw=' + L.n + '&lang=' + lang, text: T('第 ' + L.n + ' 章作業', 'Chapter ' + L.n + ' homework') }),
       pv ? el('a', { class: 'sec', href: '../' + pv.d + '/?lang=' + lang, text: T('上一章：', 'Previous: ') + tx(pv.t) }) : null,
       nx ? el('a', { class: 'sec', href: '../' + nx.d + '/?lang=' + lang, text: T('下一章：', 'Next: ') + tx(nx.t) }) : null,
       el('p', { class: 'note', html: T('鍵盤：← → 或簡報筆換步驟，空白鍵播放講解，M 聲音，C 字幕，L 語言，F 全螢幕，B 黑畫面。', 'Keys: ← → or a clicker to step, Space to play narration, M sound, C captions, L language, F full screen, B blank screen.') })])].filter(Boolean));
+}
+
+/* ---------- the JEKray bench and the Instagram videos of this chapter ---------- */
+function extra(CH) {
+  var LB = CH.lab || [], RL = CH.reel || [];
+  function row(href, a, b) { return el('li', {}, [el('a', { href: href, target: '_blank', rel: 'noopener', text: a }), el('small', { text: b })]); }
+  if (!LB.length && !RL.length) return null;
+  return el('section', { class: 'two more' + (LB.length && RL.length ? '' : ' one') }, [
+    LB.length ? el('div', { class: 'jk' }, [el('h2', { text: T('線上光學桌', 'Online optical bench') }),
+      el('p', { class: 'note', text: T('JEKray 在瀏覽器裡模擬真的光學桌，光怎麼走、光點多大，馬上算給你看。點零件，在 Setup 改數字、按 Enter，再看 Readout。介面是英文，免費，不用註冊；跳出登入或訂閱視窗，按 Not now 或 X 關掉。用電腦比較好操作。', 'JEKray simulates a real optical bench in your browser and works out at once where the light goes. Click a part, change a number under Setup, press Enter, then look at Readout. It is free and needs no account. Close any sign-in or subscription box with Not now or the X. A computer works better than a phone.') }),
+      el('ul', { class: 'dp ex' }, LB.map(function (v) { return row(K.jek + v[2], v[0] + ' ' + tx(v[3]), tx(v[4])); }))]) : null,
+    RL.length ? el('div', { class: 'ig' }, [el('h2', { text: T('一分鐘短影片', 'One-minute videos') }),
+      el('p', { class: 'note', text: T('在 Instagram 看，文字是英文。跳出註冊視窗時，先試著按 X 關掉。', 'On Instagram, in English. If a sign-up window appears, try closing it with the X.') }),
+      el('ul', { class: 'dp ex' }, RL.map(function (v) { var g = K.ig[v[1]]; return row(g[0] + v[2] + '/', v[0] + ' ' + T(v[3], v[4]), T(g[1] + '，' + v[5] + ' 秒' + (v[6] ? '，標示 AI 內容' : ''), g[1] + ', ' + v[5] + ' s' + (v[6] ? ', labeled AI content' : ''))); }))]) : null].filter(Boolean));
 }
 
 /* ---------- player ---------- */
