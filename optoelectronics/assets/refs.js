@@ -58,6 +58,7 @@ window.REFS = {
     [[4], 2, 'v', 'https://www.youtube.com/playlist?list=PLj6E8qlqmkFsY5VNWWzVaiA-rGnHh5sA9', ['物理光學，陽明交大許根玉老師', 'Physical Optics, Prof. Hsu Ken-Yuh, NYCU'], ['英語授課，14 講', 'In English, 14 lectures'], '4.1\u20134.9'],
     [[4], 2, 'v', 'https://www.youtube.com/@adoniskuo3003', ['薄膜光學，中央大學郭倩丞老師', 'Thin-film optics, Prof. Kuo Chien-Cheng, NCU'], ['中文', 'Chinese'], '4.5'],
     [[4, 11], 2, 'v', 'https://www.youtube.com/watch?v=OBh7fP2wg48', ['用光學和光譜分析半導體薄膜，工研院賴志明博士', 'Optical analysis of semiconductor thin films, Dr. Lai Chih-Ming, ITRI'], ['中文演講，第 1 段 46 分鐘', 'Talk in Chinese, part 1, 46 min'], '4.4, 4.5, 11.6', ['第 1 段複習干涉和反射，第 2 段講抗反射膜和能隙，第 3 段講光致發光、拉曼和橢圓偏光。', 'Part 1 reviews interference and reflection. Part 2: antireflection coatings and band gaps. Part 3: photoluminescence, Raman and ellipsometry.'], [[['第 2 段，20 分鐘', 'Part 2, 20 min'], 'https://www.youtube.com/watch?v=bLfsG_z_WKM'], [['第 3 段，37 分鐘', 'Part 3, 37 min'], 'https://www.youtube.com/watch?v=NCQtWCKV4hI']]],
+    [[4], 2, 'v', 'https://www.youtube.com/playlist?list=PLtoLyxQ6h8tezE8kLyrb0dBh182yqaEEz', ['奈米光子學，KAIST Jang 老師', 'Nanophotonics Lectures, Prof. Min Seok Jang, KAIST'], ['英文，25 講', 'English, 25 lectures'], '4.7', ['從電磁波講到光子晶體和超穎介面。', 'From electromagnetic waves to metasurfaces.']],
     [[4, 11], 2, 'v', 'https://www.youtube.com/playlist?list=PLv0njnu9xhcZGzQMMTu_fISiENcH3YTg_', ['薄膜物理與技術，電子科技大學', 'Thin-film physics and technology, UESTC'], ['中文，23 講，每講約 10 分鐘', 'Chinese, 23 lectures of about 10 min'], '4.5, 11.6', ['薄膜是怎麼鍍上去的：蒸鍍、濺鍍和化學氣相沉積。影片裡的「濺射」就是濺鍍，「等離子體」就是電漿。', 'How films are made: evaporation, sputtering and chemical vapor deposition.']],
     /* 5 */
     [[5], 0, 'v', 'https://www.youtube.com/watch?v=oUEbMjtWc-A', ['雷射怎麼運作，engineerguy', 'How a Laser Works, engineerguy'], ['英文，5 分鐘', 'English, 5 min'], '5.1\u20135.3'],
@@ -95,6 +96,7 @@ window.REFS = {
     [[9], 0, 'v', 'https://www.youtube.com/playlist?list=PL3Acm6ATpGO8_lUb-m2AlSc5urP7jpN3_', ['台灣半導體產業故事，科技洋芋片', 'The story of Taiwan\u2019s chip industry, TECH CHIP'], ['中文動畫，6 支，每支 4 分鐘', 'Chinese animations, 6 videos of 4 min'], '9.3', ['半導體是什麼、晶片怎麼做、台灣怎麼走到今天。可以配自主學習一。', 'What a semiconductor is, how chips are made, and how Taiwan got here. Goes well with self-study 1.']],
     [[9], 0, 'v', 'https://www.youtube.com/watch?v=cy9bsntlx3U', ['高中生也能看懂半導體，陽明交大吳添立老師', 'Semiconductors for high-school students, Prof. Wu Tian-Li, NYCU'], ['中文，2026 年營隊，2 小時 31 分', 'Chinese, a 2026 camp, 2 h 31 min'], '9.3', ['從晶片、電晶體講到 2 奈米。', 'From chips and transistors to 2 nanometers.']],
     [[9], 0, 'r', '#a-semi', ['補充文章：化學與半導體（半導體簡史）', 'Extra reading: chemistry and semiconductors, with a short history'], ['導讀和年表', 'Reading guide and timeline'], '9.3, 9.4'],
+    [[9, 11], 0, 'v', 'https://www.bilibili.com/video/BV1TTEd6DEFK/', ['最簡單易懂的半導體課程', 'The easiest semiconductor course'], ['英文，中英字幕，31 集，每集約 10 分鐘', 'English with subtitles, 31 episodes of about 10 min'], '9.3, 9.4, 11.1\u201311.4', ['第 3 到 8 集講能帶和摻雜，第 10 到 15 集講 pn 接面，第 30、31 集講太陽能電池。', 'Episodes 3 to 8: energy bands and doping. 10 to 15: the pn junction. 30 and 31: solar cells.']],
     [[9], 0, 'v', 'https://www.youtube.com/watch?v=j_nh_R15axU', ['從原子軌域到能帶，陽明交大李大偉老師', 'From atomic orbitals to energy bands, Prof. Li Ta-Wei, NYCU'], ['中文，31 分鐘', 'Chinese, 31 min'], '9.3', ['用化學的說法講能帶：很多原子排在一起，能階就變成一帶。', 'Energy bands in the language of chemistry: put many atoms together and the levels become a band.']],
     [[9], 0, 'v', 'https://www.youtube.com/watch?v=wsdmt0De8Hw', ['CCD 怎麼把光變成照片，engineerguy', 'How a CCD works, engineerguy'], ['英文，4 分鐘', 'English, 4 min'], '9.7'],
     [[9], 0, 'v', 'https://www.youtube.com/watch?v=jiejNAUwcQ8', ['拆開一台液晶螢幕，engineerguy', 'LCD Monitor Teardown, engineerguy'], ['英文，5 分鐘', 'English, 5 min'], '9.8'],
@@ -182,6 +184,7 @@ window.REFS = {
       [['電磁學一，臺大鄭宇翔老師', 'Electromagnetics I, Prof. Cheng Yu-Hsiang, NTU'], ['37 講', '37 lectures'], 'https://www.youtube.com/playlist?list=PL4fidcg5--NQTs-oXGKFgEC-qgfjmuumQ'],
       [['電磁學（一），清大黃衍介老師', 'Electromagnetics I, Prof. Huang Yen-Chieh, NTHU'], ['中文短片', 'Short videos in Chinese'], 'https://www.youtube.com/playlist?list=PLI6pJZaOCtF0_v7LhpT1F7hgmshXQsSSZ', [[['電磁學（二）', 'Part II'], 'https://www.youtube.com/playlist?list=PLI6pJZaOCtF3NiFngO8z36DQ79EFMFH-g']]],
       [['電磁學，清大黃承彬老師', 'Electromagnetics, Prof. Huang Chen-Bin, NTHU'], ['英語授課', 'In English'], 'https://www.youtube.com/playlist?list=PLS0SUwlYe8cy3SZHxO8k9lNiGyllcwpV_'],
+      [['Electromagnetism Lectures，KAIST Jang 老師', 'Electromagnetism Lectures, Prof. Min Seok Jang, KAIST'], ['英文，30 講', 'English, 30 lectures'], 'https://www.youtube.com/playlist?list=PLtoLyxQ6h8tcH9hVnBg0ieJKa5sScmWJF'],
       [['電磁學線上學習平台', 'Electromagnetics learning platform'], ['中文，有動畫和測驗', 'Chinese, with animations and quizzes'], 'https://em.emedu.org.tw/']]],
     [['大二', 'Year 2'], ['應用電子學', 'Applied Electronics'], ['boy'], [6, 9, 11], []],
     [['大二', 'Year 2'], ['工程數學', 'Engineering Mathematics'], ['kre'], [3, 4, 8], []],
@@ -198,6 +201,9 @@ window.REFS = {
       [['MIT 認識雷射與光纖', 'MIT Understanding Lasers and Fiberoptics'], ['英文，5 講', 'English, 5 lectures'], 'https://www.youtube.com/playlist?list=PL6F914D0CF944737A']]],
     [['大三', 'Year 3'], ['近代物理', 'Modern Physics'], ['tho'], [1, 5, 9], [
       [['量子物理，清大賴志煌老師', 'Quantum Physics, Prof. Lai Chih-Huang, NTHU'], ['89 段', '89 videos'], 'https://www.youtube.com/playlist?list=PLS0SUwlYe8cySEz1EGLGyzHuDiDyLcqKB']]],
+    [['選修', 'Electives'], ['材料物理性質', 'Physical Properties of Materials'], ['ka2'], [1, 9], [
+      [['材料物理性質，臺科大蔡孟霖老師', 'Physical Properties of Materials, Prof. Tsai Meng-Lin, Taiwan Tech'], ['25 堂課錄影', '25 class recordings'], 'https://www.youtube.com/playlist?list=PLYJjOnOBdeIGh8AewS-BbTkfanYqjMcmP'],
+      [['材料物理性質，清大陳福榮老師', 'Physical Properties of Materials, Prof. Chen Fu-Rong, NTHU'], ['28 講，從能帶講到光學和磁性', '28 lectures, from energy bands to optics and magnetism'], 'https://www.youtube.com/playlist?list=PLS0SUwlYe8cxLl353DnvnIuFTTjwnKp0g']]],
     [['選修', 'Electives'], ['光電子學', 'Optoelectronics'], ['kas', 'liu'], [5, 6, 7, 9], [
       [['光電子學，陽明交大謝文峰老師', 'Optoelectronics, Prof. Hsieh Wen-Feng, NYCU'], ['中文，整門課', 'Chinese, a full course'], 'https://www.youtube.com/playlist?list=PLv0njnu9xhcay0Pzrj-MEF8POrVTKP3yI']]],
     [['選修', 'Electives'], ['半導體物理與元件', 'Semiconductor Physics and Devices'], ['nea', 'hu', 'ka2'], [9, 11], [
@@ -215,6 +221,7 @@ window.REFS = {
     [['大四、研究所', 'Year 4+'], ['固態物理', 'Solid State Physics'], [], [9], [
       [['固態物理 Ashcroft & Mermin，學者的研究旅程', 'Solid state physics, Ashcroft & Mermin'], ['41 講', '41 lectures'], 'https://www.youtube.com/playlist?list=PLjqcwiODnOeXV-JMt5AG8IWRm7C6RLmFl'],
       [['固體理論', 'Theory of solids'], ['中文，7 章，每章約 20 分鐘', 'Chinese, 7 chapters of about 20 min'], 'https://www.bilibili.com/video/BV1Zk5A63EgS/'],
+      [['磁學、磁性材料與自旋電子學，中研院李尚凡老師', 'Magnetism, magnetic materials and spintronics, Dr. Lee Shang-Fan, Academia Sinica'], ['中文演講，2 小時 42 分', 'Talk in Chinese, 2 h 42 min'], 'https://www.youtube.com/watch?v=5PdYLnyawP4'],
       [['MIT 8.231 Physics of Solids I', 'MIT 8.231 Physics of Solids I'], ['英文，有習題和補充講義，沒有影片', 'English, problem sets and study notes, no video'], 'https://ocw.mit.edu/courses/8-231-physics-of-solids-i-fall-2006/']]],
     [['大四、研究所', 'Year 4+'], ['材料光學', 'Optical Properties of Materials'], ['fox'], [1, 3, 9], [
       [['Optical Properties of Solids，Zollner 教授', 'Optical Properties of Solids, Prof. Stefan Zollner'], ['英文，12 講，有投影片', 'English, 12 lectures with slides'], 'https://www.fzu.cz/en/popularization/online-presentations/optical-properties-solids', [[['中英字幕版', 'With Chinese and English subtitles'], 'https://www.bilibili.com/video/BV1Loc6z8Es5/']]],
