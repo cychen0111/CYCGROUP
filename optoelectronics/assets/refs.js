@@ -24,10 +24,12 @@ window.REFS = {
     [[1], 0, 'p', ['https://phet.colorado.edu/zh_TW/simulations/blackbody-spectrum', 'https://phet.colorado.edu/en/simulations/blackbody-spectrum'], ['PhET 黑體光譜', 'PhET: Blackbody Spectrum'], ['中文', 'English'], '1.9', ['拉溫度，看顏色和峰值怎麼變。', 'Move the temperature and watch the color and the peak.']],
     [[1], 0, 'v', 'https://www.youtube.com/watch?v=V_jYXQFjCmA', ['電磁波從哪裡來，ScienceClic', 'The origin of electromagnetic waves, ScienceClic'], ['英文，12 分鐘', 'English, 12 min'], '1.2, 1.4'],
     [[1], 0, 'v', 'https://www.youtube.com/watch?v=vlhqeMqnox0', ['光的故事，林清富教授', 'The story of light, Prof. Lin Ching-Fuh'], ['中文，1 小時 28 分', 'Chinese, 1 h 28 min'], '1.1', ['參考書《光電工程概論》作者的科普演講。', 'A public lecture by an author of one of our reference books.']],
+    [[1], 0, 'v', 'https://www.youtube.com/watch?v=tny9sqaMw0w', ['漫談電磁學發展與無線通訊，臺大陳士元老師', 'The story of electromagnetics and wireless communication, Prof. Chen Shih-Yuan, NTU'], ['中文，36 分鐘', 'Chinese, 36 min'], '1.2, 1.4', null, [[['第 2 集，39 分鐘', 'Part 2, 39 min'], 'https://www.youtube.com/watch?v=h40tqCgRfoI']]],
     [[1], 0, 'r', 'https://bimonthly.ps-taiwan.org/articles/67bc32871efd7411b20cc851', ['愛因斯坦的真正革命性思想：光量子假說', 'Einstein\u2019s truly revolutionary idea: the light quantum'], ['中文，物理雙月刊', 'Chinese, Physics Bimonthly'], '1.3'],
     [[1], 0, 'r', 'https://bimonthly.ps-taiwan.org/articles/67bc241e1efd7411b20c7830', ['海洋光學點亮水中藻類', 'Ocean optics and algae'], ['中文，物理雙月刊', 'Chinese, Physics Bimonthly'], '1.10', ['光進到海裡會怎麼樣？海大學生可以看看。', 'What happens to light in the sea?']],
     [[1], 0, 'v', 'https://www.youtube.com/playlist?list=PLv0njnu9xhcYwE1iGxwgvQ1teMZfWHuDt', ['微觀化學世界，陽明交大李大偉老師', 'The microscopic world of chemistry, Prof. Li Ta-Wei, NYCU'], ['中文，一週約 5 支短片', 'Chinese, about 5 short videos a week'], '1.3, 1.8', ['前三週講光子、電子波和氫原子，和這一章最有關。', 'Weeks 1 to 3 are about photons, electron waves and the hydrogen atom, as in this chapter.']],
     [[1], 1, 'r', 'https://openstax.org/books/university-physics-volume-3/pages/6-introduction', ['OpenStax 第 6 章：光子與物質波', 'OpenStax Chapter 6: Photons and Matter Waves'], ['英文，免費', 'English, free'], '1.3, 1.8, 1.9'],
+    [[1], 1, 'v', 'https://www.youtube.com/watch?v=QCX62YJCmGk', ['這個實驗考驗你對光的理解，3Blue1Brown', 'This tests your understanding of light, 3Blue1Brown'], ['英文，10 分鐘', 'English, 10 min'], '1.5, 1.10', ['偏振光穿過糖水，為什麼會出現彩色條紋？', 'Why do colored stripes appear when polarized light goes through sugar water?'], [[['第 2 集：光從哪裡來', 'Part 2: how wiggling charges give rise to light'], 'https://www.youtube.com/watch?v=aXRTczANuIs'], [['中英字幕版', 'With Chinese and English subtitles'], 'https://www.bilibili.com/video/BV1Fm4y1T7Vp/']]],
     [[1], 1, 'r', 'https://bimonthly.ps-taiwan.org/articles/6afbf7549872f85d8b939b86', ['促發普朗克量子論的先決實驗基礎', 'The experiments behind Planck\u2019s quantum theory'], ['中文，物理雙月刊', 'Chinese, Physics Bimonthly'], '1.9'],
     /* 2 */
     [[2], 0, 'v', 'https://www.youtube.com/watch?v=c0CbVLvDgQk', ['雷射安全講座，中央研究院物理研究所', 'Introduction to laser safety, Institute of Physics, Academia Sinica'], ['中文字幕，33 分鐘', 'Chinese with subtitles, 33 min'], '2.5\u20132.9', ['以後進雷射實驗室，先看這一支。', 'Watch this before you enter a laser laboratory.']],
@@ -91,6 +93,7 @@ window.REFS = {
     [[8], 1, 'r', 'https://www.thefoa.org/Timeline/index.html', ['光纖的年表，FOA', 'Fiber optic timeline, FOA'], ['英文', 'English'], '8.1'],
     /* 9 */
     [[9], 0, 'v', 'https://www.youtube.com/playlist?list=PL3Acm6ATpGO8_lUb-m2AlSc5urP7jpN3_', ['台灣半導體產業故事，科技洋芋片', 'The story of Taiwan\u2019s chip industry, TECH CHIP'], ['中文動畫，6 支，每支 4 分鐘', 'Chinese animations, 6 videos of 4 min'], '9.3', ['半導體是什麼、晶片怎麼做、台灣怎麼走到今天。可以配自主學習一。', 'What a semiconductor is, how chips are made, and how Taiwan got here. Goes well with self-study 1.']],
+    [[9], 0, 'v', 'https://www.youtube.com/watch?v=cy9bsntlx3U', ['高中生也能看懂半導體，陽明交大吳添立老師', 'Semiconductors for high-school students, Prof. Wu Tian-Li, NYCU'], ['中文，2026 年營隊，2 小時 31 分', 'Chinese, a 2026 camp, 2 h 31 min'], '9.3', ['從晶片、電晶體講到 2 奈米。', 'From chips and transistors to 2 nanometers.']],
     [[9], 0, 'r', '#a-semi', ['補充文章：化學與半導體（半導體簡史）', 'Extra reading: chemistry and semiconductors, with a short history'], ['導讀和年表', 'Reading guide and timeline'], '9.3, 9.4'],
     [[9], 0, 'v', 'https://www.youtube.com/watch?v=j_nh_R15axU', ['從原子軌域到能帶，陽明交大李大偉老師', 'From atomic orbitals to energy bands, Prof. Li Ta-Wei, NYCU'], ['中文，31 分鐘', 'Chinese, 31 min'], '9.3', ['用化學的說法講能帶：很多原子排在一起，能階就變成一帶。', 'Energy bands in the language of chemistry: put many atoms together and the levels become a band.']],
     [[9], 0, 'v', 'https://www.youtube.com/watch?v=wsdmt0De8Hw', ['CCD 怎麼把光變成照片，engineerguy', 'How a CCD works, engineerguy'], ['英文，4 分鐘', 'English, 4 min'], '9.7'],
@@ -200,10 +203,12 @@ window.REFS = {
     [['選修', 'Electives'], ['半導體物理與元件', 'Semiconductor Physics and Devices'], ['nea', 'hu', 'ka2'], [9, 11], [
       [['半導體物理基礎，中央大學張殷榮老師', 'Fundamentals of Semiconductor Physics, Prof. Chang Yin-Jung, NCU'], ['中文，134 段', 'Chinese, 134 videos'], 'https://www.youtube.com/playlist?list=PLzzqyD41XG-D9hQzqVhVsks2_u5X7cJ1G'],
       [['半導體物理與元件，Hope College Remillard 老師', 'Semiconductor Physics and Devices, Prof. Stephen Remillard, Hope College'], ['英文，80 支短片', 'English, 80 short videos'], 'https://www.youtube.com/playlist?list=PLmfHzApbF5dYnZTqPDsJj31mOQtD7vDT2'],
+      [['半導體物理與元件，陽明交大吳添立老師', 'Semiconductor Physics and Devices, Prof. Wu Tian-Li, NYCU'], ['英語授課，2026 年', 'In English, 2026'], 'https://www.youtube.com/playlist?list=PLOj85jQ5D7J-_Ce-YA1J7PtiW6qyfqTaq'],
       [['MIT 材料的電學、光學和磁學特性', 'MIT Electronic, Optical and Magnetic Properties of Materials'], ['英文', 'English'], 'https://www.bilibili.com/video/BV1tQeF6TE5z/']]],
     [['選修', 'Electives'], ['半導體製程技術', 'Semiconductor Processing'], ['xia'], [4, 9], [
       [['半導體製程與整合，清大吳永俊老師', 'Semiconductor Engineering, Prof. Wu Yung-Chun, NTHU'], ['中文，36 集', 'Chinese, 36 episodes'], 'https://www.youtube.com/playlist?list=PLUw9obN1dChw8yD6zMoU3mZRRQ6cS_Lfy'],
-      [['薄膜物理與技術，電子科技大學', 'Thin-film physics and technology, UESTC'], ['中文，23 講', 'Chinese, 23 lectures'], 'https://www.youtube.com/playlist?list=PLv0njnu9xhcZGzQMMTu_fISiENcH3YTg_']]],
+      [['薄膜物理與技術，電子科技大學', 'Thin-film physics and technology, UESTC'], ['中文，23 講', 'Chinese, 23 lectures'], 'https://www.youtube.com/playlist?list=PLv0njnu9xhcZGzQMMTu_fISiENcH3YTg_'],
+      [['ALD 原子層沉積，泛科學', 'Atomic layer deposition, PanSci'], ['中文，12 分鐘', 'Chinese, 12 min'], 'https://www.youtube.com/watch?v=6QxFJHPhD88']]],
     [['選修', 'Electives'], ['太陽能電池原理與技術', 'Solar Cell Principles and Technology'], ['gre'], [9, 11], [
       [['太陽能課程，台夫特理工大學', 'Solar Energy, TU Delft'], ['英文，54 支短片', 'English, 54 short videos'], 'https://www.youtube.com/playlist?list=PL92kQtqBVlONBa1F3__xNBgMv4FrKTpNe'],
       [['MIT 2.627 太陽光電基礎', 'MIT 2.627 Fundamentals of Photovoltaics'], ['英文，整門課', 'English, a full course'], 'https://www.youtube.com/playlist?list=PLUl4u3cNGP63zDO4gelZKdchvCO1B_Hg9']]],
@@ -214,6 +219,11 @@ window.REFS = {
     [['大四、研究所', 'Year 4+'], ['材料光學', 'Optical Properties of Materials'], ['fox'], [1, 3, 9], [
       [['Optical Properties of Solids，Zollner 教授', 'Optical Properties of Solids, Prof. Stefan Zollner'], ['英文，12 講，有投影片', 'English, 12 lectures with slides'], 'https://www.fzu.cz/en/popularization/online-presentations/optical-properties-solids', [[['中英字幕版', 'With Chinese and English subtitles'], 'https://www.bilibili.com/video/BV1Loc6z8Es5/']]],
       [['薄膜穿透、反射和吸收量測，CYC Group', 'Thin-film transmittance, reflectance and absorptance, CYC Group'], ['中英文互動教學', 'Interactive, Chinese and English'], '../../jasco-v670/']]],
+    [['大四、研究所', 'Year 4+'], ['材料分析', 'Materials Analysis'], [], [4], [
+      [['拉曼光譜簡介，賓州州立大學', 'Introduction to Raman Spectroscopy, Penn State'], ['英文，10 分鐘', 'English, 10 min'], 'https://www.youtube.com/watch?v=iHYPzZcLv_Q'],
+      [['材料的光學量測，伊利諾大學 MRL', 'Optical Characterization, MRL, University of Illinois'], ['英文，1 小時', 'English, 1 h'], 'https://www.youtube.com/watch?v=vo5pLFtQQwg'],
+      [['XPS 簡介，伊利諾大學 MRL', 'Introduction to XPS, MRL, University of Illinois'], ['英文', 'English'], 'https://www.youtube.com/watch?v=AxgJfWrXP0Y'],
+      [['用光學和光譜分析半導體薄膜，工研院賴志明博士', 'Optical analysis of semiconductor thin films, Dr. Lai Chih-Ming, ITRI'], ['中文，共三段', 'Chinese, three parts'], 'https://www.youtube.com/watch?v=OBh7fP2wg48']]],
     [['大四、研究所', 'Year 4+'], ['電化學與光電化學', 'Electrochemistry and Photoelectro\u00adchemistry'], ['bar'], [11], [
       [['光陰極產氫，CYC Group', 'Solar hydrogen with a photocathode, CYC Group'], ['中英文互動教學', 'Interactive, Chinese and English'], '../../sbsse-pec/']]]
   ]
