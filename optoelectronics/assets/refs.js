@@ -214,7 +214,7 @@ window.REFS = {
     [['大四、研究所', 'Year 4+'], ['材料光學', 'Optical Properties of Materials'], ['fox'], [1, 3, 9], [
       [['Optical Properties of Solids，Zollner 教授', 'Optical Properties of Solids, Prof. Stefan Zollner'], ['英文，12 講，有投影片', 'English, 12 lectures with slides'], 'https://www.fzu.cz/en/popularization/online-presentations/optical-properties-solids', [[['中英字幕版', 'With Chinese and English subtitles'], 'https://www.bilibili.com/video/BV1Loc6z8Es5/']]],
       [['薄膜穿透、反射和吸收量測，CYC Group', 'Thin-film transmittance, reflectance and absorptance, CYC Group'], ['中英文互動教學', 'Interactive, Chinese and English'], '../../jasco-v670/']]],
-    [['大四、研究所', 'Year 4+'], ['電化學與光電化學', 'Electrochemistry and Photoelectrochemistry'], ['bar'], [11], [
+    [['大四、研究所', 'Year 4+'], ['電化學與光電化學', 'Electrochemistry and Photoelectro\u00adchemistry'], ['bar'], [11], [
       [['光陰極產氫，CYC Group', 'Solar hydrogen with a photocathode, CYC Group'], ['中英文互動教學', 'Interactive, Chinese and English'], '../../sbsse-pec/']]]
   ]
 };
