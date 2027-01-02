@@ -75,10 +75,16 @@ svg{width:1.4em;height:1.4em;fill:none;stroke:currentColor;stroke-width:2;stroke
 .end{display:flex;flex-wrap:wrap;gap:.7rem;margin-top:2.6rem;padding-top:1.8rem;border-top:1px solid var(--rule)}.end .note{flex-basis:100%;margin-top:.5rem}
 
 /* ---- player ---- */
-.play{display:grid;background:#fff}
+.play{display:grid;grid-template-columns:minmax(0,1fr);background:#fff}
 .stage{position:relative;background:var(--stage);width:100%;aspect-ratio:12/11;overflow:hidden}
 .stage canvas{position:absolute;inset:0;width:100%;height:100%}
 .cap{padding:.6rem 1rem .5rem;font-size:1rem;line-height:1.65;color:var(--ink);background:var(--wash)}
+/* a dialogue: student and teacher take turns */
+.cap.qa{position:relative;max-height:9.6rem;overflow-y:auto;line-height:1.55}
+.cap.more{-webkit-mask-image:linear-gradient(#000 72%,transparent);mask-image:linear-gradient(#000 72%,transparent)}
+.qa span{display:block;padding:.1rem 0;text-wrap:pretty;transition:opacity .25s}
+.qa b{margin-right:.55em;font-weight:700;color:var(--navy)}.qa .s b{color:var(--acck)}
+.qa.run span{opacity:.5}.qa.run .on{opacity:1}
 .nocc .cap,.cls .cap{display:none}
 .nav{font-size:16px;display:flex;flex-wrap:wrap;align-items:center;gap:.5em;padding:.6em 1em;border-bottom:1px solid var(--rule);background:#fff}
 .nb,.nx,.pl,.rt{display:inline-flex;align-items:center;justify-content:center;min-height:2.8em;border-radius:.35em;border:1px solid var(--line);font-weight:600;line-height:1.3}
@@ -150,7 +156,7 @@ html.cls .bar{font-size:clamp(15px,.95vw,20px)}
   .left .stage{flex:1 1 0;aspect-ratio:auto;min-height:0}
   .nav{border-bottom:0}
   .side{overflow-y:auto;border-left:1px solid var(--rule);padding:1rem 1.25rem 2rem}
-  .cap{min-height:4.2rem;max-height:6.6rem;overflow-y:auto}
+  .cap{min-height:4.2rem;max-height:6.6rem;overflow-y:auto}.cap.qa{min-height:6.6rem;max-height:8.6rem}
 }
 @media (orientation:landscape) and (max-height:520px){.play{grid-template-columns:minmax(0,1fr) 42%}.cap{display:none}.nav{padding:.3rem .6rem}html{--top:58px}.bar{height:45px}.strip{height:13px}.pl span,.rt{display:none}.nx{flex-basis:5em}.dots button{width:1.6em}}
 @media (prefers-reduced-motion:reduce){html{scroll-behavior:auto}}

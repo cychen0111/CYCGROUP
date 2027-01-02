@@ -12,6 +12,9 @@ if (lang !== 'en') lang = 'zh';
 var T = window.T = function (a, b) { return lang === 'zh' ? a : b; };
 var tx = function (p) { return p == null ? '' : typeof p === 'string' ? p : p[lang === 'zh' ? 0 : 1]; };
 var say1 = function (p) { return tx(p).replace(/\{([^|{}]+)\|[^{}]*\}/g, '$1'); }, say2 = function (p) { return tx(p).replace(/\{[^|{}]+\|([^{}]*)\}/g, '$1'); }; /* {shown|spoken} */
+/* A narration can be a dialogue, one turn per line, each starting with 學生： or 老師： (Student: or Teacher:). */
+var WHO = /^(學生|老師|Student|Teacher)\s*[：:]\s*/;
+function turns(s) { return WHO.test(s) ? s.split('\n').map(function (l) { var m = WHO.exec(l); return [m ? m[1] : '', l.replace(WHO, '')]; }) : null; }
 var $ = function (s, r) { return (r || document).querySelector(s); };
 function el(t, a, kids) {
   var e = document.createElement(t); a = a || {};
@@ -155,9 +158,20 @@ function buildSide(fresh) {
     films(s.vid), ctl(s), ask(s), words(s)].filter(Boolean)); /* replaceChildren would print an empty part as the word null */
   syncSteps(); side.scrollTop = keep;
 }
+function setCap(s) {
+  var a = turns(s); cap.className = a ? 'cap qa' : 'cap'; cap.scrollTop = 0; if (!a) { cap.textContent = s; return; }
+  cap.replaceChildren.apply(cap, a.map(function (x) { return el('span', { class: /^[學S]/.test(x[0]) ? 's' : 't' }, [el('b', { text: x[0] }), x[1]]); })); more();
+}
+function more() { cap.classList.toggle('more', cap.classList.contains('qa') && cap.scrollHeight - cap.clientHeight - cap.scrollTop > 6); } /* fades the last line when there is more to scroll to */
+cap.addEventListener('scroll', more, { passive: true });
+function turnOn(i) { /* marks the turn that is being spoken, -1 for none */
+  if (!cap.classList.contains('qa')) return; cap.classList.toggle('run', i >= 0);
+  [].forEach.call(cap.children, function (e, j) { e.classList.toggle('on', j === i); });
+  var e = cap.children[i]; if (e && cap.scrollHeight > cap.clientHeight + 4) cap.scrollTo({ top: Math.max(0, e.offsetTop - 8), behavior: reduce ? 'auto' : 'smooth' });
+}
 function syncSteps() {
   [].forEach.call(side.querySelectorAll('.steps li'), function (li, j) { li.className = j < st ? 'past' : j === st ? 'now' : 'todo'; if (j === st) li.firstChild.setAttribute('aria-current', 'step'); else li.firstChild.removeAttribute('aria-current'); });
-  var ask = asking(); side.classList.toggle('asking', ask); cap.textContent = ask ? '' : say1(SL[si].steps[st].n);
+  var ask = asking(); side.classList.toggle('asking', ask); setCap(ask ? '' : say1(SL[si].steps[st].n));
   cv.setAttribute('aria-label', tx(SL[si].t) + (ask ? '' : T('。', '. ') + say1(SL[si].steps[st].n)));
   if (ask) { var bx = side.querySelector('.ask'); if (bx) { if (side.scrollHeight > side.clientHeight + 4) side.scrollTo({ top: Math.max(0, bx.offsetTop - 12), behavior: reduce ? 'auto' : 'smooth' }); else bx.scrollIntoView({ block: 'nearest', behavior: reduce ? 'auto' : 'smooth' }); } return; }
   var now = side.querySelector('.now'); if (now && side.scrollHeight > side.clientHeight + 4) { var top = now.offsetTop - 60; if (now.offsetTop + now.offsetHeight > side.scrollTop + side.clientHeight || top < side.scrollTop) side.scrollTo({ top: Math.max(0, top), behavior: reduce ? 'auto' : 'smooth' }); }
@@ -270,10 +284,10 @@ function voiceNote() {
   return el('p', { class: 'note' }, rec ? ['講解聲音：錄音檔。', b('改用這台裝置的語音', false)] : ['講解聲音：台灣國語，用這台裝置內建的語音（' + voice.name.replace(/ - .*$/, '') + '）。', b('改用錄音檔', true)]);
 }
 if (SY) { if (SY.addEventListener) SY.addEventListener('voiceschanged', pickVoice); else SY.onvoiceschanged = pickVoice; addEventListener('pagehide', hush); pickVoice(); }
-function stop() { playing = false; clearTimeout(timer); hush(); au.pause(); au.onended = au.onerror = null; }
+function stop() { playing = false; clearTimeout(timer); hush(); au.pause(); au.onended = au.onerror = au.ontimeupdate = null; turnOn(-1); }
 function est(s) { return lang === 'zh' ? s.length / 4.6 : s.split(/\s+/).length / 2.5; }
 function talk() {
-  clearTimeout(timer); hush(); au.onended = au.onerror = null; au.pause(); if (!playing) return; if (asking()) { playing = false; buildNav(); return; }
+  clearTimeout(timer); hush(); au.onended = au.onerror = au.ontimeupdate = null; au.pause(); turnOn(-1); if (!playing) return; if (asking()) { playing = false; buildNav(); return; }
   var s = SL[si], key = s.id + '-' + (st + 1), d = (DUR[lang] || {})[key], say = say1(s.steps[st].n);
   function done() {
     if (!playing) return;
@@ -283,15 +297,16 @@ function talk() {
   }
   function silent() { timer = setTimeout(done, est(say) * 1000 / rate); }
   if (SY && lang === 'zh' && !rec && !muted && !voice) { pickVoice(); if (!voice && waits < 6 && !SY.getVoices().length) { waits++; timer = setTimeout(talk, 200); return; } } /* browsers load their voice list late */
-  if (useVoice()) { speak(say2(s.steps[st].n), done, function () { vbad = true; talk(); }); return; }
+  if (useVoice()) { speak(say2(s.steps[st].n).replace(/(^|\n)(學生|老師)：/g, '$1'), done, function () { vbad = true; talk(); }); return; }
   if (!d) { silent(); return; }
   au.src = 'audio/' + lang + '/' + key + '.mp3?v=' + d[1]; au.muted = muted; au.playbackRate = rate; au.defaultPlaybackRate = rate;
   au.onended = done; au.onerror = silent;
+  if (d[2]) { var cur = 0; turnOn(0); au.ontimeupdate = function () { if (!playing) return; var i = d[2].length - 1; while (i > 0 && au.currentTime < d[2][i] - .15) i--; if (i !== cur) { cur = i; turnOn(i); } }; } /* d[2]: when each turn starts */
   var p = au.play(); if (p && p.catch) p.catch(function (e) { if (e && e.name === 'NotAllowedError') { playing = false; buildNav(); } });
   var nk = st < s.steps.length - 1 ? s.id + '-' + (st + 2) : SL[si + 1] ? SL[si + 1].id + '-1' : null, nd = nk && DUR[lang][nk];
   if (nd) { var pre = new Audio(); pre.preload = 'auto'; pre.src = 'audio/' + lang + '/' + nk + '.mp3?v=' + nd[1]; }
 }
-function toggle() { if (!playing && asking()) { playing = true; step(1); return; } if (playing) { playing = false; clearTimeout(timer); hush(); au.pause(); buildNav(); return; } playing = true; buildNav(); talk(); }
+function toggle() { if (!playing && asking()) { playing = true; step(1); return; } if (playing) { playing = false; clearTimeout(timer); hush(); au.pause(); turnOn(-1); buildNav(); return; } playing = true; buildNav(); talk(); }
 function toggleMute() { muted = !muted; store.set('mute', muted); au.muted = muted; buildBar(); if (playing && lang === 'zh' && !rec && canSpeak()) talk(); }
 function setLang(l) { if (l === lang) return; lang = l; store.set('lang', l); var u = new URL(location.href); if (u.searchParams.has('lang')) { u.searchParams.set('lang', l); history.replaceState(null, '', u); } buildBar(); if (view === 'cover') buildCover(); else { buildSide(false); buildNav(); talk(); } }
 function setClass(v, quiet) { cls = v; store.set('class', v); html.classList.toggle('cls', v); if (v && playing) { stop(); } if (!quiet) { buildBar(); if (view === 'play') { buildSide(false); buildNav(); } resize(); } }

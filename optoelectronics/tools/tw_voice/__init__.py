@@ -1,5 +1,5 @@
-"""speak(text, seconds=None) -> samples at 24 kHz, in the site's Taiwan-accent voice.
-voice.npz holds the sound features of a synthetic reference voice and the sentence it says. No person's own voice is in it."""
+"""speak(text, seconds=None, student=False) -> samples at 24 kHz, in the site's Taiwan-accent voices.
+voice.npz (teacher, explains) and student.npz (asks) hold the sound features of synthetic reference voices and the sentence they say. No person's own voice is in them."""
 import os,re,numpy as np
 from .zipvoice import Zip,SR,ID
 from . import reading as tw
@@ -35,10 +35,12 @@ def level(x,rms=.09):
     r=np.sqrt(np.mean(x[np.abs(x)>.01]**2)+1e-9); x=x*(rms/r); m=np.abs(x).max()
     if m>.93: x=np.where(np.abs(x)>.7,np.sign(x)*(.7+.23*np.tanh((np.abs(x)-.7)/.23)),x)
     f=int(.008*SR); x=x.copy(); x[:f]*=np.linspace(0,1,f); x[-f:]*=np.linspace(1,0,f); return x.astype(np.float32)
-_z=_p=None
-def speak(text,seconds=None,seed=0):
-    global _z,_p
-    if _z is None: q=np.load(os.path.join(os.path.dirname(__file__),'voice.npz')); _p=(q['mel'].astype(np.float32),[ID[t] for t in tw.g2p(str(q['text']))]); _z=Zip()
+_z=None; _p={}
+def speak(text,seconds=None,seed=0,student=False):
+    global _z
+    if _z is None: _z=Zip()
+    v='student' if student else 'voice'
+    if v not in _p: q=np.load(os.path.join(os.path.dirname(__file__),v+'.npz')); _p[v]=(q['mel'].astype(np.float32),[ID[t] for t in tw.g2p(str(q['text']))])
     cs=chunks(norm(text)); u=[units(c) for c in cs]; r=RATE if not seconds else min(max(sum(u)/max(.5,seconds-.30*(len(cs)-1)-.05),4.0),5.4); o=[]
-    for c,n in zip(cs,u): o+=[level(trim(_z.gen(_p,tw.g2p(c),seed=seed,steps=4,guid=3,sec=n/r+.30)[0])),np.zeros(int(.30*SR),np.float32)]
+    for c,n in zip(cs,u): o+=[level(trim(_z.gen(_p[v],tw.g2p(c),seed=seed,steps=4,guid=3,sec=n/r+.30)[0])),np.zeros(int(.30*SR),np.float32)]
     return np.concatenate(o[:-1])

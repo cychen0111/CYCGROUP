@@ -4,7 +4,7 @@
 
 | 想改什麼 | 改哪裡 |
 | --- | --- |
-| 章節內容、公式、檢查題、講解文字 | `chNN/lesson.js`，`x` 是畫面上的字，`n` 是講解（中文、英文） |
+| 章節內容、公式、檢查題、講解文字 | `chNN/lesson.js`，`x` 是畫面上的字，`n` 是講解（中文、英文）。講解也可以寫成一問一答：每句一行（用 `\n` 換行），開頭寫 `學生：` 或 `老師：`，英文寫 `Student:` 或 `Teacher:`，第 1 章就是這樣 |
 | 十六週進度、預定截止日、影片與補充連結 | `assets/course.js` |
 | 接上線上作業的網址 | `assets/course.js` 的 `api` |
 | 中文講解的聲音 | `assets/course.js` 的 `voice`。`'file'`：播放錄音檔，台灣口音，每台裝置都一樣。`'device'`：用學生裝置內建的台灣國語語音，沒有時才播錄音檔 |
@@ -17,7 +17,7 @@
 
 改完之後：
 
-1. 講解文字有改時，執行 `python3 tools/narrate.py ch05`，只會重做改過的句子。需要的語音模型寫在 `narrate.py` 開頭。中文是合成的台灣口音女聲（ZipVoice），英文是 Kokoro。
+1. 講解文字有改時，執行 `python3 tools/narrate.py ch05`，只會重做改過的句子。需要的語音模型寫在 `narrate.py` 開頭。中文是合成的台灣口音（ZipVoice），老師是女聲，學生是男聲；英文是 Kokoro。
 2. 章節內容、名詞或複習題有改時，重做講義：`python3 tools/handout.py 03` 做第 3 章，`mid`、`final` 做期中和期末的複習講義，可以一次寫好幾個。印出 PROBLEM 就是某一頁放不下。需要的程式和字型寫在 `handout.py` 開頭。
 3. 執行 `python3 tools/build.py`，更新每一頁和版本號，學生才會看到新版本。
 4. 推送到 GitHub，約一分鐘後上線。
