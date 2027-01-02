@@ -33,9 +33,14 @@ function go(id, quiet) { /* quiet: when the page opens at an address with #, do 
 
 /* ---------- the list ---------- */
 function more(m) { return el('a', { href: m[1], target: '_blank', rel: 'noopener', text: tx(m[0]) }); }
+function hms(s) { var h = Math.floor(s / 3600), m = Math.floor(s / 60) % 60; return (h ? h + ':' + ('0' + m).slice(-2) : m) + ':' + ('0' + s % 60).slice(-2); }
+function cuts(u) { /* the parts of a long video with their times, from course.js */
+  var m = /[?&]v=([\w-]{11})/.exec(u), c = m && K.cut[m[1]]; if (!c) return null;
+  return el('details', { class: 'cuts' }, [el('summary', { text: T('分段時間，共 ' + c.length + ' 段', c.length + ' parts with their times') }), el('ol', {}, c.map(function (x) { return el('li', {}, [el('a', { href: u + '&t=' + x[0] + 's', target: '_blank', rel: 'noopener' }, [el('b', { text: hms(x[0]) }), el('span', { text: T(x[1], x[2]) })])].concat(x[3] ? [el('small', {}, [T('片段 ', 'Slice ')].concat(sliceLinks(x[3])))] : [])); }))]);
+}
 function row(i) {
   var u = tx(i[3]), inn = isIn(u), a = el('a', inn ? { class: 't', href: u, text: tx(i[4]), onclick: function (e) { e.preventDefault(); go(u.slice(1)); } } : { class: 't', href: u, target: '_blank', rel: 'noopener', text: tx(i[4]) });
-  return el('li', {}, [el('span', { class: 'ic k' + i[2], title: tx(KIND[i[2]][0]), html: KIND[i[2]][1] }), el('div', {}, [a, el('p', { class: 'mt' }, [el('span', { class: 'vh', text: tx(KIND[i[2]][0]) + T('，', ', ') }), tx(i[5])].concat(i[6] ? [T('　', /[,\u2013]/.test(i[6]) ? '. Slices ' : '. Slice '), T('片段 ', '')].concat(sliceLinks(i[6])) : [])), i[7] ? el('p', { class: 'nt', text: tx(i[7]) }) : null, i[8] ? el('p', { class: 'mo' }, i[8].map(more)) : null])]);
+  return el('li', {}, [el('span', { class: 'ic k' + i[2], title: tx(KIND[i[2]][0]), html: KIND[i[2]][1] }), el('div', {}, [a, el('p', { class: 'mt' }, [el('span', { class: 'vh', text: tx(KIND[i[2]][0]) + T('，', ', ') }), tx(i[5])].concat(i[6] ? [T('　', /[,\u2013]/.test(i[6]) ? '. Slices ' : '. Slice '), T('片段 ', '')].concat(sliceLinks(i[6])) : [])), i[7] ? el('p', { class: 'nt', text: tx(i[7]) }) : null, i[8] ? el('p', { class: 'mo' }, i[8].map(more)) : null, inn ? null : cuts(u)])]);
 }
 function bookRow(b, n) {
   var m = b[7][n], f = b[0] === 'fop';
