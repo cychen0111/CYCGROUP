@@ -168,6 +168,7 @@ html.cls .bar{font-size:clamp(15px,.95vw,20px)}
 .vd button:hover{border-color:var(--navy);border-left-color:var(--acck)}
 .vd svg{flex:none;width:1.5rem;height:1.5rem;color:var(--acck)}
 .vd small{color:var(--slate);font-size:.85em;white-space:nowrap}
+.see{margin-top:.9rem;font-size:.95rem;line-height:1.5}.see b{display:block;font-weight:700}.see a{display:block;padding:.35rem 0;text-underline-offset:.2em}.see i{font-style:normal;font-weight:700;margin-right:.25em}.cls .asking .see{display:none}
 dialog.film{width:min(96vw,calc(88vh*16/9));max-width:none;max-height:none;padding:0;border:0;background:#0b1d33;color:#fff;border-radius:.3rem;overflow:hidden}
 dialog.film::backdrop{background:rgba(5,12,24,.86)}
 .fh{display:flex;gap:1rem;align-items:center;padding:.35rem .5rem .35rem 1rem;font-size:.95rem}

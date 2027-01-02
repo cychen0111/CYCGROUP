@@ -8,6 +8,8 @@
 var PI = Math.PI, rad = PI / 180, C = 2.998e8;
 /* n significant digits without exponent */
 function f(x, n) { n = n || 3; if (x === 0) return '0'; var e = Math.floor(Math.log10(Math.abs(x)) + 1e-9), d = Math.max(0, n - 1 - e); return Number(x.toPrecision(n)).toFixed(Math.min(d, 8)).replace('-', '−'); }
+/* digits written above the line */
+function up(n) { return String(n).split('').map(function (c) { return '⁰¹²³⁴⁵⁶⁷⁸⁹'[+c]; }).join(''); }
 window.REVIEW = {
   /* exam: week in course.js, chapters, and how to use the last days: [days before, what] */
   exam: {
@@ -277,24 +279,32 @@ window.REVIEW = {
       ['9.6', '單一接面的太陽能電池，為什麼有效率上限？', 'Why does a single-junction solar cell have an efficiency limit?', '能量太小的光子穿過去，能量太大的有一部分變成熱。最好的能隙約 1.1–1.4 eV，上限約 33%。', 'Photons with too little energy pass through, and extra energy becomes heat. The best gap is about 1.1–1.4 eV, and the limit is about 33%.'],
       ['9.7', 'CCD 和 CMOS，怎麼把電荷讀出來？', 'How do CCD and CMOS sensors read out their charge?', 'CCD 一格一格送到同一個放大器，雜訊低但是慢。CMOS 每個像素有自己的放大器，快又省電。', 'A CCD passes charge along to one amplifier: low noise but slow. In CMOS every pixel has its own amplifier: fast and low power.'],
       ['9.8', 'LCD 和 OLED，差在哪裡？', 'How do LCD and OLED differ?', 'LCD 有背光，靠液晶轉動偏振來控制明暗。OLED 每個像素自己發光，黑色是真的關掉。', 'An LCD has a backlight, and liquid crystal turns the polarization to control it. In an OLED every pixel emits its own light, and black means off.'],
-      ['9.9', '藍光光碟為什麼裝得比 CD 多？', 'Why does a Blu-ray disc hold more than a CD?', '波長短、NA 大，光點就小：d ≈ 1.22λ/NA。', 'A shorter wavelength and a larger NA give a smaller spot: d ≈ 1.22λ/NA.']
+      ['9.9', '藍光光碟為什麼裝得比 CD 多？', 'Why does a Blu-ray disc hold more than a CD?', '波長短、NA 大，光點就小：d ≈ 1.22λ/NA。', 'A shorter wavelength and a larger NA give a smaller spot: d ≈ 1.22λ/NA.'],
+      ['9.10', '施體和受體是什麼？n 型矽裡還有多少電洞？', 'What are donors and acceptors? How many holes does n-type silicon have?', '<b>施體</b>（磷）給出電子，<b>受體</b>（硼）收下電子、留下電洞，自己都變成固定的離子。np = n<sub>i</sub>² ≈ 10²⁰，電子有 10¹⁶，電洞就只剩 10⁴。', '<b>Donors</b> (P) give electrons. <b>Acceptors</b> (B) take electrons and leave holes. Both stay as fixed ions. np = n<sub>i</sub>² ≈ 10²⁰, so with 10¹⁶ electrons only 10⁴ holes are left.'],
+      ['9.11', '化合物半導體沒有摻雜，為什麼也有 n 型和 p 型？', 'Why can compounds be n-type or p-type without doping?', '因為<b>空缺</b>。少了金屬，電子不夠，是 p 型，例如 Cu₂O、SnS。少了非金屬，電子多出來，是 n 型，例如 TiO₂。', 'Because of <b>vacancies</b>. Missing metal means too few electrons: p-type, as in Cu₂O and SnS. Missing nonmetal leaves electrons over: n-type, as in TiO₂.'],
+      ['9.12', '直接能隙和間接能隙差在哪裡？', 'How do direct and indirect band gaps differ?', '<b>直接能隙</b>：谷底在山頂正上方，發光又快又亮，例如 GaAs。<b>間接能隙</b>：要靠<b>聲子</b>改變動量，幾乎不發光，例如矽。', '<b>Direct gap</b>: the valley is right above the hill, and light comes out fast and bright, as in GaAs. <b>Indirect gap</b>: a <b>phonon</b> must change the momentum, and hardly any light comes out, as in silicon.']
     ],
     mix: [
       ['9.3', ['價電帶', 'valence band'], ['導電帶', 'conduction band'], '價電帶填滿電子，電洞在這裡移動。導電帶幾乎是空的，電子在這裡自由移動。中間是能隙。', 'The valence band is full, and holes move there. The conduction band is almost empty, and electrons move freely there. The band gap lies between.'],
       ['9.4', ['發光二極體', 'light-emitting diode'], ['光二極體', 'photodiode'], '都是 pn 接面。發光二極體加順向偏壓，把電變成光。光二極體加逆向偏壓，把光變成電。', 'Both are pn junctions. An LED is forward biased and turns current into light. A photodiode is reverse biased and turns light into current.'],
-      ['9.1', ['空間取樣', 'spatial sampling'], ['量化', 'quantization'], '像素太少，影像會一格一格的。位元太少，天空會出現色帶。', 'With too few pixels the picture looks blocky. With too few bits the sky shows bands.']
+      ['9.1', ['空間取樣', 'spatial sampling'], ['量化', 'quantization'], '像素太少，影像會一格一格的。位元太少，天空會出現色帶。', 'With too few pixels the picture looks blocky. With too few bits the sky shows bands.'],
+      ['9.10', ['多數載子', 'majority carrier'], ['少數載子', 'minority carrier'], '看哪一種比較多。n 型的多數載子是電子，少數載子是電洞。p 型剛好相反。', 'It depends on which there is more of. In n-type material electrons are the majority and holes the minority. In p-type it is the other way round.']
     ],
     tf: [
       ['9.3', '在矽裡摻入硼，會得到 n 型半導體。', 'Doping silicon with boron gives an n-type semiconductor.', 0, '硼只有 3 個價電子，少一個電子就是電洞，得到 p 型。', 'Boron has only 3 valence electrons. The missing one is a hole, so the silicon is p-type.'],
       ['9.5', '材料的能隙越大，做成的 LED 波長越短。', 'The larger the band gap, the shorter the wavelength of the LED.', 1, 'λ = 1240/E<sub>g</sub>。紅光約 1.9 eV，藍光約 2.7 eV。', 'λ = 1240/E<sub>g</sub>. Red is about 1.9 eV and blue about 2.7 eV.'],
       ['9.2', '條紋比感光元件的極限還細，拍出來只會變模糊。', 'When a pattern is finer than the sensor limit, the picture only gets blurred.', 0, '會出現不存在的粗條紋，叫混疊。', 'False wide stripes appear. This is aliasing.'],
-      ['9.4', '做光二極體和做 LED，都可以用 pn 接面。', 'Both a photodiode and an LED can be made from a pn junction.', 1, '差在偏壓：LED 用順向，光二極體用逆向。', 'The bias differs: forward for an LED, reverse for a photodiode.']
+      ['9.4', '做光二極體和做 LED，都可以用 pn 接面。', 'Both a photodiode and an LED can be made from a pn junction.', 1, '差在偏壓：LED 用順向，光二極體用逆向。', 'The bias differs: forward for an LED, reverse for a photodiode.'],
+      ['9.11', '化合物半導體沒有摻雜，就一定不是 n 型也不是 p 型。', 'A compound semiconductor without doping is never n-type or p-type.', 0, '晶體少了一些原子，就會有多的電子或電洞。Cu₂O 少了銅，是 p 型。', 'Missing atoms leave extra electrons or holes. Cu₂O lacks copper and is p-type.'],
+      ['9.12', '矽很難發光，是因為它的能隙太小。', 'Silicon hardly emits light because its band gap is too small.', 0, '因為矽是間接能隙。電子要等聲子改變動量，能量大多先變成熱。', 'It is because the gap is indirect. The electron must wait for a phonon to change its momentum, and most of the energy turns into heat first.']
     ],
     calc: [
       { s: '9.1', q: ['{w} × {h} 像素、每個像素 {k} 位元的灰階影像，不壓縮是多少 MB？（1 MB = 10⁶ 位元組）', 'A gray image has {w} × {h} pixels with {k} bits each. How many MB is it uncompressed? (1 MB = 10⁶ bytes)'], v: [{ w: 2048, h: 2048, k: 8 }, { w: 1024, h: 768, k: 12 }, { w: 3000, h: 2000, k: 10 }, { w: 4096, h: 3072, k: 16 }], a: function (v) { return v.w * v.h * v.k / 8e6; }, u: 'MB', how: function (v, a) { return v.w + ' × ' + v.h + ' × ' + v.k + ' ÷ 8 = ' + f(a) + '×10⁶ bytes = <b>' + f(a) + ' MB</b>'; } },
       { s: '9.2', q: ['要分辨每毫米 {N} 條的條紋，像素間距最大是多少？', 'A sensor must resolve {N} lines per mm. What is the largest pixel pitch?'], v: { N: [40, 80, 100, 160, 200] }, a: function (v) { return 1000 / (2 * v.N); }, u: 'μm', how: function (v, a) { return 'p = 1 ÷ (2f) = 1 ÷ (2 × ' + v.N + ') mm = <b>' + f(a) + ' μm</b>'; } },
       { s: '9.5', q: ['LED 材料的能隙是 {E} eV。它發出的光，波長大約多少？', 'An LED material has a band gap of {E} eV. What wavelength does it emit?'], v: { E: [1.42, 1.9, 2.2, 2.5, 2.75, 3.4] }, a: function (v) { return 1240 / v.E; }, u: 'nm', how: function (v, a) { return 'λ = 1240 ÷ E<sub>g</sub> = 1240 ÷ ' + v.E + ' = <b>' + f(a) + ' nm</b>'; } },
-      { s: '9.9', q: ['用 {l} nm 的光和 NA = {N} 的透鏡讀光碟。光點的直徑大約多少？', 'A disc is read with {l} nm light and a lens of NA = {N}. How wide is the spot?'], v: { l: [405, 532, 650, 780], N: [0.45, 0.6, 0.75, 0.85] }, a: function (v) { return 1.22 * v.l / v.N / 1000; }, u: 'μm', how: function (v, a) { return 'd ≈ 1.22λ ÷ NA = 1.22 × ' + v.l / 1000 + ' ÷ ' + v.N + ' = <b>' + f(a) + ' μm</b>'; } }
+      { s: '9.9', q: ['用 {l} nm 的光和 NA = {N} 的透鏡讀光碟。光點的直徑大約多少？', 'A disc is read with {l} nm light and a lens of NA = {N}. How wide is the spot?'], v: { l: [405, 532, 650, 780], N: [0.45, 0.6, 0.75, 0.85] }, a: function (v) { return 1.22 * v.l / v.N / 1000; }, u: 'μm', how: function (v, a) { return 'd ≈ 1.22λ ÷ NA = 1.22 × ' + v.l / 1000 + ' ÷ ' + v.N + ' = <b>' + f(a) + ' μm</b>'; } },
+      { s: '9.10', q: ['矽裡摻了 {N} cm⁻³ 的磷。每立方公分有幾個電洞？（n<sub>i</sub> = 10¹⁰ cm⁻³）', 'Silicon is doped with {N} cm⁻³ of phosphorus. How many holes are there per cm³? (n<sub>i</sub> = 10¹⁰ cm⁻³)'], v: [{ m: 2, e: 15 }, { m: 2, e: 16 }, { m: 5, e: 16 }, { m: 4, e: 17 }], show: function (v) { return { N: v.m + '×10' + up(v.e) }; }, a: function (v) { return Math.pow(10, 20 - v.e) / v.m; }, u: 'cm⁻³', how: function (v, a) { return 'p = n<sub>i</sub>² ÷ n = 10²⁰ ÷ (' + v.m + '×10' + up(v.e) + ') = <b>' + f(a) + ' cm⁻³</b>'; } },
+      { s: '9.12', q: ['某個材料的吸收係數是 {a} cm⁻¹。光平均走多深就被吸收？', 'A material has an absorption coefficient of {a} cm⁻¹. How deep does light travel on average before it is absorbed?'], v: { a: [500, 850, 2500, 5000, 14000, 25000] }, a: function (v) { return 1e4 / v.a; }, u: 'μm', how: function (v, a) { return 'd = 1 ÷ α = 1 ÷ ' + v.a + ' cm = <b>' + f(a) + ' μm</b>'; } }
     ]
   },
   10: {

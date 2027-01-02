@@ -24,7 +24,7 @@ var PAINT = [];
 function figure(s) {
   var f = Object.assign({ s: 1, t: 2.2, w: 600, h: 345 }, window.FIGS[s.id]); if (f.full && !(window.FIGS[s.id].w)) { f.w = 840; f.h = 380; }
   var cv = el('canvas', { role: 'img', 'aria-label': s.t[1] }), g, S = { _: {} }, i, o = s.p || {}; cv.width = f.w; cv.height = f.h;
-  S = Object.assign(S, o); for (i = 0; i < f.s; i++) Object.assign(S, s.steps[i].s || {});
+  S = Object.assign(S, o); for (i = 0; i < f.s; i++) Object.assign(S, s.steps[i].s || {}); Object.assign(S, f.p);
   g = new window.G(cv); if (!f.dark) window.onPaper(g.x);
   if (window.PAPER[s.id]) { PAINT.push(function () { cv.width = f.w; g.begin(f.w, f.h, 1); window.PAPER[s.id](g); }); return { cv: cv, full: f.full }; }
   var t = f.t; if (f.sim) { for (i = 0; i < f.sim * 60; i++) { g.begin(f.w, f.h, 1); t += 1 / 60; s.d(g, S, t, 1 / 60); } }

@@ -155,7 +155,7 @@ function buildSide(fresh) {
   side.replaceChildren.apply(side, [
     el('h2', { class: 'st', html: '<b>' + s.id + '</b> ' + tx(s.t) }),
     el('ol', { class: 'steps', 'aria-live': 'polite' }, s.steps.map(function (x, j) { return el('li', {}, [el('button', { onclick: function () { if (j !== st) { st = j; aim(st); mark(); buildBar(); syncSteps(); buildNav(); talk(); } }, html: tx(x.x) + (x.eq ? '<span class="eq">' + tex(tx(x.eq)) + '</span>' : '') })]); })),
-    films(s.vid), ctl(s), ask(s), words(s)].filter(Boolean)); /* replaceChildren would print an empty part as the word null */
+    films(s.vid), see(s.see), ctl(s), ask(s), words(s)].filter(Boolean)); /* replaceChildren would print an empty part as the word null */
   syncSteps(); side.scrollTop = keep;
 }
 function setCap(s) {
@@ -185,6 +185,10 @@ function words(s) {
 }
 
 /* ---------- videos: load only after a click, in a window over the page ---------- */
+/* other slices that go with this one: [id, 中文, English] */
+function see(v) {
+  return v && el('p', { class: 'see' }, [el('b', { text: T('接著看', 'See also') })].concat(v.map(function (x) { var n = +x[0].split('.')[0], c = K.ch[n - 1]; return el('a', { href: (n === L.n ? '' : '../' + c.d + '/?lang=' + lang) + '#' + x[0], html: '<i>' + x[0] + '</i> ' + T(x[1], x[2]) }); })));
+}
 function films(v) {
   if (!v || !v.length) return null;
   return el('section', { class: 'vd' }, v.map(function (f) { return el('button', { html: ic('film') + '<span>' + tx(f.t) + (f.m ? ' <small>' + f.m + '</small>' : '') + '</span>', onclick: function () { watch(f); } }); }));
