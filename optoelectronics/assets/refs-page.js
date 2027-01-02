@@ -40,7 +40,7 @@ function row(i) {
 function bookRow(b, n) {
   var m = b[7][n], f = b[0] === 'fop';
   return el('li', {}, [el('span', { class: 'ic kb', title: tx(KIND.b[0]), html: KIND.b[1] }), el('div', {}, [f ? el('a', { class: 't', href: 'https://doi.org/10.1117/3.784938.ch' + n, target: '_blank', rel: 'noopener', text: b[2] + T('，', ', ') + m }) : el('a', { class: 't', href: '#b-' + b[0], text: b[2] + (m === '*' ? '' : T('，第 ' + m + ' 章', ', Ch. ' + pg(m))), onclick: function (e) { e.preventDefault(); go('b-' + b[0]); } }),
-    el('p', { class: 'mt' }, [el('span', { class: 'vh', text: tx(KIND.b[0]) + T('，', ', ') }), f ? T('主要用書，免費 PDF', 'Main textbook, free PDF') : auth(b) + (b[6] ? T('，免費', ', free') : b[5] ? T('，海大圖書館有', ', in the NTOU library') : '')])])]);
+    el('p', { class: 'mt' }, [el('span', { class: 'vh', text: tx(KIND.b[0]) + T('，', ', ') }), f ? T('主要用書，免費 PDF', 'Main textbook, free PDF') : who(b) + (b[6] ? T('，免費', ', free') : '')])])]);
 }
 function column(n, s) { /* everything for one chapter and one stage, or null */
   var A = D.items.filter(function (i) { return i[0].indexOf(n) >= 0 && i[1] === s && (!kind || i[2] === kind); }).map(row), B = n && (!kind || kind === 'b') ? D.books.filter(function (b) { return b[1] === s && b[7][n]; }).map(function (b) { return bookRow(b, n); }) : [];
@@ -85,8 +85,16 @@ function records() {
 /* ---------- later courses and the list of books ---------- */
 /* authors first, as teachers say it: Hecht, Optics */
 function auth(b) { return (lang === 'zh' ? b[3][0].split('，')[0] : b[3][1].replace(/,[^,]+,\s*\d{4}.*$/, '')).replace(/ \(.*?\)/, ''); }
-function by(b) { return /[\u4e00-\u9fff]/.test(b[2]) ? '' : auth(b) + T('，', ', '); }
+function who(b) { return auth(b).replace(/\s*(著|主編|等)$/, '').replace(/, translated by.*$| and others$/, ''); }
+function by(b) { return who(b) + T('，', ', '); }
 function bookById(k) { return D.books.filter(function (b) { return b[0] === k; })[0]; }
+/* a search in the NTOU library catalogue: the title without edition and subtitle, then the first author */
+function lib(b) {
+  var t = b[2].replace(/（[^）]*）$/, '').replace(/, \d+(st|nd|rd|th) ed\.$/, '').split(/[:：]/)[0], zh = /[\u4e00-\u9fff]/.test(t),
+    a = zh ? b[3][0].split(/[，、]/)[0].replace(/\s*(著|主編|等)$/, '') : b[3][1].split(',')[0].replace(/ \(.*?\)/, '').split(' ').pop();
+  if (b[8] !== undefined) a = b[8]; /* the author as the catalogue has it, or '' for none */
+  return 'https://ntou.primo.exlibrisgroup.com/nde/search?vid=886NTOU_INST:NTOU&query=' + encodeURIComponent((t + ' ' + a).trim()) + '&tab=LibraryCatalog&search_scope=MyInstitution&lang=' + (lang === 'zh' ? 'zh-tw' : 'en');
+}
 function courses() {
   var last = ''; return el('section', { class: 'bl', id: 'next' }, [el('h2', { text: T('之後的課：書和線上課程', 'Later courses: books and online classes') }), el('p', { class: 'sub', text: T('修到那門課，或想先看一點，再回來找。最右邊是我們的哪幾章先打了底。用書每學期可能不同，以當時老師公布的為準。', 'Come back when you take the course, or look ahead. The last column shows which of our chapters prepare you. Books can change from year to year, so check the syllabus.') }),
     el('div', { class: 'tw' }, [el('table', { class: 'ct' }, [el('thead', {}, [el('tr', {}, [T('年級', 'Year'), T('課程或主題', 'Course or topic'), T('書', 'Books'), T('線上課程', 'Online'), T('相關的章', 'Our chapters')].map(function (x) { return el('th', { scope: 'col', text: x }); }))]), el('tbody', {}, D.courses.map(function (c) {
@@ -94,9 +102,9 @@ function courses() {
       return el('tr', { class: same ? '' : 'ny' }, [el('th', { scope: 'row' }, [el('span', { class: same ? 'vh' : '', text: y })]), el('td', { text: tx(c[1]) }), el('td', {}, c[2].map(function (k) { var b = bookById(k); return el('a', { class: 'bkl', href: '#b-' + k, text: by(b) + b[2], onclick: function (e) { e.preventDefault(); go('b-' + k); } }); })), el('td', {}, c[4].map(function (o) { return el('p', { class: 'onl' }, [more([o[0], o[2]]), el('span', { text: tx(o[1]) })].concat((o[3] || []).map(more))); })), el('td', { class: 'sx' }, (c[3].length ? [el('span', { class: 'on', text: T('相關的章：', 'Our chapters: ') })] : []).concat(c[3].map(function (n) { return el('a', { class: 'sn', href: '../' + K.ch[n - 1].d + '/?lang=' + lang, title: tx(K.ch[n - 1].t), text: String(n) }); })))]); }))])])]);
 }
 function books() {
-  return el('section', { class: 'bl', id: 'books' }, [el('h2', { text: T('書目', 'List of books') }), el('p', { class: 'sub', text: T('有索書號的，海大圖書館五樓借得到。其他的可以請圖書館採購，或透過館際合作借。這裡只列書目，不提供電子檔。', 'Books with a call number are in the NTOU library. For the others, ask the library to buy a copy or borrow one from another library. This page lists books only and has no files.') })].concat(D.stage.map(function (s, k) {
+  return el('section', { class: 'bl', id: 'books' }, [el('h2', { text: T('書目', 'List of books') }), el('p', { class: 'sub', text: T('每本書後面都可以直接查海大圖書館，看有沒有、放在哪裡。圖書館的版次可能不同，章的編號也會不一樣。沒有的書，可以請圖書館採購，或透過館際合作借。這裡只列書目，不提供電子檔。', 'Each book has a link that searches the NTOU library, so you can see if it is there and where it is. The library may have another edition, with other chapter numbers. If it has none, ask the library to buy a copy or borrow one from another library. This page lists books only and has no files.') })].concat(D.stage.map(function (s, k) {
     return el('div', {}, [el('h3', { text: tx(s) }), el('ul', { class: 'bks' }, D.books.filter(function (b) { return b[1] === k; }).map(function (b) {
-      return el('li', { id: 'b-' + b[0] }, [el('b', { text: b[2] }), el('span', { text: tx(b[3]) + T('。', '. ') + (b[4] ? 'ISBN ' + b[4] + T('。', '. ') : '') + (b[5] ? T('海大圖書館 ', 'NTOU library ') + b[5] + T('。', '. ') : '') }), b[6] ? el('a', { href: b[6], target: '_blank', rel: 'noopener', text: T('免費下載', 'Free download') }) : null]); }))]); })));
+      return el('li', { id: 'b-' + b[0] }, [el('b', { text: b[2] }), el('span', { text: tx(b[3]).replace(/\.$/, '') + T('。', '. ') + (b[4] ? 'ISBN ' + b[4] + T('。', '. ') : '') + (b[5] ? T('海大圖書館 ', 'NTOU library ') + b[5] + T('。', '. ') : '') }), b[6] ? el('a', { href: b[6], target: '_blank', rel: 'noopener', text: T('免費下載', 'Free download') }) : null, el('a', { href: lib(b), target: '_blank', rel: 'noopener', text: T('查海大圖書館', 'Search the NTOU library') })]); }))]); })));
 }
 
 /* ---------- page ---------- */
