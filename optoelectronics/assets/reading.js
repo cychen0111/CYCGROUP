@@ -29,7 +29,7 @@ window.READING = {
 };
 (function () {
 'use strict';
-var K = window.COURSE, q = new URLSearchParams(location.search), N = +q.get('ch') || 1, R = window.READING[N] || window.READING[N = 1], CH = K.ch[N - 1], BOOK = 'https://spie.org/publications/fundamentals-of-photonics-modules';
+var K = window.COURSE, q = new URLSearchParams(location.search), N = +q.get('ch') || 1, R = window.READING[N] || window.READING[N = 1], CH = K.ch[N - 1], BOOK = 'https://doi.org/10.1117/3.784938.ch' + N /* this chapter in the SPIE Digital Library, open access */;
 var store = { get: function (k, d) { try { var v = localStorage.getItem('eo.' + k); return v == null ? d : JSON.parse(v); } catch (e) { return d; } }, set: function (k, v) { try { localStorage.setItem('eo.' + k, JSON.stringify(v)); } catch (e) { /* private mode */ } } };
 var lang = q.get('lang') || store.get('lang', /^zh/i.test(navigator.language || 'zh') ? 'zh' : 'en'); if (lang !== 'en') lang = 'zh';
 var T = function (a, b) { return lang === 'zh' ? a : b; }, tx = function (p) { return p[lang === 'zh' ? 0 : 1]; }, D = Object.assign({ w: {}, g: -1, s: {}, o: {}, n: {}, t: '' }, store.get('rd' + N, {})), save = function () { store.set('rd' + N, D); };
