@@ -1,0 +1,2 @@
+/* Made by tools/handout.py: file in handouts/ [pages, MB, version] */
+window.PDFS={"ch01":[15,1.1,"0a6aca6c"],"ch02":[13,1.2,"7146dee1"],"ch03":[14,0.8,"55e81f6a"],"ch04":[13,1.1,"eacfa97c"],"ch05":[14,1.2,"85c2853c"],"ch06":[13,1.1,"b3df9274"],"ch07":[14,1.2,"e2685c57"],"ch08":[13,1.2,"e79f3e80"],"ch09":[13,1.1,"815b13c3"],"ch10":[10,0.9,"7ce1e5cd"],"ch11":[12,1.6,"a4359661"],"final":[24,0.7,"9f9d8f61"],"midterm":[14,0.5,"025faac0"]};

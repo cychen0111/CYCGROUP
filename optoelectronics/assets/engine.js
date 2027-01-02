@@ -69,6 +69,7 @@ function buildBar() {
 function btn(icon, label, f, on, c, txt) { return el('button', { class: 'ib ' + (c || ''), title: label, 'aria-label': label, 'aria-pressed': on == null ? null : String(!!on), html: ic(icon) + (txt ? '<span>' + txt + '</span>' : ''), onclick: f }); }
 
 /* ---------- cover: questions, slices, summary ---------- */
+function pdfLink() { var p = (window.PDFS || {})[CH.d]; return p ? el('a', { class: 'sec', href: '../handouts/' + CH.d + '.pdf?v=' + p[2], download: T('光電科技導論-第' + CH.d.slice(2) + '章-' + CH.t[0].replace(/[、，]/g, '') + '-講義.pdf', 'Electro-optics-chapter-' + CH.d.slice(2) + '-handout.pdf'), title: T(p[0] + ' 頁，' + p[1].toFixed(1) + ' MB', p[0] + ' pages, ' + p[1].toFixed(1) + ' MB'), text: T('講義 PDF（中英對照）', 'Handout (PDF, Chinese and English)') }) : null; }
 function buildCover() {
   var last = store.get('at' + L.n, null), li = last ? SL.findIndex(function (s) { return s.id === last; }) : -1, done = SL.filter(function (s) { return prog[s.id] && prog[s.id].s >= s.steps.length; }).length;
   var total = SL.reduce(function (a, s) { return a + s.m; }, 0), pv = K.ch[L.n - 2], nx = K.ch[L.n];
@@ -78,6 +79,7 @@ function buildCover() {
       el('div', { class: 'acts' }, [
         el('button', { class: 'pri', html: ic('play') + '<span>' + (li > 0 ? T('繼續 ', 'Continue ') + last + ' ' + tx(SL[li].t) : T('開始自主學習', 'Start learning')) + '</span>', onclick: function () { setClass(false, 1); open(Math.max(0, li), 0, true); } }),
         el('button', { class: 'sec', html: ic('board') + '<span>' + T('上課模式', 'Class mode') + '</span>', onclick: function () { setClass(true, 1); open(Math.max(0, li), 0); } }),
+        pdfLink(),
         el('p', { class: 'note', html: T('自主學習：播放語音講解，每步自動往下。上課模式：字放大、不自動播放，用方向鍵或簡報筆一步一步走。', 'Start learning plays the narration and moves on by itself. Class mode enlarges the text and waits for you: use the arrow keys or a presentation clicker.') }), voiceNote()])]),
     el('section', { class: 'two' }, [
       el('div', {}, [el('h2', { text: T('帶著問題找答案', 'Questions to answer') }), el('ul', { class: 'qs' }, L.ask.map(function (a) { return el('li', {}, [el('a', { href: '#' + a[2], text: tx(a) })]); }))]),

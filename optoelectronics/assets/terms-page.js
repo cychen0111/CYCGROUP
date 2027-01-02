@@ -7,7 +7,7 @@ var store = { get: function (k, d) { try { var v = localStorage.getItem('eo.' + 
 var lang = q.get('lang') || store.get('lang', /^zh/i.test(navigator.language || 'zh') ? 'zh' : 'en'); if (lang !== 'en') lang = 'zh';
 var T = function (a, b) { return lang === 'zh' ? a : b; }, tx = function (p) { return p[lang === 'zh' ? 0 : 1]; };
 function el(t, a, kids) { var e = document.createElement(t); a = a || {}; Object.keys(a).forEach(function (k) { if (k === 'text') e.textContent = a[k]; else if (k === 'html') e.innerHTML = a[k]; else if (k.slice(0, 2) === 'on') e.addEventListener(k.slice(2), a[k]); else if (a[k] != null && a[k] !== false) e.setAttribute(k, a[k] === true ? '' : a[k]); }); (kids || []).forEach(function (k) { if (k) e.appendChild(typeof k === 'string' ? document.createTextNode(k) : k); }); return e; }
-var ch = clamp(+q.get('ch') || 0, 0, K.ch.length), core = store.get('tc', false), hide = 0, find = '', quiz = null; /* hide: 0 nothing, 1 Chinese, 2 English */
+var RNG = { mid: [1, 4, '期中 1–4', 'Midterm 1–4'], final: [5, 11, '期末 5–11', 'Final 5–11'] }, ch = RNG[q.get('ch')] ? q.get('ch') : clamp(+q.get('ch') || 0, 0, K.ch.length), core = store.get('tc', false), hide = 0, find = '', quiz = null; /* hide: 0 nothing, 1 Chinese, 2 English */
 function clamp(v, a, b) { return Math.max(a, Math.min(b, Math.floor(v))); }
 
 /* ---------- pronunciation: the device's own English voice ---------- */
@@ -28,7 +28,7 @@ function buildBar() {
     el('div', { class: 'tools' }, [el('div', { class: 'lang', role: 'group', 'aria-label': '語言 Language' }, [el('button', { 'aria-pressed': String(lang === 'zh'), lang: 'zh-Hant', text: '中文', onclick: function () { setLang('zh'); } }), el('button', { 'aria-pressed': String(lang === 'en'), lang: 'en', text: 'EN', onclick: function () { setLang('en'); } })])]));
 }
 function norm(s) { return s.toLowerCase().replace(/[\s\-–—()'’]/g, ''); }
-function pool() { var f = norm(find); return A.filter(function (t) { return (!ch || t.ch === ch) && (!core || t.core) && (!f || norm(t.en + t.zh + t.alt + t.cn).indexOf(f) >= 0); }); }
+function pool() { var f = norm(find); return A.filter(function (t) { return (!ch || (RNG[ch] ? t.ch >= RNG[ch][0] && t.ch <= RNG[ch][1] : t.ch === ch)) && (!core || t.core) && (!f || norm(t.en + t.zh + t.alt + t.cn).indexOf(f) >= 0); }); }
 
 /* ---------- list ---------- */
 var box = el('div', { class: 'tb' });
@@ -40,7 +40,7 @@ function draw() {
     el('p', { class: 'lead', html: T('英文和台灣說法對照，共 ' + A.length + ' 個。有圓點的 ' + n + ' 個<b>一定要記</b>，其他看得懂就好。上網查資料或看大陸的影片，會看到不同的譯名，也一起列出來。', 'English terms with the Chinese used in Taiwan, ' + A.length + ' in all. The ' + n + ' with a dot are the ones you <b>must know</b>. For the rest, recognizing them is enough. Names used in mainland China are listed too, because you will meet them online.') }),
     el('div', { class: 'flt' }, [
       el('input', { type: 'search', 'aria-label': T('搜尋', 'Search'), placeholder: T('輸入英文或中文', 'Type English or Chinese'), value: find, oninput: function () { find = this.value; list(); } }),
-      el('div', { class: 'chs', role: 'group', 'aria-label': T('選章', 'Choose a chapter') }, [el('button', { type: 'button', 'aria-pressed': String(!ch), text: T('全部', 'All'), onclick: function () { ch = 0; link(); draw(); } })].concat(K.ch.map(function (c) { return el('button', { type: 'button', style: '--c:' + c.c, 'aria-pressed': String(ch === c.n), title: tx(c.t), 'aria-label': T('第 ' + c.n + ' 章 ', 'Chapter ' + c.n + ' ') + tx(c.t), text: String(c.n), onclick: function () { ch = c.n; link(); draw(); } }); }))),
+      el('div', { class: 'chs', role: 'group', 'aria-label': T('選章', 'Choose a chapter') }, [el('button', { type: 'button', 'aria-pressed': String(!ch), text: T('全部', 'All'), onclick: function () { ch = 0; link(); draw(); } })].concat(Object.keys(RNG).map(function (r) { return el('button', { type: 'button', 'aria-pressed': String(ch === r), text: T(RNG[r][2], RNG[r][3]), onclick: function () { ch = r; link(); draw(); } }); }), K.ch.map(function (c) { return el('button', { type: 'button', style: '--c:' + c.c, 'aria-pressed': String(ch === c.n), title: tx(c.t), 'aria-label': T('第 ' + c.n + ' 章 ', 'Chapter ' + c.n + ' ') + tx(c.t), text: String(c.n), onclick: function () { ch = c.n; link(); draw(); } }); }))),
       el('div', { class: 'ops' }, [
         el('label', { class: 'ck' }, [el('input', { type: 'checkbox', checked: core, onchange: function () { core = this.checked; store.set('tc', core); list(); } }), T('只看一定要記的', 'Must-know only')]),
         el('div', { class: 'seg2', role: 'group', 'aria-label': T('遮住一欄', 'Hide a column') }, [seg(0, T('對照', 'Both')), seg(1, T('遮中文', 'Hide Chinese')), seg(2, T('遮英文', 'Hide English'))]),

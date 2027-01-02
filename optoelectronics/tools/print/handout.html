@@ -1,0 +1,17 @@
+<!DOCTYPE html>
+<html lang="zh-Hant-TW">
+<head>
+<meta charset="utf-8">
+<link rel="stylesheet" href="/__fonts/400.css"><link rel="stylesheet" href="/__fonts/500.css"><link rel="stylesheet" href="/__fonts/600.css"><link rel="stylesheet" href="/__fonts/700.css">
+<link rel="stylesheet" href="../../assets/katex/katex.min.css">
+<link rel="stylesheet" href="print.css">
+</head>
+<body>
+<script>
+/* figures carry English labels: the text beside them gives both languages */
+window.T = function (a, b) { return b; }; window.lang = 'en';
+var files = ['../../assets/katex/katex.min.js', '../../assets/course.js', '../../assets/terms.js', '../../assets/draw.js', 'light.js', 'figs.js', '../../ch' + new URLSearchParams(location.search).get('ch') + '/lesson.js', 'handout.js'];
+(function next() { var f = files.shift(); if (!f) return; var s = document.createElement('script'); s.src = f; s.onload = next; document.head.appendChild(s); })();
+</script>
+</body>
+</html>

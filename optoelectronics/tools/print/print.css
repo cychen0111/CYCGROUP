@@ -1,0 +1,63 @@
+/* A4 handouts, Chinese on the left and English on the right. Made for a laser printer: white paper, little ink, still clear in gray. */
+@page{size:A4;margin:14mm 14mm 16mm;@bottom-left{content:var(--foot);font:500 8pt "IBM Plex Sans","Noto Sans TC",sans-serif;color:#4a5d73;vertical-align:top;padding-top:3.5mm}@bottom-right{content:counter(page) " / " counter(pages);font:600 9pt "IBM Plex Sans",sans-serif;color:#10243a;vertical-align:top;padding-top:3.3mm}}
+*{box-sizing:border-box;margin:0;padding:0}
+html{--ink:#10243a;--gray:#4a5d73;--rule:#c3cfdb;--soft:#eef3f8;--k:#0b5cab;font-size:11pt;-webkit-print-color-adjust:exact;print-color-adjust:exact}
+body{font-family:"IBM Plex Sans","Noto Sans TC",sans-serif;color:var(--ink);line-height:1.55;width:182mm;font-variant-east-asian:traditional}
+a{color:inherit;text-decoration:none}
+[lang=en]{font-size:.955em;line-height:1.48}
+b,strong{font-weight:700}
+sub,sup{font-size:.72em;line-height:0}
+/* head of the first page */
+.top{display:grid;grid-template-columns:1fr 24mm;gap:0 8mm;align-items:start;border-bottom:1.1mm solid var(--k);padding-bottom:4mm}
+.top .who{font-size:8.8pt;color:var(--gray);line-height:1.5}
+.top h1{font-size:25pt;line-height:1.22;font-weight:700;margin-top:2.2mm}.top h1 i{font-style:normal;color:var(--k)}
+.top h1+p{font-size:14.5pt;line-height:1.3;font-weight:600;color:var(--ink);margin-top:.6mm}
+.top .qr{text-align:center;font-size:7.4pt;line-height:1.35;color:var(--gray)}.top .qr svg{display:block;width:24mm;height:24mm;margin-bottom:1mm}
+/* two parallel columns */
+.par{display:grid;grid-template-columns:1fr 1fr;gap:0 7mm}
+.lead{padding:3.6mm 0 1mm}
+h2{font-size:14pt;line-height:1.3;font-weight:700;break-after:avoid;margin:7.5mm 0 2mm;padding-bottom:1mm;border-bottom:.45mm solid var(--ink)}
+h2 [lang=en]{font-size:.84em;font-weight:600;margin-left:.6em}
+.qs li{display:grid;grid-template-columns:11mm 1fr 1fr;gap:0 3.5mm;padding:1.1mm 0;border-bottom:.2mm solid var(--rule);list-style:none;break-inside:avoid}.qs li b{color:var(--k);font-variant-numeric:tabular-nums}
+/* one slice */
+/* one slice fills one page: figure, both languages, a question, then room to write */
+.sl{break-before:page;height:266mm;display:flex;flex-direction:column}
+.fig{break-inside:avoid;break-after:avoid}
+.sl h3{display:grid;grid-template-columns:auto 1fr;gap:0 3mm;align-items:baseline;font-size:13.5pt;line-height:1.3;font-weight:700;break-after:avoid;border-top:.55mm solid var(--k);padding-top:1.6mm;margin-bottom:2.4mm}
+.sl h3 i{font-style:normal;color:var(--k);font-variant-numeric:tabular-nums}.sl h3 [lang=en]{font-size:.84em;font-weight:600;margin-left:.55em}
+.fb{display:grid;grid-template-columns:128mm 1fr;gap:0 4mm}
+.fb canvas{display:block;width:128mm;height:auto;align-self:start;border:.2mm solid var(--rule)}
+.fb.full{grid-template-columns:1fr}.fb.full canvas{width:182mm}
+.tm{position:relative}.tm>div{position:absolute;inset:0;display:flex;flex-direction:column;overflow:hidden}.fb.full .tm>div{position:static;display:block}
+.tm h4{font-size:8.6pt;font-weight:600;color:var(--gray);line-height:1.3;margin-bottom:.6mm}
+.tm dt{font-weight:600;font-size:10pt;line-height:1.28;margin-top:1.5mm}.tm dd{font-size:10.4pt;line-height:1.35;color:var(--k);font-weight:700}
+.fb.full .tm{margin-top:2mm}.fb.full dl{display:grid;grid-template-columns:repeat(3,1fr);gap:0 5mm}
+.row{display:grid;grid-template-columns:6mm 1fr 1fr;gap:0 3.5mm;padding:1.7mm 0 1.5mm;border-bottom:.2mm solid var(--rule);break-inside:avoid}
+.row>i{font-style:normal;font-weight:700;color:var(--k);font-variant-numeric:tabular-nums}
+.row b{color:var(--k)}
+.eq{grid-column:2/4;text-align:center;padding:.9mm 0 .4mm;font-size:10.6pt;break-inside:avoid}.eq .katex-display{margin:0}.eq.two{display:grid;grid-template-columns:1fr 1fr;gap:0 3.5mm}
+.ck{break-inside:avoid;background:var(--soft);padding:2mm 3mm 2.2mm;margin-top:2.6mm}
+.ck .row{border:0;padding:0;grid-template-columns:1fr 1fr;gap:0 5mm}.ck .hd{font-size:8.8pt;font-weight:600;color:var(--gray);margin-bottom:.4mm}
+.ck ol{list-style:none;display:grid;grid-template-columns:1fr 1fr;gap:0 5mm;margin-top:.8mm}.ck ol.one{grid-template-columns:repeat(4,1fr)}.ck li{display:grid;grid-template-columns:4.5mm 1fr;line-height:1.5}.ck li b{font-weight:700}
+/* tables */
+table{width:100%;border-collapse:collapse}th{font-size:8.8pt;font-weight:600;color:var(--gray);text-align:left;padding:.6mm 2mm .8mm 0;border-bottom:.3mm solid var(--ink)}td{vertical-align:top;padding:1.15mm 2mm 1.1mm 0;border-bottom:.2mm solid var(--rule);line-height:1.42}tr{break-inside:avoid}
+.voc td{font-size:9.4pt}.voc .e{font-weight:600;width:47mm}.voc .c{width:37mm;font-weight:700;color:var(--k)}.voc .c small{display:block;font-weight:400;color:var(--gray);font-size:8.4pt;line-height:1.35}.voc .m [lang=en]{display:block;color:var(--gray);font-size:8.9pt;line-height:1.38}
+.voc .e::before{content:"";display:inline-block;width:1.7mm;height:1.7mm;border-radius:50%;margin-right:1.6mm;vertical-align:.25mm}.voc .must .e::before{background:var(--k)}
+.fx{table-layout:fixed}.fx td{font-size:9.8pt}.fx .f{width:70mm;padding-right:4mm}.fx .f .katex-display{margin:.4mm 0;text-align:left}.fx .f .katex-display>.katex{text-align:left}
+.say{display:grid;grid-template-columns:1fr 1fr;gap:0 7mm}.say{margin-top:2mm}.say li{list-style:none;display:grid;grid-template-columns:minmax(43mm,max-content) 1fr;gap:0 2mm;align-items:end;white-space:nowrap;height:8mm;line-height:1.2}.say li u{display:block;border-bottom:.2mm solid var(--gray);height:5mm}.say h4{font-size:9.6pt;font-weight:600}
+.ans li{list-style:none;display:grid;grid-template-columns:15mm 1fr 1fr;gap:0 3.5mm;padding:1.2mm 0;border-bottom:.2mm solid var(--rule);break-inside:avoid;font-size:9.6pt}.ans li>b{color:var(--k);font-variant-numeric:tabular-nums}
+.note{font-size:9pt;color:var(--gray);line-height:1.5;margin-top:1.5mm}
+.keep{break-inside:avoid}
+.pre{position:absolute;width:1px;height:1px;overflow:hidden;font-weight:500;opacity:0}
+.todo{flex:1;min-height:0;margin-top:3mm;display:flex;flex-direction:column;overflow:hidden}.todo .tx{display:grid;grid-template-columns:1fr 1fr 17mm;gap:0 5mm;font-size:10pt;flex:none}.todo .hd{grid-column:1/3;font-size:8.8pt;font-weight:600;color:var(--gray)}.todo .tx a{grid-column:3;grid-row:1/3}.todo .tx svg{display:block;width:17mm;height:17mm}
+.todo .ln{flex:1;min-height:0;overflow:hidden}.todo .ln i{display:block;height:8mm;border-bottom:.2mm solid var(--rule)}
+.toc li{display:grid;grid-template-columns:11mm 1fr 1fr;position:relative;gap:0 3.5mm;padding:1mm 7mm 1mm 0;border-bottom:.2mm solid var(--rule);list-style:none;break-inside:avoid}.toc li b{color:var(--k);font-variant-numeric:tabular-nums}.toc li u{position:absolute;right:0;top:1mm;text-decoration:none;text-align:right;font-variant-numeric:tabular-nums}
+.new{break-before:page}
+/* used when the last page would hold only a few lines */
+.tight1 .voc td{padding:.85mm 2mm .75mm 0;line-height:1.36}.tight1 .ans li{padding:.9mm 0;line-height:1.42;font-size:9.3pt}.tight1 h2{margin-top:6mm}.tight1 .spc{font-size:10pt;line-height:1.48}.tight1 .say li{height:7.4mm}
+.tight2 .voc td{padding:.6mm 2mm .5mm 0;line-height:1.3;font-size:9pt}.tight2 .ans li{padding:.7mm 0;line-height:1.36;font-size:9pt}.tight2 h2{margin-top:5mm}.tight2 .spc{font-size:9.6pt;line-height:1.42}.tight2 .say li{height:6.9mm}
+/* long slices: a little smaller, still readable on paper */
+.sm1{font-size:10.3pt}.sm1 .row{padding:1.25mm 0 1.05mm}.sm1 .eq{font-size:10pt;padding:.4mm 0 .1mm}.sm1 .ck{margin-top:2mm;padding:1.5mm 3mm 1.6mm}.sm1 .todo{margin-top:2.2mm}.sm1 .row p,.sm1 .ck{line-height:1.46}.sm1 .ck li{line-height:1.4}
+.sm2{font-size:9.7pt}.sm2 .row{padding:.95mm 0 .8mm}.sm2 h3{margin-bottom:1.6mm}
+.two dl{columns:2;column-gap:5mm}.two dl div{break-inside:avoid}.small dt{font-size:9.2pt;margin-top:.8mm;line-height:1.22}.small dd{font-size:9.6pt;line-height:1.25}
+.p1 .qs li,.p1 .toc li{padding-top:.75mm;padding-bottom:.75mm}.p1 h2{margin-top:5.5mm}
